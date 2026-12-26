@@ -5,6 +5,12 @@
   function shortcut(value){
     const q=String(value).trim().toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ');
     if(!q.trim())return null;
+    if(/\b(forbidden city|forbiden city|palace museum|meridian gate|wumen|tian ?an ?men|shenwumen|donghuamen|gugong)\b/.test(q) && !/\b(mutianyu|great wall|badaling)\b/.test(q)){
+      const section=/\b(gates?|entry|exit|enter|square|tian ?an ?men|wumen|shenwumen|donghuamen)\b/.test(q)?'#gate':
+        /\b(tours?|guide|guided)\b/.test(q)?'#guide':/\b(hours?|costs?|prices?|fees?|seniors?|children)\b/.test(q)?'#fees':
+        /\b(passports?|website|online|sold out|refunds?)\b/.test(q)?'#steps':/\b(book|tickets?|release|time)\b/.test(q)?'#planner':'';
+      return ['forbidden-city.html'+section,'Forbidden City tickets and gates'];
+    }
     if(/\b(new years? day|jan(?:uary)? (?:0?1|1st)|(?:0?1|1st) jan(?:uary)?|2027 0?1 0?1|sunrise (tickets?|package|event))\b/.test(q)&&!/\b(202[0-689]|203\d)\b/.test(q))return ['admission.html#sunrise','Sunrise tickets on 1 Jan 2027'];
     if(q.trim()==='last bus')return ['back-to-beijing.html','Return coach hours and backup options'];
     if(/\b(missed|stranded|no (return )?(seat|coach|bus)|stuck|last bus)\b/.test(q))return ['back-to-beijing.html#missed','No return seat or missed coach'];
@@ -192,7 +198,34 @@
     const direct=by('ct-direct'),field=by('issue-query');
     if(direct&&field){
       function offer(){
-        const match=shortcut(field.value);
+        let match=shortcut(field.value);
+        const q=field.value.toLowerCase();
+        if(by('palace-form') && /\b(tickets?|book|prices?|admission|hours?|guided?|entry|gates?|passport|refunds?|costs?|release|website|sold out)\b/.test(q) &&
+          !/\b(mutianyu|great wall|badaling|shuttle|coach|cable|driver|tower|bus|toboggan|chairlift)\b/.test(q)){
+          match=shortcut('forbidden city '+q);
+        }
+        if(match&&match[0].startsWith('forbidden-city.html')){
+          const list=by('issue-results');
+          by('issue-choices').hidden=true;
+          list.replaceChildren();
+          const palaceTopics=[
+            ['planner','When can I book?','Convert the release time and save a reminder.'],
+            ['steps','Book with a passport','Check the official site and the email step.'],
+            ['fees','What will I pay?','See entry windows and seasonal prices.'],
+            ['gate','Find the Meridian Gate','Choose a route with or without the square.'],
+            ['guide','Do I need a guide?','Check what is included before paying.']
+          ];
+          for(const [id,label,description] of palaceTopics){
+            const href='forbidden-city.html#'+id;
+            if(match[0]===href)continue;
+            const a=document.createElement('a'),li=document.createElement('li');
+            const title=document.createElement('strong'),note=document.createElement('span');
+            title.textContent=label;note.textContent=description;
+            a.href=href;a.append(title,note);li.append(a);list.append(li);
+          }
+          list.hidden=false;
+          by('issue-search').querySelector('[role=status]').textContent='More in the Forbidden City guide';
+        }
         by('issue-search').classList.toggle('ct-entered',!!field.value.trim());
         direct.hidden=!match;
         if(!match){direct.removeAttribute('href');direct.textContent='';return}

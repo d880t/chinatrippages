@@ -1,0 +1,85 @@
+/* Calendar arithmetic uses Beijing dates. No account, network or storage. */
+(function(){
+  'use strict';
+  const DAY=86400000,HOUR=3600000;
+  const iso=ms=>new Date(ms).toISOString().slice(0,10);
+  const beijingDay=ms=>iso(ms+8*HOUR);
+  const fmt=(ms,zone)=>new Intl.DateTimeFormat('en-GB',{
+    weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',
+    hourCycle:'h23',timeZone:zone,timeZoneName:'short'
+  }).format(ms);
+  function plan(day,adults,galleries,slot,now=Date.now()){
+    if(!/^\d{4}-\d\d-\d\d$/.test(day)||!Number.isInteger(adults)||adults<1||adults>10||
+       !Number.isInteger(galleries)||galleries<0||galleries>2||!['am','pm'].includes(slot))return null;
+    const t=Date.parse(day+'T00:00Z');
+    if(!Number.isFinite(t)||iso(t)!==day||day<beijingDay(now)||day>beijingDay(now+365*DAY))return null;
+    const date=new Date(t),month=date.getUTCMonth()+1;
+    const peak=month>=4&&month<=10,mon=date.getUTCDay()===1;
+    const price=peak?60:40,release=t-7*DAY+12*HOUR;
+    const last=slot==='am'?12:(peak?16:15.5);
+    const state=mon?'monday':now>=t+(last-8)*HOUR?'late':day===beijingDay(now)?'today':now<release?'wait':'check';
+    return {mon,release,price,total:adults*(price+10*galleries),state,
+      opens:slot==='am'?'08:30':'11:00',cutoff:slot==='am'?'12:00':peak?'16:00':'15:30',
+      closes:peak?'17:00':'16:30'};
+  }
+  function reminder(release,day){
+    const stamp=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').replace('.000','');
+    return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//China Trip Pages//Palace planner//EN',
+      'BEGIN:VEVENT','UID:palace-'+day+'@chinatrippages.com','DTSTAMP:'+stamp(Date.now()),
+      'DTSTART:'+stamp(release),'DTEND:'+stamp(release+15*60000),
+      'SUMMARY:Check Forbidden City tickets for '+day,'URL:https://bookingticket.dpm.org.cn/',
+      'DESCRIPTION:Check the official calendar. This reminder is not a ticket.',
+      'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT10M','DESCRIPTION:Check Palace Museum ticket release',
+      'END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+  }
+  if(typeof module!=='undefined'&&module.exports){module.exports={plan,reminder,fmt,beijingDay};return}
+  const el=id=>document.getElementById(id),form=el('palace-form');
+  if(!form)return;
+  const visit=el('pal-day'),alertButton=el('pal-save'),choice=el('pal-zone');
+  const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+  const zoneLabel=z=>z.replace(/_/g,' ');
+  choice.options[0].textContent='This device · '+zoneLabel(zone);
+  function limits(now){visit.min=beijingDay(now);visit.max=beijingDay(now+365*DAY)}
+  function show(id,s){el('pal-'+id).textContent=s}
+  function refresh(){
+    const now=Date.now();
+    limits(now);
+    let num=Number(el('pal-count').value),extra=Number(el('pal-extra').value);
+    const result=plan(visit.value,num,extra,el('pal-slot').value,now);
+    alertButton.hidden=true;
+    el('pal-lines').hidden=!result;
+    if(!result){show('message','Choose a valid visit date within the next 365 days in Beijing.');return null}
+    let {state,release,price,total,opens,cutoff,closes}=result;
+    const messages={
+      monday:'Normally closed on Mondays. Check the holiday calendar first. Choose another day unless the museum confirms opening.',
+      wait:'Booking has not started. Set a reminder and check the museum calendar at release.',
+      check:'The scheduled release has passed. Check the museum for remaining places before making plans.',
+      today:'Visiting today requires an existing booking. The museum does not sell same-day tickets.',
+      late:'This session’s regular check-in deadline has passed in Beijing. Pick another date.'
+    };
+    show('message',messages[state]);
+    el('pal-lines').hidden=state==='monday'||state==='late';
+    if(el('pal-lines').hidden)return null;
+    let local=choice.value||zone;
+    show('release',new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Shanghai'}).format(release)+' · 20:00 Beijing');
+    show('local',fmt(release,local));
+    show('check',opens+'–'+cutoff+' · Closes '+closes);
+    show('amount','CNY '+total+' · '+num+' × '+(extra?'('+price+' + '+extra*10+')':price));
+    alertButton.hidden=state!=='wait';
+    return result;
+  }
+  visit.value=beijingDay(Date.now()+8*DAY);
+  if(new Date(visit.value+'T00:00Z').getUTCDay()===1)visit.value=beijingDay(Date.now()+9*DAY);
+  form.hidden=false;
+  form.addEventListener('input',refresh);form.addEventListener('change',refresh);
+  form.addEventListener('submit',e=>e.preventDefault());
+  window.addEventListener('pageshow',refresh);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+  alertButton.addEventListener('click',()=>{
+    const r=refresh();if(!r||r.state!=='wait')return;
+    const url=URL.createObjectURL(new Blob([reminder(r.release,visit.value)],{type:'text/calendar;charset=utf-8'}));
+    let a=document.createElement('a');a.href=url;a.download='forbidden-city-'+visit.value+'.ics';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  });
+  refresh();window.setInterval(refresh,30000);
+})();

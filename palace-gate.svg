@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 272" role="img" aria-labelledby="title">
+<title id="title">A stylised view of the Meridian Gate in Beijing</title>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e3e9da"/><stop offset="1" stop-color="#f8ebcb"/></linearGradient>
+  <pattern id="wall" width="23" height="9" patternUnits="userSpaceOnUse"><path d="M0 0H23M11 0V5M0 5H23M0 5V9" stroke="#772f23" fill="none" opacity=".2"/></pattern>
+  <pattern id="tiles" width="8" height="10" patternUnits="userSpaceOnUse"><path d="M2 0V10" stroke="#f4bf59" stroke-width="2"/></pattern>
+  <pattern id="doors" width="21" height="32" patternUnits="userSpaceOnUse"><path fill="#9d3925" d="M0 0h20v32H0z"/><path fill="#582e24" d="M3 3h15v25H3z"/><path d="M4 10h13M4 14h13M8 4v18m5-18v18" stroke="#be7543"/></pattern>
+  <g id="roof">
+   <path fill="#153f3d" d="M-153 2Q-138 19-45 18H45Q138 19 153 2L133 23H-133z"/>
+   <path fill="#d98e25" stroke="#955520" d="M-102-24H102Q121 8 153 2Q135 17 0 14Q-135 17-153 2Q-121 8-102-24Z"/>
+   <path fill="url(#tiles)" d="M-102-24H102Q121 8 152 2Q135 17 0 14Q-135 17-152 2Q-121 8-102-24Z"/>
+   <path d="M-107-33l4 10H103l4-10M-153 0Q-132 12 0 12T153 0" fill="none" stroke="#945322" stroke-width="4"/>
+   <path d="M-139 14Q0 26 139 14" fill="none" stroke="#387069" stroke-width="4"/>
+  </g>
+  <g id="tower"><path d="M-118 0h236v75h-236z" fill="url(#doors)"/><use href="#roof" transform="translate(0 32) scale(1 .64)"/><use href="#roof" transform="scale(.94 1)"/><path fill="#234a48" stroke="#edbd60" d="M-10 21h20v25h-20z"/></g>
+  <g id="gate"><path fill="#ead1a0" d="M-22 0v-36a22 22 0 0 1 44 0V0"/><path fill="#4a2b29" d="M-17 0v-35a17 17 0 0 1 34 0V0"/></g>
+  <g id="side"><use href="#tower" transform="translate(103 120) scale(.42 .63)"/><path fill="#ad3928" d="M0 154l151 9 8 77L0 262Z"/><path fill="url(#wall)" d="M0 154l151 9 8 77L0 262Z"/><path fill="#752d22" d="M0 154l88 5v91L0 262Z"/><path fill="#e8d4ac" d="M0 150l152 9v8L0 158Z"/><use href="#tower" transform="translate(44 89) scale(.48 .9)"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h640v272H0z"/>
+<circle cx="474" cy="71" r="39" fill="#dc5839"/>
+<path d="M0 76Q79 55 182 64M25 78H170M446 110Q520 91 661 85" fill="none" stroke="#fff9e7" opacity=".85" stroke-width="5"/>
+<path d="M105 41l9 3 8-7m13 10 8 2 9-6M538 38l6 2 7-4" stroke="#285449" fill="none" stroke-width="2"/>
+<path fill="#c4452b" d="M0 143h640v93H0Z"/><path fill="url(#wall)" d="M0 143h640v93H0Z"/>
+<path fill="#ebd5ae" d="M0 141h640v10H0Z"/>
+<use href="#tower" transform="translate(320 78) scale(.94 .9)"/>
+<use href="#gate" transform="translate(320 236) scale(1.27)"/><use href="#gate" transform="translate(237 236)"/><use href="#gate" transform="translate(403 236)"/>
+<path fill="#ceb991" d="M0 236h640v36H0Z"/><path d="M320 236h22l98 36H200l98-36Z" fill="#ecddb9"/>
+<use href="#side"/><use href="#side" transform="translate(640) scale(-1 1)"/>
+</svg>
