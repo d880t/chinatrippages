@@ -1,0 +1,24 @@
+.ct-sheet .fare-key{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:13px 0}
+.ct-sheet .fare-key a{font:650 14px/1.35 var(--sans);padding:11px 14px;border:1px solid #b3c9bf;border-radius:6px;color:var(--ink);text-decoration:none}
+.ct-sheet .fare-key a:first-child{background:#17463f;color:white;border-color:#17463f}
+.ct-sheet .fare-key a:first-child:hover{color:white}
+#costs{margin-top:21px}
+#costs p,#costs summary,#costs label,#costs button{font:400 16px/1.46 var(--sans)}
+#costs p{margin:9px 0}
+#costs table{width:100%;border-collapse:collapse;color:var(--ink);font:400 16px/1.36 var(--sans);font-variant-numeric:tabular-nums}
+#costs caption{text-align:left;background:#e8f1eb;padding:9px 10px;font-weight:650;border-radius:6px 6px 0 0}
+#costs td,#costs th{border-bottom:1px solid var(--rule);text-align:left;padding:11px 6px;vertical-align:middle}
+#costs th{width:41%;font-weight:560}
+#costs td{text-align:right;font-weight:650}
+#costs #trip-note,#costs .dated-fares,#costs .fare-source{color:#445855;font-size:14px;line-height:1.5}
+#costs details{margin:10px 0;border:1px solid #c7d5cd;border-radius:7px;padding:0 14px;background:#fafcf9}
+#costs summary{cursor:pointer;padding:12px 0;color:#934026;font-weight:680}
+#costs label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+#costs input[type=checkbox]{height:20px;width:20px;accent-color:var(--ink);flex-shrink:0}
+#costs input[type=text]{font:inherit;width:8em;max-width:44%;margin-left:auto;padding:9px;border:1px solid #79928b;border-radius:5px;background:white;color:var(--ink);min-width:0}
+#costs input[aria-invalid=true]{outline:2px solid var(--red)}
+#costs button{display:block;min-height:42px;border:none;background:none;cursor:pointer;color:var(--red);text-decoration:underline;padding:0 3px}
+#costs .fare-recap{padding:4px 0 10px}
+#costs .fare-recap a{display:inline-block;padding:10px 0}
+@media(max-width:460px){#costs th,#costs td{padding:10px 2px;font-size:15px}#costs th{width:38%}.ct-sheet .fare-key a{padding:11px 9px;font-size:14px}}
+@media(max-width:355px){#costs label{flex-wrap:wrap;padding:4px 0}#costs input[type=text]{max-width:100%}#costs th,#costs td{font-size:14px}}
