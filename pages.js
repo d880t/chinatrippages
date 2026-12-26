@@ -118,6 +118,11 @@
           booking.querySelector('.ct-stamp strong').textContent='Example · 2 adults + ages '+selected+' & 10 · 27 Dec 2026';
           booking.querySelector('.ct-stamp small').textContent='07:00 · Viator · USD totals · Checked 21 Dec';
           all('.ct-prices b').forEach((b,i)=>{b.textContent='$'+[c.car,c.guided][i]});
+          if(by('family-extras')){
+            by('extras').hidden=true;
+            by('adult-refund').hidden=true;
+            by('family-extras').hidden=false;
+          }
           if(selected==='5'){
             const price=booking.querySelector('.ct-prices b');
             price.setAttribute('data-check','');
