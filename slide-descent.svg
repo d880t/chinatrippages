@@ -1,0 +1,14 @@
+<svg viewBox="0 0 600 212" width="600" height="212" role="img" aria-label="Distance along one mapped line. About 101 metres of paths, then 613 metres marked as steps. A gate is marked about 32 metres before the service road." xmlns="http://www.w3.org/2000/svg">
+<title>From the slide to the road</title>
+<desc>Distance along one mapped line. About 101 metres of paths, then 613 metres marked as steps. A gate is marked about 32 metres before the service road.</desc>
+<rect width="600" height="212" fill="#f4eedf"/>
+<g fill="#153e38" font-family="Arial, sans-serif" font-size="24">
+<text x="24" y="38">Slide start</text><text x="576" y="38" text-anchor="end">Service road</text>
+<rect x="24" y="58" width="78" height="26" fill="#397465"/>
+<rect x="102" y="58" width="474" height="26" fill="#a23d24"/>
+<path d="M102 54V89 M552 58V84" stroke="#f4eedf" stroke-width="4"/>
+<path d="M552 49V147H507" stroke="#153e38" stroke-width="3" fill="none"/>
+<text x="24" y="119">101 m of paths</text><text x="516" y="119" text-anchor="end" fill="#8b351f">613 m marked as steps</text>
+<text x="493" y="156" text-anchor="end">Gate</text>
+</g><text x="24" y="192" font-family="Arial, sans-serif" font-size="18" fill="#153e38">Map estimate · © OpenStreetMap contributors</text>
+</svg>

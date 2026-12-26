@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1050" viewBox="0 0 640 1050" role="img" aria-labelledby="title desc">
+<title id="title">Mutianyu · Shuttle to the wall</title><desc id="desc">Toilet markers 7 to 13  /  Wall area. The numbered circles point to toilet markers. Check paths and opening with staff.</desc>
+<rect width="640" height="1050" fill="#f6f1e4"/>
+<text x="28" y="34" text-anchor="start" fill="#a23d24" font-family="Arial, sans-serif" font-weight="700" font-size="16">RIDGE &amp; GATE    /    MUTIANYU</text>
+<text x="28" y="80" text-anchor="start" fill="#153e38" font-family="Georgia, serif" font-weight="700" font-size="39">Shuttle to the wall</text>
+<text x="28" y="115" text-anchor="start" fill="#153e38" font-family="Arial, sans-serif" font-weight="500" font-size="22">Toilet markers 7 to 13  /  Wall area</text>
+<text x="579" y="46" text-anchor="middle" fill="#153e38" font-family="Arial, sans-serif" font-weight="700" font-size="18">N</text>
+<path d="M579 54 l-11 36 11 -8 11 8 Z" fill="#153e38"/>
+<path d="M28 136 L612 136" stroke="#55746a" stroke-width="2"/>
+<path d="M432 176 L602 176" stroke="#153e38" stroke-width="4"/>
+<path d="M432 168 L432 181" stroke="#153e38" stroke-width="2"/>
+<path d="M602 168 L602 181" stroke="#153e38" stroke-width="2"/>
+<text x="517" y="166" text-anchor="middle" fill="#153e38" font-family="Arial, sans-serif" font-weight="500" font-size="18">500 m</text>
+<polyline points="100,168 104,169 108,172 115,181 122,190 126,196 129,201 132,206 134,208 139,212 129,216 119,222 120,231 121,236 121,243 121,247 120,259 119,263 119,266 119,270 119,272 121,276 124,277 130,280 136,283 141,286 143,289 145,292 147,294 149,297 151,300 154,303 157,308 161,311 164,314 170,316 176,317 179,319 180,320 182,322 183,324 186,331 188,335 189,339 190,343 191,346 192,350 192,354 193,359 194,362 195,366 196,368 199,373 199,377 200,381 200,384 201,387 203,390 206,394 209,398 211,400 216,405 220,410 221,416 221,420 223,425 226,429 227,432 229,434 232,435 234,435 238,435 241,436 247,440 253,445 254,446 256,448 259,453 261,456 265,459 267,459 275,456 279,455 281,455 284,456 285,459 291,471 294,479 298,488 300,493 301,495 303,501 308,514 310,518 312,522 314,526 316,531 319,538 319,540 318,542 316,545 315,548 314,552 314,557 315,562 316,565 316,568 319,574 323,578 325,580 327,581 330,587 332,590 334,593 337,599 337,601 336,606 335,611 335,615 335,616 336,622 336,623 336,626 336,629 334,632 333,635 332,643 333,645 334,649 338,654 344,659 348,663 351,665 356,669 360,672 365,676 370,680 374,682 378,687 379,690 380,695 382,699 384,704 387,709 389,713 391,716 393,722 396,728 396,729 398,733 398,736 395,738 394,741 393,745 391,750 390,752 390,755 390,757 391,763 392,766 394,771 397,775 399,778 403,782 403,783 405,787 408,796 408,799 408,801 408,806 407,812 407,816 407,819 410,821 413,823 422,827 423,828 426,829 432,835 435,838 438,840 444,846 448,850 448,855 448,858 450,862 451,864 453,867 455,869 457,872 458,873 459,875 461,877 462,879 465,880 468,882 472,881 475,881 478,881 481,882 485,884 488,886 492,888 499,889 507,889 513,888" fill="none" stroke="#ad9f7c" stroke-width="7" stroke-linejoin="round"/>
+<text x="430" y="224" text-anchor="start" fill="#153e38" font-family="Arial, sans-serif" font-weight="500" font-size="20">Wall trace</text>
+<path d="M392 217 L422 217" stroke="#ad9f7c" stroke-width="7"/>
+<path d="M139 212 L178 201" stroke="#55746a" stroke-width="2"/>
+<rect x="134" y="207" width="10" height="10" fill="#153e38"/>
+<text x="186" y="208" text-anchor="start" fill="#153e38" font-family="Arial, sans-serif" font-weight="600" font-size="21">Tower 19</text>
+<path d="M180 320 L229 316" stroke="#55746a" stroke-width="2"/>
+<rect x="175" y="315" width="10" height="10" fill="#153e38"/>
+<text x="237" y="323" text-anchor="start" fill="#153e38" font-family="Arial, sans-serif" font-weight="600" font-size="21">Tower 16</text>
+<path d="M281 455 L341 434" stroke="#55746a" stroke-width="2"/>
+<rect x="276" y="450" width="10" height="10" fill="#153e38"/>
+<text x="349" y="441" text-anchor="start" fill="#153e38" font-family="Arial, sans-serif" font-weight="600" font-size="21">Tower 14</text>
+<path d="M378 687 L425 644" stroke="#55746a" stroke-width="2"/>
+<rect x="373" y="682" width="10" height="10" fill="#153e38"/>
+<text x="433" y="651" text-anchor="start" fill="#153e38" font-family="Arial, sans-serif" font-weight="600" font-size="21">Tower 8</text>
+<path d="M398 736 L449 725" stroke="#55746a" stroke-width="2"/>
+<rect x="393" y="731" width="10" height="10" fill="#153e38"/>
+<text x="457" y="732" text-anchor="start" fill="#153e38" font-family="Arial, sans-serif" font-weight="600" font-size="21">Tower 7</text>
+<path d="M408 796 L485 782" stroke="#55746a" stroke-width="2"/>
+<rect x="403" y="791" width="10" height="10" fill="#153e38"/>
+<text x="493" y="789" text-anchor="start" fill="#153e38" font-family="Arial, sans-serif" font-weight="600" font-size="21">Tower 6</text>
+<path d="M444 846 L520 842" stroke="#55746a" stroke-width="2"/>
+<rect x="439" y="841" width="10" height="10" fill="#153e38"/>
+<text x="528" y="849" text-anchor="start" fill="#153e38" font-family="Arial, sans-serif" font-weight="600" font-size="21">Pass</text>
+<path d="M257 483 L219 518" stroke="#55746a" stroke-width="2"/>
+<rect x="252" y="478" width="10" height="10" fill="#153e38"/>
+<text x="211" y="525" text-anchor="end" fill="#153e38" font-family="Arial, sans-serif" font-weight="600" font-size="21">Top station</text>
+<path d="M239 706 L198 660" stroke="#55746a" stroke-width="2"/>
+<rect x="234" y="701" width="10" height="10" fill="#153e38"/>
+<text x="190" y="667" text-anchor="end" fill="#153e38" font-family="Arial, sans-serif" font-weight="600" font-size="21">Cable car base</text>
+<path d="M186 812 L168 852" stroke="#55746a" stroke-width="2"/>
+<rect x="181" y="807" width="10" height="10" fill="#153e38"/>
+<text x="160" y="859" text-anchor="end" fill="#153e38" font-family="Arial, sans-serif" font-weight="600" font-size="21">Shuttle pin 1</text>
+<path d="M210 813 L253 826" stroke="#a23d24" stroke-width="2"/>
+<circle cx="210" cy="813" r="4" fill="#a23d24"/><circle cx="253" cy="826" r="20" fill="#a23d24"/>
+<text x="253" y="833" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-weight="700" font-size="21">7</text>
+<path d="M232 709 L192 748" stroke="#a23d24" stroke-width="2"/>
+<circle cx="232" cy="709" r="4" fill="#a23d24"/><circle cx="192" cy="748" r="20" fill="#a23d24"/>
+<text x="192" y="755" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-weight="700" font-size="21">8</text>
+<path d="M239 706 L275 677" stroke="#a23d24" stroke-width="2"/>
+<circle cx="239" cy="706" r="4" fill="#a23d24"/><circle cx="275" cy="677" r="20" fill="#a23d24"/>
+<text x="275" y="684" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-weight="700" font-size="21">9</text>
+<path d="M251 483 L202 462" stroke="#a23d24" stroke-width="2"/>
+<circle cx="251" cy="483" r="4" fill="#a23d24"/><circle cx="202" cy="462" r="20" fill="#a23d24"/>
+<text x="202" y="469" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-weight="700" font-size="21">10</text>
+<path d="M124 216 L77 221" stroke="#a23d24" stroke-width="2"/>
+<circle cx="124" cy="216" r="4" fill="#a23d24"/><circle cx="77" cy="221" r="20" fill="#a23d24"/>
+<text x="77" y="228" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-weight="700" font-size="21">11</text>
+<path d="M380 706 L333 725" stroke="#a23d24" stroke-width="2"/>
+<circle cx="380" cy="706" r="4" fill="#a23d24"/><circle cx="333" cy="725" r="20" fill="#a23d24"/>
+<text x="333" y="732" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-weight="700" font-size="21">12</text>
+<path d="M451 851 L421 895" stroke="#a23d24" stroke-width="2"/>
+<circle cx="451" cy="851" r="4" fill="#a23d24"/><circle cx="421" cy="895" r="20" fill="#a23d24"/>
+<text x="421" y="902" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-weight="700" font-size="21">13</text>
+<text x="28" y="587" text-anchor="start" fill="#a23d24" font-family="Arial, sans-serif" font-weight="500" font-size="20">8 and 9 may refer to</text>
+<text x="28" y="613" text-anchor="start" fill="#a23d24" font-family="Arial, sans-serif" font-weight="500" font-size="20">the same facility.</text>
+<text x="28" y="951" text-anchor="start" fill="#153e38" font-family="Arial, sans-serif" font-weight="600" font-size="22">Marker 13 carries a wheelchair restriction.</text>
+<path d="M28 970 L612 970" stroke="#55746a" stroke-width="2"/>
+<text x="28" y="1002" text-anchor="start" fill="#153e38" font-family="Arial, sans-serif" font-weight="600" font-size="21">Map positions only. Ask which toilets are open.</text>
+<text x="28" y="1032" text-anchor="start" fill="#55746a" font-family="Arial, sans-serif" font-weight="500" font-size="17">© OpenStreetMap contributors  ·  December 2026  ·  ODbL</text>
+</svg>

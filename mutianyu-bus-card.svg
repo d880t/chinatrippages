@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="100%" height="100%" viewBox="0 0 1000 1500" role="img" aria-labelledby="title desc">
+<title id="title">Catching the bus at Mutianyu</title><desc id="desc">Five questions to take with you on your day trip.</desc>
+<rect width="100%" height="100%" fill="#f8f3e4"/>
+<rect x="24" y="24" width="952" height="1452" stroke="#1b463e" stroke-width="2" fill="none"/>
+<g fill="#143f37" font-family="Arial, sans-serif">
+<text x="75" y="106" fill="#a93b20" font-size="26" font-weight="bold" letter-spacing="5">BEIJING   /   ON THE ROAD</text>
+<text x="925" y="106" font-size="26" letter-spacing="4" text-anchor="end">01 / 03</text>
+<g font-family="Georgia, serif" font-size="80"><text x="70" y="222">Catching the bus</text><text x="70" y="315" font-style="italic">at Mutianyu</text></g>
+<path stroke="#afbaa7" stroke-width="2" d="M74 366H924M74 557H924M74 748H924M74 939H924M74 1130H924M74 1321H924"/>
+<text x="75" y="437" font-size="23" font-weight="bold" letter-spacing="3" fill="#9c3823">1  /  DESTINATION</text>
+<text class="question" x="73" y="506" font-size="36">Is this the bus to the Mutianyu Great Wall?</text>
+<text x="75" y="628" font-size="23" font-weight="bold" letter-spacing="3" fill="#9c3823">2  /  RETURN STOP</text>
+<text class="question" x="73" y="697" font-size="39">Where do I catch the bus back to Beijing?</text>
+<text x="75" y="819" font-size="23" font-weight="bold" letter-spacing="3" fill="#9c3823">3  /  MAP PIN</text>
+<text class="question" x="73" y="888" font-size="43">Could you show me on the map?</text>
+<text x="75" y="1010" font-size="23" font-weight="bold" letter-spacing="3" fill="#9c3823">4  /  LAST DEPARTURE</text>
+<text class="question" x="73" y="1079" font-size="39">When is the last bus to Beijing today?</text>
+<text x="75" y="1201" font-size="23" font-weight="bold" letter-spacing="3" fill="#9c3823">5  /  WALK TO THE STOP</text>
+<text class="question" x="73" y="1270" font-size="36">How long is the walk to the bus stop from here?</text>
+<text x="75" y="1415" font-family="Georgia,serif" font-size="46">Ridge &amp; Gate</text>
+<text x="925" text-anchor="end" y="1412" font-size="25" letter-spacing="3" fill="#a93b20">A CHINA TRAVEL JOURNAL</text>
+</g></svg>

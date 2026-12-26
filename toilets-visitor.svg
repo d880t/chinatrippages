@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="708" viewBox="0 0 640 708" role="img" aria-labelledby="title desc">
+<title id="title">Mutianyu · Before the shuttle</title><desc id="desc">Toilet markers 1 to 6  /  Visitor centre. The numbered circles point to toilet markers. Check paths and opening with staff.</desc>
+<rect width="640" height="708" fill="#f6f1e4"/>
+<text x="28" y="34" text-anchor="start" fill="#a23d24" font-family="Arial, sans-serif" font-weight="700" font-size="16">RIDGE &amp; GATE    /    MUTIANYU</text>
+<text x="28" y="80" text-anchor="start" fill="#153e38" font-family="Georgia, serif" font-weight="700" font-size="39">Before the shuttle</text>
+<text x="28" y="115" text-anchor="start" fill="#153e38" font-family="Arial, sans-serif" font-weight="500" font-size="22">Toilet markers 1 to 6  /  Visitor centre</text>
+<text x="579" y="46" text-anchor="middle" fill="#153e38" font-family="Arial, sans-serif" font-weight="700" font-size="18">N</text>
+<path d="M579 54 l-11 36 11 -8 11 8 Z" fill="#153e38"/>
+<path d="M28 136 L612 136" stroke="#55746a" stroke-width="2"/>
+<path d="M502 176 L602 176" stroke="#153e38" stroke-width="4"/>
+<path d="M502 168 L502 181" stroke="#153e38" stroke-width="2"/>
+<path d="M602 168 L602 181" stroke="#153e38" stroke-width="2"/>
+<text x="552" y="166" text-anchor="middle" fill="#153e38" font-family="Arial, sans-serif" font-weight="500" font-size="18">100 m</text>
+<path d="M135 525 L105 473" stroke="#55746a" stroke-width="2"/>
+<rect x="130" y="520" width="10" height="10" fill="#153e38"/>
+<text x="113" y="480" text-anchor="start" fill="#153e38" font-family="Arial, sans-serif" font-weight="600" font-size="21">Ticket office</text>
+<path d="M446 305 L407 252" stroke="#55746a" stroke-width="2"/>
+<rect x="441" y="300" width="10" height="10" fill="#153e38"/>
+<text x="415" y="259" text-anchor="start" fill="#153e38" font-family="Arial, sans-serif" font-weight="600" font-size="21">Shuttle pin 2</text>
+<path d="M165 586 L205 585" stroke="#a23d24" stroke-width="2"/>
+<circle cx="165" cy="586" r="4" fill="#a23d24"/><circle cx="205" cy="585" r="20" fill="#a23d24"/>
+<text x="205" y="592" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-weight="700" font-size="21">1</text>
+<path d="M94 532 L56 555" stroke="#a23d24" stroke-width="2"/>
+<circle cx="94" cy="532" r="4" fill="#a23d24"/><circle cx="56" cy="555" r="20" fill="#a23d24"/>
+<text x="56" y="562" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-weight="700" font-size="21">2</text>
+<path d="M263 481 L307 480" stroke="#a23d24" stroke-width="2"/>
+<circle cx="263" cy="481" r="4" fill="#a23d24"/><circle cx="307" cy="480" r="20" fill="#a23d24"/>
+<text x="307" y="487" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-weight="700" font-size="21">3</text>
+<path d="M196 420 L165 384" stroke="#a23d24" stroke-width="2"/>
+<circle cx="196" cy="420" r="4" fill="#a23d24"/><circle cx="165" cy="384" r="20" fill="#a23d24"/>
+<text x="165" y="391" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-weight="700" font-size="21">4</text>
+<path d="M414 316 L375 345" stroke="#a23d24" stroke-width="2"/>
+<circle cx="414" cy="316" r="4" fill="#a23d24"/><circle cx="375" cy="345" r="20" fill="#a23d24"/>
+<text x="375" y="352" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-weight="700" font-size="21">5</text>
+<path d="M565 276 L586 318" stroke="#a23d24" stroke-width="2"/>
+<circle cx="565" cy="276" r="4" fill="#a23d24"/><circle cx="586" cy="318" r="20" fill="#a23d24"/>
+<text x="586" y="325" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-weight="700" font-size="21">6</text>
+<text x="32" y="212" text-anchor="start" fill="#153e38" font-family="Arial, sans-serif" font-weight="700" font-size="26">Need a step-free toilet?</text>
+<text x="32" y="249" text-anchor="start" fill="#a23d24" font-family="Arial, sans-serif" font-weight="500" font-size="23">Ask about marker 1</text>
+<text x="32" y="279" text-anchor="start" fill="#a23d24" font-family="Arial, sans-serif" font-weight="500" font-size="23">before boarding.</text>
+<text x="239" y="578" text-anchor="start" fill="#153e38" font-family="Arial, sans-serif" font-weight="600" font-size="21">Wheelchair access marked</text>
+<text x="239" y="605" text-anchor="start" fill="#153e38" font-family="Arial, sans-serif" font-weight="500" font-size="20">Check the path and entrance.</text>
+<path d="M28 628 L612 628" stroke="#55746a" stroke-width="2"/>
+<text x="28" y="660" text-anchor="start" fill="#153e38" font-family="Arial, sans-serif" font-weight="600" font-size="21">Map positions only. Ask which toilets are open.</text>
+<text x="28" y="690" text-anchor="start" fill="#55746a" font-family="Arial, sans-serif" font-weight="500" font-size="17">© OpenStreetMap contributors  ·  December 2026  ·  ODbL</text>
+</svg>

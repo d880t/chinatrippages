@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="508" viewBox="0 0 530 508" lang="en">
+<title>Two railway stations at Badaling</title>
+<desc>North is up. Badaling station lies west of Badaling Great Wall station. Two station entrances are south of the latter marker. The wall ticket check is farther south and a little east.</desc>
+<rect width="530" height="508" fill="#f5efe1"/>
+<g font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#153e38">
+<text x="25" y="45" font-size="31" font-family="Georgia,serif">Two stations at Badaling</text>
+<text x="26" y="77" font-size="18">Straight-line distances only</text>
+<path d="M471 84V48m-10 13 10-14 10 14" stroke="#153e38" stroke-width="2.5" fill="none"/>
+<text x="463" y="35" font-size="19">N</text>
+<path d="M54.00 211.49L351.39 151.00" stroke="#517267" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="148" y="167" font-weight="bold" transform="rotate(-11 148 167)">840 m</text>
+<text x="28" y="249" font-weight="bold">Badaling</text>
+<text x="232" y="125" font-weight="bold">Badaling Great Wall</text>
+<g transform="translate(54.00 211.49)"><rect x="-11" y="-11" width="22" height="22" rx="5" fill="#17433a"/><path d="M-5 -6V6M5 -6V6M-5 -3H5M-5 3H5" stroke="#faf8ee" stroke-width="3"/></g><g transform="translate(351.39 151.00)"><rect x="-11" y="-11" width="22" height="22" rx="5" fill="#17433a"/><path d="M-5 -6V6M5 -6V6M-5 -3H5M-5 3H5" stroke="#faf8ee" stroke-width="3"/></g>
+<g stroke="#936146" stroke-width="1.5" fill="none">
+<path d="M341 253H370M327 267l-35 32h-70M397 405H244"/>
+</g>
+<g transform="translate(336.22 251.25)"><circle r="5.7" fill="#ae4426" stroke="#fffaf1" stroke-width="1.6"/></g><g transform="translate(329.80 257.74)"><circle r="5.7" fill="#ae4426" stroke="#fffaf1" stroke-width="1.6"/></g><g transform="translate(400.21 400.46)"><circle r="5.7" fill="#ae4426" stroke="#fffaf1" stroke-width="1.6"/></g>
+<g fill="#893820">
+<text x="378" y="246">Station</text><text x="378" y="272">entrance 1</text>
+<text x="31" y="306">Station entrance 2</text>
+<text x="30" y="412" font-weight="bold">Wall ticket check</text></g>
+<path d="M28 449v8h90v-8" fill="none" stroke="#153e38" stroke-width="3"/>
+<g font-size="18"><text x="130" y="459">250 m</text>
+<text x="27" y="490">Map data © OpenStreetMap contributors</text></g>
+</g></svg>

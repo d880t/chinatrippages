@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520" role="img" aria-labelledby="title desc">
+<title id="title">Two palaces, four meeting points</title>
+<desc id="desc">North is up. The two panels share one scale. The Gate of Divine Might lies about 980 metres north of the Meridian Gate. At the Summer Palace, Beigongmen station lies about 290 metres east of the North Gate. The lines show separation only.</desc>
+<rect width="520" height="520" fill="#faf5e8"/>
+<path d="M245 20V426M22 436H498" stroke="#b9c4b4" fill="none" stroke-width="1.5"/>
+<g font-family="Arial, sans-serif" font-size="21" fill="#173f37">
+<g font-family="Georgia,serif" font-size="26" font-weight="bold">
+<text x="21" y="45">Forbidden City</text><text x="266" y="45">Summer Palace</text>
+</g>
+<text x="21" y="81">Gate of Divine</text><text x="21" y="105">Might</text>
+<path stroke="#496d62" stroke-width="2" stroke-dasharray="4 6" d="M99.00 374.00L89.56 119.43"/><polygon points="114.84,359.66 115.61,359.63 116.37,359.60 116.43,362.04 121.95,361.87 123.65,361.83 123.70,364.10 123.73,365.39 122.03,365.43 114.94,365.78 115.44,381.92 115.59,387.50 114.92,387.51 109.41,387.67 109.27,382.11 109.15,378.48 109.05,375.21 109.01,373.79 108.79,366.83 107.11,366.87 101.77,367.02 99.51,367.08 98.25,367.11 97.18,367.14 94.90,367.18 90.24,367.33 88.00,367.39 88.20,374.36 88.23,375.63 88.32,378.97 88.43,382.81 88.58,388.25 84.09,388.37 83.14,388.40 82.99,382.96 82.54,367.31 76.17,367.65 74.40,367.72 74.35,366.37 74.27,364.18 76.04,364.12 80.33,363.97 80.31,360.52 81.42,360.52 82.38,360.52 88.48,360.35 90.05,360.31 94.66,360.16 97.97,360.06 101.56,359.99 106.92,359.85 108.56,359.83 114.84,359.66" fill="#c2d9cb" stroke="#286454" stroke-width="1.8"/><circle cx="99.00" cy="374.00" r="6" fill="#a64026" stroke="#fffaf0" stroke-width="2"/><polygon points="82.80,116.35 82.87,118.24 76.20,118.49 74.60,118.55 74.75,122.31 76.34,122.25 81.12,122.06 81.08,121.17 81.05,120.30 82.95,120.23 83.52,120.21 83.63,123.02 89.56,122.80 96.06,122.55 95.95,119.71 96.41,119.69 97.87,119.64 97.90,120.37 97.93,121.20 102.63,121.02 104.52,120.95 104.37,117.06 102.48,117.13 96.32,117.37 96.29,116.58 96.26,115.83 89.35,116.09 82.80,116.35" fill="#c2d9cb" stroke="#286454" stroke-width="1.8"/><circle cx="89.56" cy="119.43" r="6" fill="#a64026" stroke="#fffaf0" stroke-width="2"/>
+<text x="111" y="252" font-weight="bold" fill="#973c25">980 m</text>
+<text x="21" y="421">Meridian Gate</text>
+<text x="266" y="98">Beigongmen</text><text x="266" y="123">subway station</text>
+<path d="M400 138V239M326 271V352" fill="none" stroke="#75867f" stroke-width="1.5"/>
+<path stroke="#496d62" stroke-width="2" stroke-dasharray="4 6" d="M326.00 257.00L400.40 252.64"/><polygon points="322.71,255.89 325.49,255.55 328.92,255.12 329.29,258.11 326.96,258.40 323.08,258.88 322.71,255.89" fill="#c2d9cb" stroke="#286454" stroke-width="1.8"/><circle cx="326.00" cy="257.00" r="6" fill="#a64026" stroke="#fffaf0" stroke-width="2"/><circle cx="400.40" cy="252.64" r="6" fill="#a64026" stroke="#fffaf0" stroke-width="2"/>
+<text x="304" y="227" font-weight="bold" fill="#973c25">290 m</text>
+<text x="266" y="380">North Gate</text><text x="266" y="404">of the gardens</text>
+<g font-size="18"><path stroke="#173f37" stroke-width="3" d="M23 454v9h65v-9" fill="none"/>
+<text x="110" y="468">250 m</text><text x="213" y="468">North up · Straight lines</text>
+<text x="22" y="501">Map data © OpenStreetMap contributors</text></g>
+</g></svg>

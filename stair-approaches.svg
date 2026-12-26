@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="852" viewBox="0 0 576 852" role="img" aria-labelledby="title detail">
+<title id="title">Two approaches on foot at Mutianyu</title>
+<desc id="detail">From the same junction, a shared flight of steps runs about 274 metres to a fork. One branch reaches the wall near Tower 10. The other reaches it near Tower 8, at a lower elevation. Confirm access with staff. Only selected paths are shown.</desc>
+<rect width="576" height="852" fill="#f8f2e5"/>
+<g fill="#143d37" font-family="Arial, sans-serif">
+<text x="30" y="40" font-size="17" font-weight="bold" letter-spacing="2.6">MUTIANYU   /   ON FOOT</text>
+<text x="28" y="88" font-size="37" font-family="Georgia, serif">One fork, two climbs</text>
+<path d="M30 111H546M30 608H546" stroke="#a69f89"/>
+<text x="508" y="150" font-size="19" text-anchor="middle" font-weight="bold">N</text>
+<path d="M508 163V217m-10-37 10-17 10 17" fill="none" stroke="#143d37" stroke-width="3"/>
+<polyline fill="none" stroke="#163f36" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" points="371.99,202.33 375.87,218.59 376.02,223.63 377.31,231.11 376.45,239.31 371.24,247.98 366.38,258.15 365.23,279.88 366.38,287.08 370.41,299.45 382.16,314.25 400.41,327.53 412.79,338.97 419.94,346.47 436.13,358.51 446.99,367.34 461.15,378.60 477.10,388.99 487.33,395.98"/>
+<polyline fill="none" stroke="#f8f2e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" points="371.99,202.33 375.87,218.59 376.02,223.63 377.31,231.11 376.45,239.31 371.24,247.98 366.38,258.15 365.23,279.88 366.38,287.08 370.41,299.45 382.16,314.25 400.41,327.53 412.79,338.97 419.94,346.47 436.13,358.51 446.99,367.34 461.15,378.60 477.10,388.99 487.33,395.98"/>
+<polyline fill="none" stroke="#6a7567" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6" points="91.72,467.59 77.54,465.67 76.43,481.50 71.90,512.38 72.00,539.00"/>
+<polyline fill="none" stroke="#795428" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" points="72.00,539.00 93.18,513.14 104.31,496.01 119.96,484.49 135.37,472.19 150.89,460.94 162.02,467.67 171.34,465.72 174.44,460.03 175.09,452.13 188.55,442.69 195.54,450.46 201.37,449.55 214.95,428.85 230.27,420.12 235.52,415.13 240.72,416.59 244.02,415.12 247.90,412.63 261.47,407.89 264.49,399.68 265.70,393.96"/>
+<polyline fill="none" stroke="#a73722" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" points="265.70,393.96 268.66,380.02 263.89,358.16 267.74,341.36 272.70,334.65 291.04,309.79 294.91,298.28 301.80,278.97 305.61,271.26 314.50,265.28 321.54,261.18 338.63,251.23 355.06,245.99 359.79,244.01 366.65,239.73 366.50,230.90 366.66,205.69 369.81,202.46 371.99,202.33"/>
+<polyline fill="none" stroke="#135e86" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8" points="265.70,393.96 271.95,391.28 284.78,387.76 296.47,386.63 310.54,388.44 322.46,391.73 330.52,387.53 339.94,380.38 353.22,382.09 359.74,387.66 363.89,392.08 370.02,398.20 378.53,397.98 387.27,400.14 401.46,399.91 408.38,394.91 410.37,393.68 415.53,390.49 422.01,391.97 427.59,399.59 441.83,408.21 447.82,407.62 450.66,404.93 453.24,402.24 460.69,399.03 462.34,397.96 467.10,397.86 471.50,396.74 473.52,396.80 474.83,395.39 478.70,394.80 482.70,395.35 487.33,395.98"/>
+<circle cx="72.00" cy="539.00" r="8" stroke="#fffaf1" stroke-width="3" fill="#143d37"/>
+<circle cx="265.70" cy="393.96" r="8" stroke="#fffaf1" stroke-width="3" fill="#795428"/>
+<circle cx="371.99" cy="202.33" r="17" stroke="#fffaf1" stroke-width="3" fill="#a73722"/>
+<text x="371.99" y="209.33" text-anchor="middle" fill="white" font-size="20" font-weight="bold">A</text>
+<circle cx="487.33" cy="395.98" r="17" stroke="#fffaf1" stroke-width="3" fill="#135e86"/>
+<text x="487.33" y="402.98" text-anchor="middle" fill="white" font-size="20" font-weight="bold">B</text>
+<circle cx="91.72" cy="467.59" r="8" stroke="#fffaf1" stroke-width="3" fill="#6a7567"/>
+<g font-size="21" font-weight="bold">
+<text x="348" y="159" text-anchor="end" fill="#a73722">Near Tower 10</text>
+<path d="M326 169L359 191" stroke="#a73722" stroke-width="2"/>
+<text x="529" y="469" text-anchor="end" fill="#135e86">Near Tower 8</text>
+<path d="M486 418V442" stroke="#135e86" stroke-width="2"/>
+<text x="126" y="345">Fork</text>
+<path d="M180 342L247 386" stroke="#795428" stroke-width="2"/>
+<text x="113" y="571">Start of comparison</text>
+</g>
+<g font-size="18">
+<text x="398" y="285" transform="rotate(60 398 285)">Wall</text>
+<text x="162" y="255" fill="#a73722">244 m of steps</text>
+<text x="280" y="439" fill="#135e86">247 m footway</text>
+<text x="184" y="511" fill="#795428">274 m on steps</text>
+<text x="32" y="402">Lower cable</text><text x="32" y="425">car station</text>
+<path d="M84 433L92 458" stroke="#6a7567" stroke-width="2"/>
+</g>
+<path d="M432 554v10h100v-10" stroke="#143d37" fill="none" stroke-width="3"/>
+<text x="482" y="590" font-size="18" text-anchor="middle">100 m</text>
+<g font-size="18">
+<text x="30" y="642" font-weight="bold">From the start to the wall</text>
+<text x="545" y="642" text-anchor="end" font-weight="bold">Estimated rise</text>
+<text x="30" y="678" fill="#a73722">A   About 520 m along the map</text>
+<text x="545" y="678" text-anchor="end" fill="#a73722">about 170–180 m</text>
+<text x="30" y="710" fill="#135e86">B   About 520 m along the map</text>
+<text x="545" y="710" text-anchor="end" fill="#135e86">about 120–130 m</text>
+<text x="30" y="748">Rise is the difference in height between the two ends.</text>
+<text x="30" y="778">Selected paths only. Ask staff which ones are open.</text>
+</g>
+<text x="30" y="820" font-size="15">© OpenStreetMap contributors · ODbL · Mapzen Skadi</text>
+<text x="30" y="840" font-size="15">Copernicus DEM GLO-30 · Ridge &amp; Gate · December 2026</text>
+</g></svg>

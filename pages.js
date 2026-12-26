@@ -1,0 +1,289 @@
+/* Navigation for the compact Beijing edition. All state stays on this page. */
+(function(){
+  'use strict';
+  // Match common trip questions before the full subject index. Everything runs offline.
+  function shortcut(value){
+    const q=String(value).trim().toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ');
+    if(!q.trim())return null;
+    if(/\b(new years? day|jan(?:uary)? (?:0?1|1st)|(?:0?1|1st) jan(?:uary)?|2027 0?1 0?1|sunrise (tickets?|package|event))\b/.test(q)&&!/\b(202[0-689]|203\d)\b/.test(q))return ['admission.html#sunrise','Sunrise tickets on 1 Jan 2027'];
+    if(q.trim()==='last bus')return ['back-to-beijing.html','Return coach hours and backup options'];
+    if(/\b(missed|stranded|no (return )?(seat|coach|bus)|stuck|last bus)\b/.test(q))return ['back-to-beijing.html#missed','No return seat or missed coach'];
+    if(/\b(ride home|get home|get back from|return from|back to (the city|beijing|my hotel)|return (bus|coach|ride)|p4|huairou beidajie)\b/.test(q))return ['back-to-beijing.html','Back to Beijing'];
+    if(/\b(on (the )?(great )?wall|on top|on (the )?ramparts)\b/.test(q)&&/\b(how long|time|minutes|hours|duration)\b/.test(q))return ['day-plan.html#on-wall','Time on the wall'];
+    if(/\b(layover|stopover|connecting flight|between flights)\b/.test(q))return ['day-plan.html#layover','Plan around a flight'];
+    if(/\bbadaling\b/.test(q))return /\bbetter\b/.test(q)?null:['day-plan.html#which-site','Badaling or Mutianyu'];
+    const family=/\b(famil(?:y|ies)|kids?|child(?:ren)?|toddlers?|infants?|baby|babies|youngsters?|5 year old)\b/.test(q);
+    const tour=/\b(drivers?|tours?|private cars?|quotes?|viator|guided|chauffeur)\b/.test(q);
+    const rides=/\b(toboggan|slide|chairlift|cable car|height|tall|ride restrictions?)\b/.test(q);
+    if(/\b(refunds?|refundable|cancel|cancellation|cancelled|cancelling)\b/.test(q)){
+      if(!tour&&/\b(entry|admission|park ticket|gate ticket|entrance ticket)\b/.test(q))return ['compare.html#refund','Separate admission and tour refunds'];
+      if(!/\b(bus|coach|train|weather|flight|slide|closed|shutdown)\b/.test(q))return ['compare.html#refund','How to check a refund'];
+    }
+    if(family&&rides)return ['family.html#height','Children on the slide and chairlift'];
+    if(family&&!tour&&/\b(entry|tickets?|admission|passport|entrance|discount|concession)\b/.test(q)&&!/\b(bus|coach|family of four)\b/.test(q))return ['family.html#child-entry','Children’s park tickets and proof'];
+    if(family&&(tour||/\b(price|cost|prices|fares?|bus|coach|four|age|how much|two adults|budget|seat|tickets?)\b/.test(q)||q.trim()==='family'))return ['family.html','Family prices by age'];
+    if(tour&&/\b(coach|bus|mubus)\b/.test(q)&&/\b(vs|versus|compare|cheaper|cheap|or)\b/.test(q))return ['family.html#coach-cost','Coach and private car budgets'];
+    if(family&&/\b(walk|route|hike|visit|visiting|traveling|travelling)\b/.test(q))return ['family.html#height','Walk with children'];
+    if(tour&&!/\b(how long|duration|travel time|how many hours|from the airport|layover|qianmen|zhushikou|subway)\b/.test(q))return ['compare.html','Tour or private car'];
+    if(/\b(full day|round trip|including|there and back)\b/.test(q)&&/\b(how long|duration|time|hours)\b/.test(q))return ['day-plan.html','Plan the full day'];
+    if(/\b(zhushikou|qianmen|beijing|drive|driving)\b/.test(q)&&/\b(how long|duration|drive time|travel time|how many hours)\b/.test(q)&&!/\b(full day|round trip|including|there and back)\b/.test(q))return ['getting-there.html#journey','Coach and car journey times'];
+    if(/\b(slide|toboggan)\b/.test(q)&&/\b(winter|open|hours)\b/.test(q))return ['tower-walk.html#slide','Winter slide hours and conditions'];
+    if(/\b(near|nearby|outside|village|beigou)\b/.test(q)&&/\b(food|eat|restaurant|lunch|hot pot)\b/.test(q))return ['lunch.html#village','Eating near Mutianyu'];
+    if(/\bwhere to go\b/.test(q))return ['tower-walk.html','Start at Tower 14'];
+    if(/\b(food|lunch|restaurant|eat|fish|dinner|meal|buffet|dumplings?|trout)\b/.test(q))return ['lunch.html','Where to eat'];
+    if(/\b(passports?|entry|admission|ferry|ticket (price|cost|office)|entrance (fee|ticket)|how much .*tickets?)\b/.test(q) || /^tickets?$/.test(q))return ['admission.html','Tickets, prices and passports'];
+    if(/\b(zhushikou|qianmen|from beijing|coach|bus from|subway|how to (go|get|reach))\b/.test(q))return ['getting-there.html','Coach and subway from Beijing'];
+    if(/\b(driver|tour|private car|quotes?)\b/.test(q))return ['compare.html','Tour or private car'];
+    if(/\b(towers?|cable car|slide|toboggan|chairlift|hike|walk)\b/.test(q))return ['tower-walk.html','Tower route and lifts'];
+    if(/\b(hours?|how long|how much time|open|opening|close|closed|duration)\b/.test(q))return ['day-plan.html','Hours and time needed'];
+    return null;
+  }
+  function example(age,values){
+    if(!/^[456]$/.test(String(age))||!/^\d+,\d+,\d+,\d+$/.test(String(values)))return null;
+    const [coach,car,basic,guided]=values.split(',').map(Number);
+    if([coach,car,basic,guided].some(n=>!Number.isSafeInteger(n)||n<1))return null;
+    const difference=basic-car;
+    const message=Number(age)===5?
+      'At five, the car looked $'+difference+' cheaper. Its form showed zero for age five, but the offer says under five. Confirm the fare in writing.':
+      'At age '+age+', '+(difference>0?'the English-speaking driver':'the tour without a guide')+' was $'+Math.abs(difference)+' less by fare band. '+(difference>0?'Check the car’s shuttle cost.':'The driver uses a translation app.');
+    return {coach,car,basic,guided,message};
+  }
+  function eventVisible(ms){
+    return ms<Date.parse('2027-01-02T00:00:00+08:00');
+  }
+  function totals(n){
+    if(!/^[1-9]$/.test(String(n)))return null;
+    return [40,55,195].map(v=>'CNY '+v*Number(n));
+  }
+  function leaveTime(at,minutes){
+    if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(at)||!/^\d{1,4}$/.test(String(minutes))||Number(minutes)<1)return null;
+    const [h,m]=at.split(':').map(Number);
+    const result=h*60+m-Number(minutes);
+    if(result<0)return null;
+    return [Math.floor(result/60),result%60].map(x=>String(x).padStart(2,'0')).join(':');
+  }
+  function wallBudget(total,away){
+    if(!/^[1-9]\d{0,2}$/.test(String(total)) || !/^(0|[1-9]\d{0,2})$/.test(String(away)))return null;
+    return Math.max(0,Number(total)-Number(away));
+  }
+  if(typeof module!=='undefined'&&module.exports){module.exports={shortcut,totals,leaveTime,wallBudget,example,eventVisible};return}
+
+  // Hold the default adult fare and both booking links until the selected group is ready.
+  const selected=new URLSearchParams(location.search).get('example');
+  const pending=document.currentScript?.hasAttribute('data-fares') && /^[456]$/.test(selected);
+  if(pending)document.documentElement.classList.add('ct-fares-pending');
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',mount,{once:true});
+  }else mount();
+  function mount(){
+    const all=(sel,scope=document)=>Array.from(scope.querySelectorAll(sel));
+    const by=id=>document.getElementById(id);
+    function refreshEvent(){
+      const past=!eventVisible(Date.now());
+      for(const note of all('.ct-holiday'))note.hidden=past;
+      if(by('sunrise'))by('sunrise').classList.toggle('ct-past',past);
+    }
+    window.addEventListener('pageshow',refreshEvent);
+    refreshEvent();
+    // Only the three documented examples can cross pages. No personal data or storage.
+    const party=by('ct-family-party'),booking=document.querySelector('#booking.ct-pair');
+    if(party||booking){
+      const getCase=(node,age)=>example(age,node.getAttribute('data-case-'+age));
+      if(party){
+        const buttons=all('#ct-ages button');
+        function showParty(age){
+          const c=getCase(party,age);
+          if(!c)return;
+          buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.age===age)));
+          [c.coach,c.car,c.basic,c.guided].forEach((n,i)=>{by('ct-f'+i).textContent='$'+n});
+          by('ct-hotel').href='compare.html?example='+age;
+          by('ct-verdict').textContent=c.message;
+        }
+        buttons.forEach(b=>b.addEventListener('click',()=>showParty(b.dataset.age)));
+        showParty(getCase(party,selected)?selected:'5');
+        by('ct-static').hidden=true;
+        by('ct-ages').hidden=false;
+      }
+      if(booking){
+        const c=getCase(booking,selected);
+        const [adults,family]=all('.ct-cases a');
+        (c?family:adults).setAttribute('aria-current','page');
+        if(c){
+          family.href='family.html?example='+selected;
+          family.textContent='Change age';
+          document.querySelector('.ct-answer').textContent=c.message;
+          booking.querySelector('.ct-stamp strong').textContent='2 adults + ages '+selected+' & 10 · 27 Dec 2026';
+          booking.querySelector('.ct-stamp small').textContent='07:00 · Viator · USD totals · Checked 21 Dec';
+          all('.ct-prices b').forEach((b,i)=>{b.textContent='$'+[c.car,c.guided][i]});
+          booking.querySelector('.ct-low b').textContent='$'+c.basic+' without a guide';
+          booking.querySelector('.ct-warning').textContent='Re-enter all four travellers, including anyone free. Check the final cancellation terms and seat arrangements before paying.';
+          by('refund').querySelector('.ct-rules').textContent='Pickup beyond Beijing’s Fourth Ring Road can cost extra. Check refund terms beside your selected time. The two-adult cancellation example does not establish family terms.';
+          by('wall-time').querySelector('.ct-cite a').href='about.html#age-source';
+        }
+      }
+    }
+    if(pending){
+      const row=getAmountsForRender();
+      if(row)document.documentElement.classList.remove('ct-fares-pending');
+    }
+    function getAmountsForRender(){
+      if(party)return party.querySelector('[aria-pressed="true"]')?.dataset.age===selected;
+      return booking?.querySelector('.ct-stamp strong')?.textContent.includes('ages '+selected+' & 10');
+    }
+    if(by('ct-stop')){
+      const field=by('ct-away'),net=by('ct-net'),box=by('ct-stop');
+      function estimate(){
+        const v=field.value,bad=field.validity.badInput;
+        const n=wallBudget(box.dataset.minutes,v);
+        by('ct-net-example').hidden=!!v||bad;
+        net.textContent=!v&&!bad ? 'Enter your estimate for the 3-hour stop.' :
+          n===null||bad ? 'Enter whole minutes from 0 to 999.' :
+          n===0 ? 'No time left on the wall. Change the plan or ask for a longer stop.' :
+          'Up to '+n+(n===1?' minute':' minutes')+' on the wall, if the full stop is available.';
+      }
+      field.addEventListener('input',estimate);
+      window.addEventListener('pageshow',estimate);
+      box.hidden=false;
+      estimate();
+    }
+    const menus=all('.ct-pop');
+    function dismiss(except){
+      for(const m of menus) if(m!==except)m.open=false;
+    }
+    for(const m of menus) m.addEventListener('toggle',()=>{
+      if(!m.open)return;
+      dismiss(m);
+      if(m.classList.contains('ct-search') && by('issue-query'))by('issue-query').focus();
+    });
+    document.addEventListener('keydown',ev=>{
+      if(ev.key!=='Escape'||ev.defaultPrevented)return;
+      const m=menus.find(el=>el.open);
+      if(m){m.open=false;m.querySelector('summary').focus()}
+    });
+    document.addEventListener('click',ev=>{
+      const link=ev.target.closest('a[href]');
+      if(link||!ev.target.closest('.ct-pop'))dismiss();
+      if(!link || !link.hash || link.pathname!==location.pathname)return;
+      if(link.hash===location.hash)requestAnimationFrame(jump);
+    });
+    document.addEventListener('focusin',ev=>{
+      const active=ev.target.closest('.ct-pop');
+      if(!active)dismiss();
+    });
+
+    const direct=by('ct-direct'),field=by('issue-query');
+    if(direct&&field){
+      function offer(){
+        const match=shortcut(field.value);
+        by('issue-search').classList.toggle('ct-entered',!!field.value.trim());
+        direct.hidden=!match;
+        if(!match){direct.removeAttribute('href');direct.textContent='';return}
+        direct.href=match[0];
+        direct.textContent='Short guide · '+match[1]+' →';
+      }
+      field.addEventListener('input',offer);
+      field.addEventListener('keydown',ev=>{
+        if(ev.isComposing)return;
+        if(ev.key==='Enter'&&!direct.hidden){ev.preventDefault();ev.stopImmediatePropagation();direct.focus()}
+        if(ev.key==='Escape')requestAnimationFrame(offer);
+      },true);
+      by('issue-search').addEventListener('click',offer);
+      window.addEventListener('pageshow',offer);
+      offer();
+    }
+    if(by('ct-adults')){
+      const display=()=>{
+        const values=totals(by('ct-adults').value);
+        if(!values)return;
+        ['ct-entry','ct-shuttle','ct-cable'].forEach((id,i)=>{by(id).textContent=values[i]});
+      };
+      by('ct-people').hidden=false;
+      by('ct-adults').addEventListener('change',display);
+      window.addEventListener('pageshow',display);
+      display();
+    }
+    if(by('ct-clock')){
+      const meal=!!by('meal-time');
+      const update=()=>{
+        const at=by('ct-meet').value,mins=by('ct-min').value;
+        const time=leaveTime(at,mins);
+        by('ct-clock-example').hidden=!!(at||mins);
+        by('ct-leave').textContent= !at||!mins ? 'Enter both values to see your deadline.' :
+          meal&&time ? 'Start lunch by '+time+' Beijing time. If it’s later, skip the sit-down meal.' :
+          time ? 'Leave by '+time+' Beijing time, or earlier if services stop sooner.' :
+            'Check the time and use whole minutes within the same day.';
+      };
+      by('ct-clock').hidden=false;
+      for(const id of ['ct-meet','ct-min'])by(id).addEventListener('input',update);
+      window.addEventListener('pageshow',update);
+      update();
+    }
+
+    const filter=by('ct-filter');
+    function filterNotes(){
+      const words=filter.value.toLowerCase().trim().split(/\s+/);
+      let n=0;
+      for(const entry of all('.ct-log .ct-piece')){
+        const t=entry.textContent.toLowerCase();
+        entry.hidden=!words.every(w=>t.includes(w));
+        if(!entry.hidden)n++;
+      }
+      by('ct-matches').textContent=n?n+(n===1?' note':' notes'):'No matching notes. Try a shorter search.';
+    }
+    if(filter){filter.addEventListener('input',filterNotes);filterNotes()}
+
+    const questions=by('question-groups'),more=by('ct-show');
+    let expanded=false;
+    function trim(){
+      if(!questions||!more)return;
+      const searching=!!by('term').value.trim();
+      const featured=['city','gate','walk','lunch','fish','return'];
+      for(const el of all('details.phrases',questions)){
+        el.classList.toggle('ct-cut',!searching&&!expanded&&!featured.includes(el.id)&&!el.open);
+      }
+      more.hidden=searching;
+      more.textContent=expanded?'Show fewer topics':'Show all '+questions.children.length+' topics';
+    }
+    if(questions&&more){
+      more.addEventListener('click',()=>{expanded=!expanded;trim();questions.scrollIntoView({block:'start'})});
+      by('term').addEventListener('input',trim);
+      by('term').addEventListener('compositionend',trim);
+      by('finder').addEventListener('click',()=>requestAnimationFrame(trim));
+      trim();
+    }
+
+    function reveal(el){
+      if(filter&&el.closest('.ct-log')){filter.value='';filterNotes()}
+      if(questions&&questions.contains(el)){
+        const node=el.closest('details.phrases');
+        if(node)node.classList.remove('ct-cut');
+      }
+      for(let p=el;p;p=p.parentElement){
+        if(p.tagName==='DETAILS')p.open=true;
+      }
+    }
+    for(const box of all('details.ct-fold,details.ct-piece')){
+      box.addEventListener('toggle',()=>{
+        if(!box.open)return;
+        for(const el of box.parentElement.children){
+          if(el!==box && el.matches('details.ct-piece,details.ct-fold'))el.open=false;
+        }
+        if(box.firstElementChild===document.activeElement && box.getBoundingClientRect().top<0)
+          box.scrollIntoView({block:'start'});
+      });
+    }
+    function jump(){
+      if(!location.hash)return;
+      let el;
+      try{el=by(decodeURIComponent(location.hash.slice(1)))}catch{return}
+      if(!el)return;
+      if(el===by('main')){window.scrollTo(0,0);return}
+      reveal(el);
+      if(el.closest('.ct-pop'))return;
+      const aim=el.getClientRects().length?el:el.closest('details.ct-piece,details.ct-fold');
+      if(aim)aim.scrollIntoView({block:'start'});
+    }
+    window.addEventListener('hashchange',jump);
+    if(location.hash)requestAnimationFrame(jump);
+  }
+})();

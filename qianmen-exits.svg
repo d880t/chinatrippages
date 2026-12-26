@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="608" height="600" viewBox="0 0 608 600" role="img" aria-labelledby="title desc">
+<title id="title">Qianmen subway station in Beijing</title>
+<desc id="desc">Nine mapped exits, north up. D and C are west of A and B. E3 is southwest of E1 and E2. G is farther east and I is farthest south. Ask the operator for the pickup point.</desc>
+<rect width="608" height="600" fill="#faf5e8"/>
+<g font-family="Arial,sans-serif" fill="#153e38">
+<text font-family="Georgia,serif" font-size="37" font-weight="bold" x="29" y="52">Qianmen station</text>
+<text font-size="23" x="31" y="90">Beijing · Nine mapped exits</text>
+<path d="M550 87V41m-10 16 10-16 10 16" fill="none" stroke="#153e38" stroke-width="3"/>
+<text x="542" y="31" font-size="21" font-weight="bold">N</text>
+<path d="M30 111H578M30 475H578" stroke="#9eac9b" stroke-width="1.5"/>
+<g text-anchor="middle" font-size="29" font-weight="bold">
+<g fill="#153e38"><circle cx="359.31" cy="145.00" r="9"/><text x="327.31" y="154.00">A</text></g>
+<g fill="#153e38"><circle cx="363.42" cy="221.28" r="9"/><text x="331.42" y="230.28">B</text></g>
+<g fill="#153e38"><circle cx="70.20" cy="232.17" r="9"/><text x="103.20" y="241.17">C</text></g>
+<g fill="#153e38"><circle cx="65.00" cy="150.83" r="9"/><text x="98.00" y="159.83">D</text></g>
+<g fill="#983d23"><circle cx="406.52" cy="276.26" r="9"/><text x="357.52" y="286.26">E1</text></g>
+<g fill="#983d23"><circle cx="474.09" cy="268.49" r="9"/><text x="524.09" y="278.49">E2</text></g>
+<g fill="#983d23"><circle cx="381.50" cy="308.10" r="9"/><text x="382.50" y="352.10">E3</text></g>
+<g fill="#153e38"><circle cx="546.59" cy="387.28" r="9"/><text x="514.59" y="396.28">G</text></g>
+<g fill="#153e38"><circle cx="327.06" cy="441.26" r="9"/><text x="299.06" y="450.26">I</text></g>
+</g>
+<g fill="#91391f" font-size="23"><text x="30" y="341" font-weight="bold">Which E?</text>
+<text x="30" y="375">E1 to E2 · 46 m</text><text x="30" y="406">E1 to E3 · 27 m</text><text x="30" y="437">E2 to E3 · 68 m</text></g>
+<path d="M32 494v12h148v-12" fill="none" stroke="#153e38" stroke-width="3"/>
+<text x="194" y="511" font-size="22">100 m</text><text x="307" y="511" font-size="22">Straight-line distances</text>
+<text x="30" y="548" font-size="23">Check your meeting point with the operator.</text>
+<text x="30" y="581" font-size="19">Map data © OpenStreetMap contributors</text>
+</g></svg>

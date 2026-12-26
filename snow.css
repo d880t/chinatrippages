@@ -1,0 +1,14 @@
+#snowReader .snow-pick{display:flex;align-items:end;flex-wrap:wrap;gap:10px 16px;margin:16px 0 20px}
+#snowReader .snow-pick label{min-width:0}
+#snowReader .snow-pick button{color:var(--ink);background:transparent;border-color:var(--ink)}
+#snowReader .snow-pick button:hover{color:white;background:var(--ink)}
+#snowTable{width:100%;table-layout:fixed;border-collapse:collapse;font:500 clamp(13px,2.4vw,16px)/1.35 var(--sans);font-variant-numeric:tabular-nums}
+#snowTable caption{text-align:left;font:bold 17px/1.4 var(--sans);margin-bottom:8px}
+#snowTable th,#snowTable td{vertical-align:middle;text-align:center;border-block-end:1px solid #a9bda9;padding:8px 0}
+#snowTable tr>:first-child{width:19%;text-align:left}
+#snowTable tr>:last-child{width:29%}
+#snowTable .snow-fall{color:#154968;background:#cae0e6;font-weight:bold}
+#snowTable .snow-cover{background:linear-gradient(to right,#b1cfc3 var(--cover),#f7f4e9 var(--cover));font-weight:650}
+#snowReader #snowRange{border-top:1px solid #9fb4a4;padding-top:18px;margin:20px 0 10px;font:normal clamp(21px,3vw,26px)/1.2 var(--face)}
+#snowReader .sub{margin:12px 0}
+@media(max-width:440px){#snowReader{padding:18px 12px}#snowTable{font-size:12px}#snowReader .snow-pick{column-gap:8px}}

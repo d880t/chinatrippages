@@ -1,0 +1,1338 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="en" viewBox="0 0 1080 1560" width="1080" height="1560">
+<title>Mainland China · 2027 holiday and work calendar</title>
+<desc>Weeks begin on Monday. Circles mark national holiday breaks. Squares mark weekend workdays. Park and transport schedules vary.</desc>
+<rect x="0" y="0" width="1080" height="1560" rx="0" fill="#faf6eb"/>
+<rect x="0" y="0" width="1080" height="140" rx="0" fill="#143e37"/>
+<text x="44" y="42" text-anchor="start" font-size="19" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#ffdebd">RIDGE &amp; GATE     /     TRAVEL CALENDAR</text>
+<text x="40" y="111" text-anchor="start" font-size="67" font-weight="normal" font-family="Georgia,serif" fill="#fffef8">Mainland China</text>
+<text x="1037" y="111" text-anchor="end" font-size="108" font-weight="normal" font-family="Georgia,serif" fill="#fffef8">2027</text>
+<circle cx="59" cy="177" r="15.5" fill="#ac3b21"/>
+<text x="86" y="185" text-anchor="start" font-size="24" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#ac3b21">Holiday break</text>
+<rect x="315" y="162" width="30" height="30" rx="2" fill="#143e37"/>
+<text x="357" y="185" text-anchor="start" font-size="24" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#143e37">Make-up workday</text>
+<text x="1035" y="185" text-anchor="end" font-size="22" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">Weeks start on Monday</text>
+<rect x="35" y="215" width="328" height="292" rx="5" fill="#fffef8"/>
+<rect x="35" y="215" width="328" height="3" rx="0" fill="#143e37"/>
+<text x="50" y="253" text-anchor="start" font-size="30" font-weight="normal" font-family="Georgia,serif" fill="#143e37">January</text>
+<text x="345" y="252" text-anchor="end" font-size="20" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">01</text>
+<rect x="262" y="264" width="88" height="231" rx="4" fill="#f4f0e3"/>
+<text x="70" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">M</text>
+<text x="113" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="156" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">W</text>
+<text x="199" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="242" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">F</text>
+<text x="285" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<text x="328" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<g id="d2027-01-01" data-kind="break">
+<title>Friday, 1 January · New Year holiday break</title>
+<circle cx="242" cy="310" r="15.5" fill="#ac3b21"/>
+<text x="242" y="317" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">1</text>
+</g>
+<g id="d2027-01-02" data-kind="break">
+<title>Saturday, 2 January · New Year holiday break</title>
+<circle cx="285" cy="310" r="15.5" fill="#ac3b21"/>
+<text x="285" y="317" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">2</text>
+</g>
+<g id="d2027-01-03" data-kind="break">
+<title>Sunday, 3 January · New Year holiday break</title>
+<circle cx="328" cy="310" r="15.5" fill="#ac3b21"/>
+<text x="328" y="317" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">3</text>
+</g>
+<g id="d2027-01-04" data-kind="ordinary">
+<text x="70" y="351" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">4</text>
+</g>
+<g id="d2027-01-05" data-kind="ordinary">
+<text x="113" y="351" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">5</text>
+</g>
+<g id="d2027-01-06" data-kind="ordinary">
+<text x="156" y="351" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">6</text>
+</g>
+<g id="d2027-01-07" data-kind="ordinary">
+<text x="199" y="351" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">7</text>
+</g>
+<g id="d2027-01-08" data-kind="ordinary">
+<text x="242" y="351" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">8</text>
+</g>
+<g id="d2027-01-09" data-kind="ordinary">
+<text x="285" y="351" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">9</text>
+</g>
+<g id="d2027-01-10" data-kind="ordinary">
+<text x="328" y="351" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">10</text>
+</g>
+<g id="d2027-01-11" data-kind="ordinary">
+<text x="70" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">11</text>
+</g>
+<g id="d2027-01-12" data-kind="ordinary">
+<text x="113" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">12</text>
+</g>
+<g id="d2027-01-13" data-kind="ordinary">
+<text x="156" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">13</text>
+</g>
+<g id="d2027-01-14" data-kind="ordinary">
+<text x="199" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">14</text>
+</g>
+<g id="d2027-01-15" data-kind="ordinary">
+<text x="242" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">15</text>
+</g>
+<g id="d2027-01-16" data-kind="ordinary">
+<text x="285" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">16</text>
+</g>
+<g id="d2027-01-17" data-kind="ordinary">
+<text x="328" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">17</text>
+</g>
+<g id="d2027-01-18" data-kind="ordinary">
+<text x="70" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">18</text>
+</g>
+<g id="d2027-01-19" data-kind="ordinary">
+<text x="113" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">19</text>
+</g>
+<g id="d2027-01-20" data-kind="ordinary">
+<text x="156" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">20</text>
+</g>
+<g id="d2027-01-21" data-kind="ordinary">
+<text x="199" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">21</text>
+</g>
+<g id="d2027-01-22" data-kind="ordinary">
+<text x="242" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">22</text>
+</g>
+<g id="d2027-01-23" data-kind="ordinary">
+<text x="285" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">23</text>
+</g>
+<g id="d2027-01-24" data-kind="ordinary">
+<text x="328" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">24</text>
+</g>
+<g id="d2027-01-25" data-kind="ordinary">
+<text x="70" y="453" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">25</text>
+</g>
+<g id="d2027-01-26" data-kind="ordinary">
+<text x="113" y="453" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">26</text>
+</g>
+<g id="d2027-01-27" data-kind="ordinary">
+<text x="156" y="453" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">27</text>
+</g>
+<g id="d2027-01-28" data-kind="ordinary">
+<text x="199" y="453" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">28</text>
+</g>
+<g id="d2027-01-29" data-kind="ordinary">
+<text x="242" y="453" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">29</text>
+</g>
+<g id="d2027-01-30" data-kind="ordinary">
+<text x="285" y="453" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">30</text>
+</g>
+<g id="d2027-01-31" data-kind="work">
+<title>Sunday, 31 January · Spring Festival make-up workday</title>
+<rect x="313" y="431" width="30" height="30" rx="2" fill="#143e37"/>
+<text x="328" y="453" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">31</text>
+</g>
+<rect x="376" y="215" width="328" height="292" rx="5" fill="#fffef8"/>
+<rect x="376" y="215" width="328" height="3" rx="0" fill="#143e37"/>
+<text x="391" y="253" text-anchor="start" font-size="30" font-weight="normal" font-family="Georgia,serif" fill="#143e37">February</text>
+<text x="686" y="252" text-anchor="end" font-size="20" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">02</text>
+<rect x="603" y="264" width="88" height="231" rx="4" fill="#f4f0e3"/>
+<text x="411" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">M</text>
+<text x="454" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="497" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">W</text>
+<text x="540" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="583" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">F</text>
+<text x="626" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<text x="669" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<g id="d2027-02-01" data-kind="ordinary">
+<text x="411" y="317" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">1</text>
+</g>
+<g id="d2027-02-02" data-kind="ordinary">
+<text x="454" y="317" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">2</text>
+</g>
+<g id="d2027-02-03" data-kind="ordinary">
+<text x="497" y="317" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">3</text>
+</g>
+<g id="d2027-02-04" data-kind="ordinary">
+<text x="540" y="317" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">4</text>
+</g>
+<g id="d2027-02-05" data-kind="break">
+<title>Friday, 5 February · Spring Festival holiday break</title>
+<circle cx="583" cy="310" r="15.5" fill="#ac3b21"/>
+<text x="583" y="317" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">5</text>
+</g>
+<g id="d2027-02-06" data-kind="break">
+<title>Saturday, 6 February · Spring Festival holiday break</title>
+<circle cx="626" cy="310" r="15.5" fill="#ac3b21"/>
+<text x="626" y="317" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">6</text>
+</g>
+<g id="d2027-02-07" data-kind="break">
+<title>Sunday, 7 February · Spring Festival holiday break</title>
+<circle cx="669" cy="310" r="15.5" fill="#ac3b21"/>
+<text x="669" y="317" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">7</text>
+</g>
+<g id="d2027-02-08" data-kind="break">
+<title>Monday, 8 February · Spring Festival holiday break</title>
+<circle cx="411" cy="344" r="15.5" fill="#ac3b21"/>
+<text x="411" y="351" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">8</text>
+</g>
+<g id="d2027-02-09" data-kind="break">
+<title>Tuesday, 9 February · Spring Festival holiday break</title>
+<circle cx="454" cy="344" r="15.5" fill="#ac3b21"/>
+<text x="454" y="351" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">9</text>
+</g>
+<g id="d2027-02-10" data-kind="break">
+<title>Wednesday, 10 February · Spring Festival holiday break</title>
+<circle cx="497" cy="344" r="15.5" fill="#ac3b21"/>
+<text x="497" y="351" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">10</text>
+</g>
+<g id="d2027-02-11" data-kind="break">
+<title>Thursday, 11 February · Spring Festival holiday break</title>
+<circle cx="540" cy="344" r="15.5" fill="#ac3b21"/>
+<text x="540" y="351" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">11</text>
+</g>
+<g id="d2027-02-12" data-kind="break">
+<title>Friday, 12 February · Spring Festival holiday break</title>
+<circle cx="583" cy="344" r="15.5" fill="#ac3b21"/>
+<text x="583" y="351" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">12</text>
+</g>
+<g id="d2027-02-13" data-kind="break">
+<title>Saturday, 13 February · Spring Festival holiday break</title>
+<circle cx="626" cy="344" r="15.5" fill="#ac3b21"/>
+<text x="626" y="351" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">13</text>
+</g>
+<g id="d2027-02-14" data-kind="work">
+<title>Sunday, 14 February · Spring Festival make-up workday</title>
+<rect x="654" y="329" width="30" height="30" rx="2" fill="#143e37"/>
+<text x="669" y="351" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">14</text>
+</g>
+<g id="d2027-02-15" data-kind="ordinary">
+<text x="411" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">15</text>
+</g>
+<g id="d2027-02-16" data-kind="ordinary">
+<text x="454" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">16</text>
+</g>
+<g id="d2027-02-17" data-kind="ordinary">
+<text x="497" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">17</text>
+</g>
+<g id="d2027-02-18" data-kind="ordinary">
+<text x="540" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">18</text>
+</g>
+<g id="d2027-02-19" data-kind="ordinary">
+<text x="583" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">19</text>
+</g>
+<g id="d2027-02-20" data-kind="ordinary">
+<text x="626" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">20</text>
+</g>
+<g id="d2027-02-21" data-kind="ordinary">
+<text x="669" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">21</text>
+</g>
+<g id="d2027-02-22" data-kind="ordinary">
+<text x="411" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">22</text>
+</g>
+<g id="d2027-02-23" data-kind="ordinary">
+<text x="454" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">23</text>
+</g>
+<g id="d2027-02-24" data-kind="ordinary">
+<text x="497" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">24</text>
+</g>
+<g id="d2027-02-25" data-kind="ordinary">
+<text x="540" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">25</text>
+</g>
+<g id="d2027-02-26" data-kind="ordinary">
+<text x="583" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">26</text>
+</g>
+<g id="d2027-02-27" data-kind="ordinary">
+<text x="626" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">27</text>
+</g>
+<g id="d2027-02-28" data-kind="ordinary">
+<text x="669" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">28</text>
+</g>
+<rect x="717" y="215" width="328" height="292" rx="5" fill="#fffef8"/>
+<rect x="717" y="215" width="328" height="3" rx="0" fill="#143e37"/>
+<text x="732" y="253" text-anchor="start" font-size="30" font-weight="normal" font-family="Georgia,serif" fill="#143e37">March</text>
+<text x="1027" y="252" text-anchor="end" font-size="20" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">03</text>
+<rect x="944" y="264" width="88" height="231" rx="4" fill="#f4f0e3"/>
+<text x="752" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">M</text>
+<text x="795" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="838" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">W</text>
+<text x="881" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="924" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">F</text>
+<text x="967" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<text x="1010" y="284" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<g id="d2027-03-01" data-kind="ordinary">
+<text x="752" y="317" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">1</text>
+</g>
+<g id="d2027-03-02" data-kind="ordinary">
+<text x="795" y="317" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">2</text>
+</g>
+<g id="d2027-03-03" data-kind="ordinary">
+<text x="838" y="317" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">3</text>
+</g>
+<g id="d2027-03-04" data-kind="ordinary">
+<text x="881" y="317" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">4</text>
+</g>
+<g id="d2027-03-05" data-kind="ordinary">
+<text x="924" y="317" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">5</text>
+</g>
+<g id="d2027-03-06" data-kind="ordinary">
+<text x="967" y="317" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">6</text>
+</g>
+<g id="d2027-03-07" data-kind="ordinary">
+<text x="1010" y="317" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">7</text>
+</g>
+<g id="d2027-03-08" data-kind="ordinary">
+<text x="752" y="351" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">8</text>
+</g>
+<g id="d2027-03-09" data-kind="ordinary">
+<text x="795" y="351" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">9</text>
+</g>
+<g id="d2027-03-10" data-kind="ordinary">
+<text x="838" y="351" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">10</text>
+</g>
+<g id="d2027-03-11" data-kind="ordinary">
+<text x="881" y="351" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">11</text>
+</g>
+<g id="d2027-03-12" data-kind="ordinary">
+<text x="924" y="351" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">12</text>
+</g>
+<g id="d2027-03-13" data-kind="ordinary">
+<text x="967" y="351" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">13</text>
+</g>
+<g id="d2027-03-14" data-kind="ordinary">
+<text x="1010" y="351" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">14</text>
+</g>
+<g id="d2027-03-15" data-kind="ordinary">
+<text x="752" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">15</text>
+</g>
+<g id="d2027-03-16" data-kind="ordinary">
+<text x="795" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">16</text>
+</g>
+<g id="d2027-03-17" data-kind="ordinary">
+<text x="838" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">17</text>
+</g>
+<g id="d2027-03-18" data-kind="ordinary">
+<text x="881" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">18</text>
+</g>
+<g id="d2027-03-19" data-kind="ordinary">
+<text x="924" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">19</text>
+</g>
+<g id="d2027-03-20" data-kind="ordinary">
+<text x="967" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">20</text>
+</g>
+<g id="d2027-03-21" data-kind="ordinary">
+<text x="1010" y="385" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">21</text>
+</g>
+<g id="d2027-03-22" data-kind="ordinary">
+<text x="752" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">22</text>
+</g>
+<g id="d2027-03-23" data-kind="ordinary">
+<text x="795" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">23</text>
+</g>
+<g id="d2027-03-24" data-kind="ordinary">
+<text x="838" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">24</text>
+</g>
+<g id="d2027-03-25" data-kind="ordinary">
+<text x="881" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">25</text>
+</g>
+<g id="d2027-03-26" data-kind="ordinary">
+<text x="924" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">26</text>
+</g>
+<g id="d2027-03-27" data-kind="ordinary">
+<text x="967" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">27</text>
+</g>
+<g id="d2027-03-28" data-kind="ordinary">
+<text x="1010" y="419" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">28</text>
+</g>
+<g id="d2027-03-29" data-kind="ordinary">
+<text x="752" y="453" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">29</text>
+</g>
+<g id="d2027-03-30" data-kind="ordinary">
+<text x="795" y="453" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">30</text>
+</g>
+<g id="d2027-03-31" data-kind="ordinary">
+<text x="838" y="453" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">31</text>
+</g>
+<rect x="35" y="519" width="328" height="292" rx="5" fill="#fffef8"/>
+<rect x="35" y="519" width="328" height="3" rx="0" fill="#143e37"/>
+<text x="50" y="557" text-anchor="start" font-size="30" font-weight="normal" font-family="Georgia,serif" fill="#143e37">April</text>
+<text x="345" y="556" text-anchor="end" font-size="20" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">04</text>
+<rect x="262" y="568" width="88" height="231" rx="4" fill="#f4f0e3"/>
+<text x="70" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">M</text>
+<text x="113" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="156" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">W</text>
+<text x="199" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="242" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">F</text>
+<text x="285" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<text x="328" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<g id="d2027-04-01" data-kind="ordinary">
+<text x="199" y="621" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">1</text>
+</g>
+<g id="d2027-04-02" data-kind="ordinary">
+<text x="242" y="621" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">2</text>
+</g>
+<g id="d2027-04-03" data-kind="break">
+<title>Saturday, 3 April · Qingming holiday break</title>
+<circle cx="285" cy="614" r="15.5" fill="#ac3b21"/>
+<text x="285" y="621" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">3</text>
+</g>
+<g id="d2027-04-04" data-kind="break">
+<title>Sunday, 4 April · Qingming holiday break</title>
+<circle cx="328" cy="614" r="15.5" fill="#ac3b21"/>
+<text x="328" y="621" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">4</text>
+</g>
+<g id="d2027-04-05" data-kind="break">
+<title>Monday, 5 April · Qingming holiday break</title>
+<circle cx="70" cy="648" r="15.5" fill="#ac3b21"/>
+<text x="70" y="655" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">5</text>
+</g>
+<g id="d2027-04-06" data-kind="ordinary">
+<text x="113" y="655" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">6</text>
+</g>
+<g id="d2027-04-07" data-kind="ordinary">
+<text x="156" y="655" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">7</text>
+</g>
+<g id="d2027-04-08" data-kind="ordinary">
+<text x="199" y="655" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">8</text>
+</g>
+<g id="d2027-04-09" data-kind="ordinary">
+<text x="242" y="655" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">9</text>
+</g>
+<g id="d2027-04-10" data-kind="ordinary">
+<text x="285" y="655" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">10</text>
+</g>
+<g id="d2027-04-11" data-kind="ordinary">
+<text x="328" y="655" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">11</text>
+</g>
+<g id="d2027-04-12" data-kind="ordinary">
+<text x="70" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">12</text>
+</g>
+<g id="d2027-04-13" data-kind="ordinary">
+<text x="113" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">13</text>
+</g>
+<g id="d2027-04-14" data-kind="ordinary">
+<text x="156" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">14</text>
+</g>
+<g id="d2027-04-15" data-kind="ordinary">
+<text x="199" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">15</text>
+</g>
+<g id="d2027-04-16" data-kind="ordinary">
+<text x="242" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">16</text>
+</g>
+<g id="d2027-04-17" data-kind="ordinary">
+<text x="285" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">17</text>
+</g>
+<g id="d2027-04-18" data-kind="ordinary">
+<text x="328" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">18</text>
+</g>
+<g id="d2027-04-19" data-kind="ordinary">
+<text x="70" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">19</text>
+</g>
+<g id="d2027-04-20" data-kind="ordinary">
+<text x="113" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">20</text>
+</g>
+<g id="d2027-04-21" data-kind="ordinary">
+<text x="156" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">21</text>
+</g>
+<g id="d2027-04-22" data-kind="ordinary">
+<text x="199" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">22</text>
+</g>
+<g id="d2027-04-23" data-kind="ordinary">
+<text x="242" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">23</text>
+</g>
+<g id="d2027-04-24" data-kind="ordinary">
+<text x="285" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">24</text>
+</g>
+<g id="d2027-04-25" data-kind="ordinary">
+<text x="328" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">25</text>
+</g>
+<g id="d2027-04-26" data-kind="ordinary">
+<text x="70" y="757" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">26</text>
+</g>
+<g id="d2027-04-27" data-kind="ordinary">
+<text x="113" y="757" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">27</text>
+</g>
+<g id="d2027-04-28" data-kind="ordinary">
+<text x="156" y="757" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">28</text>
+</g>
+<g id="d2027-04-29" data-kind="ordinary">
+<text x="199" y="757" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">29</text>
+</g>
+<g id="d2027-04-30" data-kind="ordinary">
+<text x="242" y="757" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">30</text>
+</g>
+<rect x="376" y="519" width="328" height="292" rx="5" fill="#fffef8"/>
+<rect x="376" y="519" width="328" height="3" rx="0" fill="#143e37"/>
+<text x="391" y="557" text-anchor="start" font-size="30" font-weight="normal" font-family="Georgia,serif" fill="#143e37">May</text>
+<text x="686" y="556" text-anchor="end" font-size="20" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">05</text>
+<rect x="603" y="568" width="88" height="231" rx="4" fill="#f4f0e3"/>
+<text x="411" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">M</text>
+<text x="454" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="497" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">W</text>
+<text x="540" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="583" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">F</text>
+<text x="626" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<text x="669" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<g id="d2027-05-01" data-kind="break">
+<title>Saturday, 1 May · Labour Day holiday break</title>
+<circle cx="626" cy="614" r="15.5" fill="#ac3b21"/>
+<text x="626" y="621" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">1</text>
+</g>
+<g id="d2027-05-02" data-kind="break">
+<title>Sunday, 2 May · Labour Day holiday break</title>
+<circle cx="669" cy="614" r="15.5" fill="#ac3b21"/>
+<text x="669" y="621" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">2</text>
+</g>
+<g id="d2027-05-03" data-kind="break">
+<title>Monday, 3 May · Labour Day holiday break</title>
+<circle cx="411" cy="648" r="15.5" fill="#ac3b21"/>
+<text x="411" y="655" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">3</text>
+</g>
+<g id="d2027-05-04" data-kind="break">
+<title>Tuesday, 4 May · Labour Day holiday break</title>
+<circle cx="454" cy="648" r="15.5" fill="#ac3b21"/>
+<text x="454" y="655" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">4</text>
+</g>
+<g id="d2027-05-05" data-kind="break">
+<title>Wednesday, 5 May · Labour Day holiday break</title>
+<circle cx="497" cy="648" r="15.5" fill="#ac3b21"/>
+<text x="497" y="655" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">5</text>
+</g>
+<g id="d2027-05-06" data-kind="ordinary">
+<text x="540" y="655" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">6</text>
+</g>
+<g id="d2027-05-07" data-kind="ordinary">
+<text x="583" y="655" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">7</text>
+</g>
+<g id="d2027-05-08" data-kind="work">
+<title>Saturday, 8 May · Labour Day make-up workday</title>
+<rect x="611" y="633" width="30" height="30" rx="2" fill="#143e37"/>
+<text x="626" y="655" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">8</text>
+</g>
+<g id="d2027-05-09" data-kind="ordinary">
+<text x="669" y="655" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">9</text>
+</g>
+<g id="d2027-05-10" data-kind="ordinary">
+<text x="411" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">10</text>
+</g>
+<g id="d2027-05-11" data-kind="ordinary">
+<text x="454" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">11</text>
+</g>
+<g id="d2027-05-12" data-kind="ordinary">
+<text x="497" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">12</text>
+</g>
+<g id="d2027-05-13" data-kind="ordinary">
+<text x="540" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">13</text>
+</g>
+<g id="d2027-05-14" data-kind="ordinary">
+<text x="583" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">14</text>
+</g>
+<g id="d2027-05-15" data-kind="ordinary">
+<text x="626" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">15</text>
+</g>
+<g id="d2027-05-16" data-kind="ordinary">
+<text x="669" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">16</text>
+</g>
+<g id="d2027-05-17" data-kind="ordinary">
+<text x="411" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">17</text>
+</g>
+<g id="d2027-05-18" data-kind="ordinary">
+<text x="454" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">18</text>
+</g>
+<g id="d2027-05-19" data-kind="ordinary">
+<text x="497" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">19</text>
+</g>
+<g id="d2027-05-20" data-kind="ordinary">
+<text x="540" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">20</text>
+</g>
+<g id="d2027-05-21" data-kind="ordinary">
+<text x="583" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">21</text>
+</g>
+<g id="d2027-05-22" data-kind="ordinary">
+<text x="626" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">22</text>
+</g>
+<g id="d2027-05-23" data-kind="ordinary">
+<text x="669" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">23</text>
+</g>
+<g id="d2027-05-24" data-kind="ordinary">
+<text x="411" y="757" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">24</text>
+</g>
+<g id="d2027-05-25" data-kind="ordinary">
+<text x="454" y="757" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">25</text>
+</g>
+<g id="d2027-05-26" data-kind="ordinary">
+<text x="497" y="757" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">26</text>
+</g>
+<g id="d2027-05-27" data-kind="ordinary">
+<text x="540" y="757" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">27</text>
+</g>
+<g id="d2027-05-28" data-kind="ordinary">
+<text x="583" y="757" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">28</text>
+</g>
+<g id="d2027-05-29" data-kind="ordinary">
+<text x="626" y="757" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">29</text>
+</g>
+<g id="d2027-05-30" data-kind="ordinary">
+<text x="669" y="757" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">30</text>
+</g>
+<g id="d2027-05-31" data-kind="ordinary">
+<text x="411" y="791" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">31</text>
+</g>
+<rect x="717" y="519" width="328" height="292" rx="5" fill="#fffef8"/>
+<rect x="717" y="519" width="328" height="3" rx="0" fill="#143e37"/>
+<text x="732" y="557" text-anchor="start" font-size="30" font-weight="normal" font-family="Georgia,serif" fill="#143e37">June</text>
+<text x="1027" y="556" text-anchor="end" font-size="20" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">06</text>
+<rect x="944" y="568" width="88" height="231" rx="4" fill="#f4f0e3"/>
+<text x="752" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">M</text>
+<text x="795" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="838" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">W</text>
+<text x="881" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="924" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">F</text>
+<text x="967" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<text x="1010" y="588" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<g id="d2027-06-01" data-kind="ordinary">
+<text x="795" y="621" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">1</text>
+</g>
+<g id="d2027-06-02" data-kind="ordinary">
+<text x="838" y="621" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">2</text>
+</g>
+<g id="d2027-06-03" data-kind="ordinary">
+<text x="881" y="621" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">3</text>
+</g>
+<g id="d2027-06-04" data-kind="ordinary">
+<text x="924" y="621" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">4</text>
+</g>
+<g id="d2027-06-05" data-kind="ordinary">
+<text x="967" y="621" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">5</text>
+</g>
+<g id="d2027-06-06" data-kind="ordinary">
+<text x="1010" y="621" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">6</text>
+</g>
+<g id="d2027-06-07" data-kind="ordinary">
+<text x="752" y="655" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">7</text>
+</g>
+<g id="d2027-06-08" data-kind="ordinary">
+<text x="795" y="655" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">8</text>
+</g>
+<g id="d2027-06-09" data-kind="break">
+<title>Wednesday, 9 June · Dragon Boat Festival holiday break</title>
+<circle cx="838" cy="648" r="15.5" fill="#ac3b21"/>
+<text x="838" y="655" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">9</text>
+</g>
+<g id="d2027-06-10" data-kind="ordinary">
+<text x="881" y="655" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">10</text>
+</g>
+<g id="d2027-06-11" data-kind="ordinary">
+<text x="924" y="655" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">11</text>
+</g>
+<g id="d2027-06-12" data-kind="ordinary">
+<text x="967" y="655" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">12</text>
+</g>
+<g id="d2027-06-13" data-kind="ordinary">
+<text x="1010" y="655" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">13</text>
+</g>
+<g id="d2027-06-14" data-kind="ordinary">
+<text x="752" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">14</text>
+</g>
+<g id="d2027-06-15" data-kind="ordinary">
+<text x="795" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">15</text>
+</g>
+<g id="d2027-06-16" data-kind="ordinary">
+<text x="838" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">16</text>
+</g>
+<g id="d2027-06-17" data-kind="ordinary">
+<text x="881" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">17</text>
+</g>
+<g id="d2027-06-18" data-kind="ordinary">
+<text x="924" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">18</text>
+</g>
+<g id="d2027-06-19" data-kind="ordinary">
+<text x="967" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">19</text>
+</g>
+<g id="d2027-06-20" data-kind="ordinary">
+<text x="1010" y="689" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">20</text>
+</g>
+<g id="d2027-06-21" data-kind="ordinary">
+<text x="752" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">21</text>
+</g>
+<g id="d2027-06-22" data-kind="ordinary">
+<text x="795" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">22</text>
+</g>
+<g id="d2027-06-23" data-kind="ordinary">
+<text x="838" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">23</text>
+</g>
+<g id="d2027-06-24" data-kind="ordinary">
+<text x="881" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">24</text>
+</g>
+<g id="d2027-06-25" data-kind="ordinary">
+<text x="924" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">25</text>
+</g>
+<g id="d2027-06-26" data-kind="ordinary">
+<text x="967" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">26</text>
+</g>
+<g id="d2027-06-27" data-kind="ordinary">
+<text x="1010" y="723" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">27</text>
+</g>
+<g id="d2027-06-28" data-kind="ordinary">
+<text x="752" y="757" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">28</text>
+</g>
+<g id="d2027-06-29" data-kind="ordinary">
+<text x="795" y="757" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">29</text>
+</g>
+<g id="d2027-06-30" data-kind="ordinary">
+<text x="838" y="757" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">30</text>
+</g>
+<rect x="35" y="823" width="328" height="292" rx="5" fill="#fffef8"/>
+<rect x="35" y="823" width="328" height="3" rx="0" fill="#143e37"/>
+<text x="50" y="861" text-anchor="start" font-size="30" font-weight="normal" font-family="Georgia,serif" fill="#143e37">July</text>
+<text x="345" y="860" text-anchor="end" font-size="20" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">07</text>
+<rect x="262" y="872" width="88" height="231" rx="4" fill="#f4f0e3"/>
+<text x="70" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">M</text>
+<text x="113" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="156" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">W</text>
+<text x="199" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="242" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">F</text>
+<text x="285" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<text x="328" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<g id="d2027-07-01" data-kind="ordinary">
+<text x="199" y="925" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">1</text>
+</g>
+<g id="d2027-07-02" data-kind="ordinary">
+<text x="242" y="925" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">2</text>
+</g>
+<g id="d2027-07-03" data-kind="ordinary">
+<text x="285" y="925" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">3</text>
+</g>
+<g id="d2027-07-04" data-kind="ordinary">
+<text x="328" y="925" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">4</text>
+</g>
+<g id="d2027-07-05" data-kind="ordinary">
+<text x="70" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">5</text>
+</g>
+<g id="d2027-07-06" data-kind="ordinary">
+<text x="113" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">6</text>
+</g>
+<g id="d2027-07-07" data-kind="ordinary">
+<text x="156" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">7</text>
+</g>
+<g id="d2027-07-08" data-kind="ordinary">
+<text x="199" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">8</text>
+</g>
+<g id="d2027-07-09" data-kind="ordinary">
+<text x="242" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">9</text>
+</g>
+<g id="d2027-07-10" data-kind="ordinary">
+<text x="285" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">10</text>
+</g>
+<g id="d2027-07-11" data-kind="ordinary">
+<text x="328" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">11</text>
+</g>
+<g id="d2027-07-12" data-kind="ordinary">
+<text x="70" y="993" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">12</text>
+</g>
+<g id="d2027-07-13" data-kind="ordinary">
+<text x="113" y="993" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">13</text>
+</g>
+<g id="d2027-07-14" data-kind="ordinary">
+<text x="156" y="993" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">14</text>
+</g>
+<g id="d2027-07-15" data-kind="ordinary">
+<text x="199" y="993" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">15</text>
+</g>
+<g id="d2027-07-16" data-kind="ordinary">
+<text x="242" y="993" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">16</text>
+</g>
+<g id="d2027-07-17" data-kind="ordinary">
+<text x="285" y="993" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">17</text>
+</g>
+<g id="d2027-07-18" data-kind="ordinary">
+<text x="328" y="993" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">18</text>
+</g>
+<g id="d2027-07-19" data-kind="ordinary">
+<text x="70" y="1027" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">19</text>
+</g>
+<g id="d2027-07-20" data-kind="ordinary">
+<text x="113" y="1027" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">20</text>
+</g>
+<g id="d2027-07-21" data-kind="ordinary">
+<text x="156" y="1027" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">21</text>
+</g>
+<g id="d2027-07-22" data-kind="ordinary">
+<text x="199" y="1027" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">22</text>
+</g>
+<g id="d2027-07-23" data-kind="ordinary">
+<text x="242" y="1027" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">23</text>
+</g>
+<g id="d2027-07-24" data-kind="ordinary">
+<text x="285" y="1027" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">24</text>
+</g>
+<g id="d2027-07-25" data-kind="ordinary">
+<text x="328" y="1027" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">25</text>
+</g>
+<g id="d2027-07-26" data-kind="ordinary">
+<text x="70" y="1061" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">26</text>
+</g>
+<g id="d2027-07-27" data-kind="ordinary">
+<text x="113" y="1061" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">27</text>
+</g>
+<g id="d2027-07-28" data-kind="ordinary">
+<text x="156" y="1061" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">28</text>
+</g>
+<g id="d2027-07-29" data-kind="ordinary">
+<text x="199" y="1061" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">29</text>
+</g>
+<g id="d2027-07-30" data-kind="ordinary">
+<text x="242" y="1061" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">30</text>
+</g>
+<g id="d2027-07-31" data-kind="ordinary">
+<text x="285" y="1061" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">31</text>
+</g>
+<rect x="376" y="823" width="328" height="292" rx="5" fill="#fffef8"/>
+<rect x="376" y="823" width="328" height="3" rx="0" fill="#143e37"/>
+<text x="391" y="861" text-anchor="start" font-size="30" font-weight="normal" font-family="Georgia,serif" fill="#143e37">August</text>
+<text x="686" y="860" text-anchor="end" font-size="20" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">08</text>
+<rect x="603" y="872" width="88" height="231" rx="4" fill="#f4f0e3"/>
+<text x="411" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">M</text>
+<text x="454" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="497" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">W</text>
+<text x="540" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="583" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">F</text>
+<text x="626" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<text x="669" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<g id="d2027-08-01" data-kind="ordinary">
+<text x="669" y="925" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">1</text>
+</g>
+<g id="d2027-08-02" data-kind="ordinary">
+<text x="411" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">2</text>
+</g>
+<g id="d2027-08-03" data-kind="ordinary">
+<text x="454" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">3</text>
+</g>
+<g id="d2027-08-04" data-kind="ordinary">
+<text x="497" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">4</text>
+</g>
+<g id="d2027-08-05" data-kind="ordinary">
+<text x="540" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">5</text>
+</g>
+<g id="d2027-08-06" data-kind="ordinary">
+<text x="583" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">6</text>
+</g>
+<g id="d2027-08-07" data-kind="ordinary">
+<text x="626" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">7</text>
+</g>
+<g id="d2027-08-08" data-kind="ordinary">
+<text x="669" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">8</text>
+</g>
+<g id="d2027-08-09" data-kind="ordinary">
+<text x="411" y="993" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">9</text>
+</g>
+<g id="d2027-08-10" data-kind="ordinary">
+<text x="454" y="993" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">10</text>
+</g>
+<g id="d2027-08-11" data-kind="ordinary">
+<text x="497" y="993" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">11</text>
+</g>
+<g id="d2027-08-12" data-kind="ordinary">
+<text x="540" y="993" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">12</text>
+</g>
+<g id="d2027-08-13" data-kind="ordinary">
+<text x="583" y="993" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">13</text>
+</g>
+<g id="d2027-08-14" data-kind="ordinary">
+<text x="626" y="993" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">14</text>
+</g>
+<g id="d2027-08-15" data-kind="ordinary">
+<text x="669" y="993" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">15</text>
+</g>
+<g id="d2027-08-16" data-kind="ordinary">
+<text x="411" y="1027" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">16</text>
+</g>
+<g id="d2027-08-17" data-kind="ordinary">
+<text x="454" y="1027" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">17</text>
+</g>
+<g id="d2027-08-18" data-kind="ordinary">
+<text x="497" y="1027" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">18</text>
+</g>
+<g id="d2027-08-19" data-kind="ordinary">
+<text x="540" y="1027" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">19</text>
+</g>
+<g id="d2027-08-20" data-kind="ordinary">
+<text x="583" y="1027" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">20</text>
+</g>
+<g id="d2027-08-21" data-kind="ordinary">
+<text x="626" y="1027" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">21</text>
+</g>
+<g id="d2027-08-22" data-kind="ordinary">
+<text x="669" y="1027" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">22</text>
+</g>
+<g id="d2027-08-23" data-kind="ordinary">
+<text x="411" y="1061" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">23</text>
+</g>
+<g id="d2027-08-24" data-kind="ordinary">
+<text x="454" y="1061" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">24</text>
+</g>
+<g id="d2027-08-25" data-kind="ordinary">
+<text x="497" y="1061" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">25</text>
+</g>
+<g id="d2027-08-26" data-kind="ordinary">
+<text x="540" y="1061" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">26</text>
+</g>
+<g id="d2027-08-27" data-kind="ordinary">
+<text x="583" y="1061" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">27</text>
+</g>
+<g id="d2027-08-28" data-kind="ordinary">
+<text x="626" y="1061" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">28</text>
+</g>
+<g id="d2027-08-29" data-kind="ordinary">
+<text x="669" y="1061" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">29</text>
+</g>
+<g id="d2027-08-30" data-kind="ordinary">
+<text x="411" y="1095" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">30</text>
+</g>
+<g id="d2027-08-31" data-kind="ordinary">
+<text x="454" y="1095" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">31</text>
+</g>
+<rect x="717" y="823" width="328" height="292" rx="5" fill="#fffef8"/>
+<rect x="717" y="823" width="328" height="3" rx="0" fill="#143e37"/>
+<text x="732" y="861" text-anchor="start" font-size="30" font-weight="normal" font-family="Georgia,serif" fill="#143e37">September</text>
+<text x="1027" y="860" text-anchor="end" font-size="20" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">09</text>
+<rect x="944" y="872" width="88" height="231" rx="4" fill="#f4f0e3"/>
+<text x="752" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">M</text>
+<text x="795" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="838" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">W</text>
+<text x="881" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="924" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">F</text>
+<text x="967" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<text x="1010" y="892" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<g id="d2027-09-01" data-kind="ordinary">
+<text x="838" y="925" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">1</text>
+</g>
+<g id="d2027-09-02" data-kind="ordinary">
+<text x="881" y="925" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">2</text>
+</g>
+<g id="d2027-09-03" data-kind="ordinary">
+<text x="924" y="925" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">3</text>
+</g>
+<g id="d2027-09-04" data-kind="ordinary">
+<text x="967" y="925" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">4</text>
+</g>
+<g id="d2027-09-05" data-kind="ordinary">
+<text x="1010" y="925" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">5</text>
+</g>
+<g id="d2027-09-06" data-kind="ordinary">
+<text x="752" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">6</text>
+</g>
+<g id="d2027-09-07" data-kind="ordinary">
+<text x="795" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">7</text>
+</g>
+<g id="d2027-09-08" data-kind="ordinary">
+<text x="838" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">8</text>
+</g>
+<g id="d2027-09-09" data-kind="ordinary">
+<text x="881" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">9</text>
+</g>
+<g id="d2027-09-10" data-kind="ordinary">
+<text x="924" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">10</text>
+</g>
+<g id="d2027-09-11" data-kind="ordinary">
+<text x="967" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">11</text>
+</g>
+<g id="d2027-09-12" data-kind="ordinary">
+<text x="1010" y="959" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">12</text>
+</g>
+<g id="d2027-09-13" data-kind="ordinary">
+<text x="752" y="993" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">13</text>
+</g>
+<g id="d2027-09-14" data-kind="ordinary">
+<text x="795" y="993" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">14</text>
+</g>
+<g id="d2027-09-15" data-kind="break">
+<title>Wednesday, 15 September · Mid-Autumn Festival holiday break</title>
+<circle cx="838" cy="986" r="15.5" fill="#ac3b21"/>
+<text x="838" y="993" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">15</text>
+</g>
+<g id="d2027-09-16" data-kind="ordinary">
+<text x="881" y="993" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">16</text>
+</g>
+<g id="d2027-09-17" data-kind="ordinary">
+<text x="924" y="993" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">17</text>
+</g>
+<g id="d2027-09-18" data-kind="ordinary">
+<text x="967" y="993" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">18</text>
+</g>
+<g id="d2027-09-19" data-kind="ordinary">
+<text x="1010" y="993" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">19</text>
+</g>
+<g id="d2027-09-20" data-kind="ordinary">
+<text x="752" y="1027" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">20</text>
+</g>
+<g id="d2027-09-21" data-kind="ordinary">
+<text x="795" y="1027" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">21</text>
+</g>
+<g id="d2027-09-22" data-kind="ordinary">
+<text x="838" y="1027" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">22</text>
+</g>
+<g id="d2027-09-23" data-kind="ordinary">
+<text x="881" y="1027" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">23</text>
+</g>
+<g id="d2027-09-24" data-kind="ordinary">
+<text x="924" y="1027" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">24</text>
+</g>
+<g id="d2027-09-25" data-kind="ordinary">
+<text x="967" y="1027" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">25</text>
+</g>
+<g id="d2027-09-26" data-kind="work">
+<title>Sunday, 26 September · National Day make-up workday</title>
+<rect x="995" y="1005" width="30" height="30" rx="2" fill="#143e37"/>
+<text x="1010" y="1027" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">26</text>
+</g>
+<g id="d2027-09-27" data-kind="ordinary">
+<text x="752" y="1061" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">27</text>
+</g>
+<g id="d2027-09-28" data-kind="ordinary">
+<text x="795" y="1061" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">28</text>
+</g>
+<g id="d2027-09-29" data-kind="ordinary">
+<text x="838" y="1061" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">29</text>
+</g>
+<g id="d2027-09-30" data-kind="ordinary">
+<text x="881" y="1061" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">30</text>
+</g>
+<rect x="35" y="1127" width="328" height="292" rx="5" fill="#fffef8"/>
+<rect x="35" y="1127" width="328" height="3" rx="0" fill="#143e37"/>
+<text x="50" y="1165" text-anchor="start" font-size="30" font-weight="normal" font-family="Georgia,serif" fill="#143e37">October</text>
+<text x="345" y="1164" text-anchor="end" font-size="20" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">10</text>
+<rect x="262" y="1176" width="88" height="231" rx="4" fill="#f4f0e3"/>
+<text x="70" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">M</text>
+<text x="113" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="156" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">W</text>
+<text x="199" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="242" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">F</text>
+<text x="285" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<text x="328" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<g id="d2027-10-01" data-kind="break">
+<title>Friday, 1 October · National Day holiday break</title>
+<circle cx="242" cy="1222" r="15.5" fill="#ac3b21"/>
+<text x="242" y="1229" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">1</text>
+</g>
+<g id="d2027-10-02" data-kind="break">
+<title>Saturday, 2 October · National Day holiday break</title>
+<circle cx="285" cy="1222" r="15.5" fill="#ac3b21"/>
+<text x="285" y="1229" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">2</text>
+</g>
+<g id="d2027-10-03" data-kind="break">
+<title>Sunday, 3 October · National Day holiday break</title>
+<circle cx="328" cy="1222" r="15.5" fill="#ac3b21"/>
+<text x="328" y="1229" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">3</text>
+</g>
+<g id="d2027-10-04" data-kind="break">
+<title>Monday, 4 October · National Day holiday break</title>
+<circle cx="70" cy="1256" r="15.5" fill="#ac3b21"/>
+<text x="70" y="1263" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">4</text>
+</g>
+<g id="d2027-10-05" data-kind="break">
+<title>Tuesday, 5 October · National Day holiday break</title>
+<circle cx="113" cy="1256" r="15.5" fill="#ac3b21"/>
+<text x="113" y="1263" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">5</text>
+</g>
+<g id="d2027-10-06" data-kind="break">
+<title>Wednesday, 6 October · National Day holiday break</title>
+<circle cx="156" cy="1256" r="15.5" fill="#ac3b21"/>
+<text x="156" y="1263" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">6</text>
+</g>
+<g id="d2027-10-07" data-kind="break">
+<title>Thursday, 7 October · National Day holiday break</title>
+<circle cx="199" cy="1256" r="15.5" fill="#ac3b21"/>
+<text x="199" y="1263" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">7</text>
+</g>
+<g id="d2027-10-08" data-kind="ordinary">
+<text x="242" y="1263" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">8</text>
+</g>
+<g id="d2027-10-09" data-kind="work">
+<title>Saturday, 9 October · National Day make-up workday</title>
+<rect x="270" y="1241" width="30" height="30" rx="2" fill="#143e37"/>
+<text x="285" y="1263" text-anchor="middle" font-size="21" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#fffef8">9</text>
+</g>
+<g id="d2027-10-10" data-kind="ordinary">
+<text x="328" y="1263" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">10</text>
+</g>
+<g id="d2027-10-11" data-kind="ordinary">
+<text x="70" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">11</text>
+</g>
+<g id="d2027-10-12" data-kind="ordinary">
+<text x="113" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">12</text>
+</g>
+<g id="d2027-10-13" data-kind="ordinary">
+<text x="156" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">13</text>
+</g>
+<g id="d2027-10-14" data-kind="ordinary">
+<text x="199" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">14</text>
+</g>
+<g id="d2027-10-15" data-kind="ordinary">
+<text x="242" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">15</text>
+</g>
+<g id="d2027-10-16" data-kind="ordinary">
+<text x="285" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">16</text>
+</g>
+<g id="d2027-10-17" data-kind="ordinary">
+<text x="328" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">17</text>
+</g>
+<g id="d2027-10-18" data-kind="ordinary">
+<text x="70" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">18</text>
+</g>
+<g id="d2027-10-19" data-kind="ordinary">
+<text x="113" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">19</text>
+</g>
+<g id="d2027-10-20" data-kind="ordinary">
+<text x="156" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">20</text>
+</g>
+<g id="d2027-10-21" data-kind="ordinary">
+<text x="199" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">21</text>
+</g>
+<g id="d2027-10-22" data-kind="ordinary">
+<text x="242" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">22</text>
+</g>
+<g id="d2027-10-23" data-kind="ordinary">
+<text x="285" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">23</text>
+</g>
+<g id="d2027-10-24" data-kind="ordinary">
+<text x="328" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">24</text>
+</g>
+<g id="d2027-10-25" data-kind="ordinary">
+<text x="70" y="1365" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">25</text>
+</g>
+<g id="d2027-10-26" data-kind="ordinary">
+<text x="113" y="1365" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">26</text>
+</g>
+<g id="d2027-10-27" data-kind="ordinary">
+<text x="156" y="1365" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">27</text>
+</g>
+<g id="d2027-10-28" data-kind="ordinary">
+<text x="199" y="1365" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">28</text>
+</g>
+<g id="d2027-10-29" data-kind="ordinary">
+<text x="242" y="1365" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">29</text>
+</g>
+<g id="d2027-10-30" data-kind="ordinary">
+<text x="285" y="1365" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">30</text>
+</g>
+<g id="d2027-10-31" data-kind="ordinary">
+<text x="328" y="1365" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">31</text>
+</g>
+<rect x="376" y="1127" width="328" height="292" rx="5" fill="#fffef8"/>
+<rect x="376" y="1127" width="328" height="3" rx="0" fill="#143e37"/>
+<text x="391" y="1165" text-anchor="start" font-size="30" font-weight="normal" font-family="Georgia,serif" fill="#143e37">November</text>
+<text x="686" y="1164" text-anchor="end" font-size="20" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">11</text>
+<rect x="603" y="1176" width="88" height="231" rx="4" fill="#f4f0e3"/>
+<text x="411" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">M</text>
+<text x="454" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="497" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">W</text>
+<text x="540" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="583" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">F</text>
+<text x="626" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<text x="669" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<g id="d2027-11-01" data-kind="ordinary">
+<text x="411" y="1229" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">1</text>
+</g>
+<g id="d2027-11-02" data-kind="ordinary">
+<text x="454" y="1229" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">2</text>
+</g>
+<g id="d2027-11-03" data-kind="ordinary">
+<text x="497" y="1229" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">3</text>
+</g>
+<g id="d2027-11-04" data-kind="ordinary">
+<text x="540" y="1229" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">4</text>
+</g>
+<g id="d2027-11-05" data-kind="ordinary">
+<text x="583" y="1229" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">5</text>
+</g>
+<g id="d2027-11-06" data-kind="ordinary">
+<text x="626" y="1229" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">6</text>
+</g>
+<g id="d2027-11-07" data-kind="ordinary">
+<text x="669" y="1229" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">7</text>
+</g>
+<g id="d2027-11-08" data-kind="ordinary">
+<text x="411" y="1263" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">8</text>
+</g>
+<g id="d2027-11-09" data-kind="ordinary">
+<text x="454" y="1263" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">9</text>
+</g>
+<g id="d2027-11-10" data-kind="ordinary">
+<text x="497" y="1263" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">10</text>
+</g>
+<g id="d2027-11-11" data-kind="ordinary">
+<text x="540" y="1263" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">11</text>
+</g>
+<g id="d2027-11-12" data-kind="ordinary">
+<text x="583" y="1263" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">12</text>
+</g>
+<g id="d2027-11-13" data-kind="ordinary">
+<text x="626" y="1263" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">13</text>
+</g>
+<g id="d2027-11-14" data-kind="ordinary">
+<text x="669" y="1263" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">14</text>
+</g>
+<g id="d2027-11-15" data-kind="ordinary">
+<text x="411" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">15</text>
+</g>
+<g id="d2027-11-16" data-kind="ordinary">
+<text x="454" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">16</text>
+</g>
+<g id="d2027-11-17" data-kind="ordinary">
+<text x="497" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">17</text>
+</g>
+<g id="d2027-11-18" data-kind="ordinary">
+<text x="540" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">18</text>
+</g>
+<g id="d2027-11-19" data-kind="ordinary">
+<text x="583" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">19</text>
+</g>
+<g id="d2027-11-20" data-kind="ordinary">
+<text x="626" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">20</text>
+</g>
+<g id="d2027-11-21" data-kind="ordinary">
+<text x="669" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">21</text>
+</g>
+<g id="d2027-11-22" data-kind="ordinary">
+<text x="411" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">22</text>
+</g>
+<g id="d2027-11-23" data-kind="ordinary">
+<text x="454" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">23</text>
+</g>
+<g id="d2027-11-24" data-kind="ordinary">
+<text x="497" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">24</text>
+</g>
+<g id="d2027-11-25" data-kind="ordinary">
+<text x="540" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">25</text>
+</g>
+<g id="d2027-11-26" data-kind="ordinary">
+<text x="583" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">26</text>
+</g>
+<g id="d2027-11-27" data-kind="ordinary">
+<text x="626" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">27</text>
+</g>
+<g id="d2027-11-28" data-kind="ordinary">
+<text x="669" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">28</text>
+</g>
+<g id="d2027-11-29" data-kind="ordinary">
+<text x="411" y="1365" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">29</text>
+</g>
+<g id="d2027-11-30" data-kind="ordinary">
+<text x="454" y="1365" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">30</text>
+</g>
+<rect x="717" y="1127" width="328" height="292" rx="5" fill="#fffef8"/>
+<rect x="717" y="1127" width="328" height="3" rx="0" fill="#143e37"/>
+<text x="732" y="1165" text-anchor="start" font-size="30" font-weight="normal" font-family="Georgia,serif" fill="#143e37">December</text>
+<text x="1027" y="1164" text-anchor="end" font-size="20" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">12</text>
+<rect x="944" y="1176" width="88" height="231" rx="4" fill="#f4f0e3"/>
+<text x="752" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">M</text>
+<text x="795" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="838" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">W</text>
+<text x="881" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">T</text>
+<text x="924" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">F</text>
+<text x="967" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<text x="1010" y="1196" text-anchor="middle" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">S</text>
+<g id="d2027-12-01" data-kind="ordinary">
+<text x="838" y="1229" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">1</text>
+</g>
+<g id="d2027-12-02" data-kind="ordinary">
+<text x="881" y="1229" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">2</text>
+</g>
+<g id="d2027-12-03" data-kind="ordinary">
+<text x="924" y="1229" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">3</text>
+</g>
+<g id="d2027-12-04" data-kind="ordinary">
+<text x="967" y="1229" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">4</text>
+</g>
+<g id="d2027-12-05" data-kind="ordinary">
+<text x="1010" y="1229" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">5</text>
+</g>
+<g id="d2027-12-06" data-kind="ordinary">
+<text x="752" y="1263" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">6</text>
+</g>
+<g id="d2027-12-07" data-kind="ordinary">
+<text x="795" y="1263" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">7</text>
+</g>
+<g id="d2027-12-08" data-kind="ordinary">
+<text x="838" y="1263" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">8</text>
+</g>
+<g id="d2027-12-09" data-kind="ordinary">
+<text x="881" y="1263" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">9</text>
+</g>
+<g id="d2027-12-10" data-kind="ordinary">
+<text x="924" y="1263" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">10</text>
+</g>
+<g id="d2027-12-11" data-kind="ordinary">
+<text x="967" y="1263" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">11</text>
+</g>
+<g id="d2027-12-12" data-kind="ordinary">
+<text x="1010" y="1263" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">12</text>
+</g>
+<g id="d2027-12-13" data-kind="ordinary">
+<text x="752" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">13</text>
+</g>
+<g id="d2027-12-14" data-kind="ordinary">
+<text x="795" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">14</text>
+</g>
+<g id="d2027-12-15" data-kind="ordinary">
+<text x="838" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">15</text>
+</g>
+<g id="d2027-12-16" data-kind="ordinary">
+<text x="881" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">16</text>
+</g>
+<g id="d2027-12-17" data-kind="ordinary">
+<text x="924" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">17</text>
+</g>
+<g id="d2027-12-18" data-kind="ordinary">
+<text x="967" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">18</text>
+</g>
+<g id="d2027-12-19" data-kind="ordinary">
+<text x="1010" y="1297" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">19</text>
+</g>
+<g id="d2027-12-20" data-kind="ordinary">
+<text x="752" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">20</text>
+</g>
+<g id="d2027-12-21" data-kind="ordinary">
+<text x="795" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">21</text>
+</g>
+<g id="d2027-12-22" data-kind="ordinary">
+<text x="838" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">22</text>
+</g>
+<g id="d2027-12-23" data-kind="ordinary">
+<text x="881" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">23</text>
+</g>
+<g id="d2027-12-24" data-kind="ordinary">
+<text x="924" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">24</text>
+</g>
+<g id="d2027-12-25" data-kind="ordinary">
+<text x="967" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">25</text>
+</g>
+<g id="d2027-12-26" data-kind="ordinary">
+<text x="1010" y="1331" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">26</text>
+</g>
+<g id="d2027-12-27" data-kind="ordinary">
+<text x="752" y="1365" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">27</text>
+</g>
+<g id="d2027-12-28" data-kind="ordinary">
+<text x="795" y="1365" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">28</text>
+</g>
+<g id="d2027-12-29" data-kind="ordinary">
+<text x="838" y="1365" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">29</text>
+</g>
+<g id="d2027-12-30" data-kind="ordinary">
+<text x="881" y="1365" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">30</text>
+</g>
+<g id="d2027-12-31" data-kind="ordinary">
+<text x="924" y="1365" text-anchor="middle" font-size="21" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">31</text>
+</g>
+<text x="48" y="1447" text-anchor="start" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#ac3b21">1–3 Jan</text>
+<text x="139" y="1447" text-anchor="start" font-size="18" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">New Year</text>
+<text x="306" y="1447" text-anchor="start" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#ac3b21">5–13 Feb</text>
+<text x="397" y="1447" text-anchor="start" font-size="18" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">Spring Festival</text>
+<text x="564" y="1447" text-anchor="start" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#ac3b21">3–5 Apr</text>
+<text x="655" y="1447" text-anchor="start" font-size="18" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">Qingming</text>
+<text x="822" y="1447" text-anchor="start" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#ac3b21">1–5 May</text>
+<text x="913" y="1447" text-anchor="start" font-size="18" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">Labour Day</text>
+<text x="48" y="1481" text-anchor="start" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#ac3b21">9 Jun</text>
+<text x="139" y="1481" text-anchor="start" font-size="18" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">Dragon Boat Festival</text>
+<text x="384" y="1481" text-anchor="start" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#ac3b21">15 Sep</text>
+<text x="475" y="1481" text-anchor="start" font-size="18" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">Mid-Autumn Festival</text>
+<text x="720" y="1481" text-anchor="start" font-size="17" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#ac3b21">1–7 Oct</text>
+<text x="811" y="1481" text-anchor="start" font-size="18" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#143e37">National Day</text>
+<rect x="44" y="1501" width="992" height="1" rx="0" fill="#abc1b5"/>
+<text x="45" y="1536" text-anchor="start" font-size="20" font-weight="bold" font-family="Helvetica,Arial,sans-serif" fill="#143e37">Check park hours and transport separately.</text>
+<text x="1035" y="1536" text-anchor="end" font-size="18" font-weight="normal" font-family="Helvetica,Arial,sans-serif" fill="#4c665f">National schedule checked 15 Dec 2026</text>
+</svg>
