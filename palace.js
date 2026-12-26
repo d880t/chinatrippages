@@ -32,7 +32,34 @@
       'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT10M','DESCRIPTION:Check Palace Museum ticket release',
       'END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
   }
-  if(typeof module!=='undefined'&&module.exports){module.exports={plan,reminder,fmt,beijingDay};return}
+  function planText(day,adults,extra,slot,now){
+    const r=plan(day,adults,extra,slot,now);
+    if(!r||!['wait','check','today'].includes(r.state))return '';
+    const date=ms=>new Intl.DateTimeFormat('en-GB',{weekday:'short',year:'numeric',month:'short',day:'numeric',timeZone:'Asia/Shanghai'}).format(ms);
+    const count=adults===1?'1 adult':adults+' adults';
+    const galleries=['no extra galleries','one extra gallery each','both extra galleries each'][extra];
+    const when=r.state==='wait'?'Scheduled ticket release on '+date(r.release)+' at 20:00 Beijing time (12:00 UTC).':
+      r.state==='check'?'The scheduled release has passed. Check the Palace Museum for remaining tickets.':
+      'An existing reservation is required on the visit date. No same-day ticket sales.';
+    return [
+      'Forbidden City, Beijing · Plan only, no booking confirmation',
+      date(Date.parse(day+'T00:00Z'))+' · '+(slot==='am'?'Morning':'Afternoon')+' entry',
+      'Regular gate hours for this ticket '+r.opens+'–'+r.cutoff+' Beijing time. Allow time for security.',
+      when,
+      'Standard estimate for '+count+', '+galleries+' · CNY '+r.total+' total.',
+      'Confirm the date and hours with the Palace Museum. Bring the original passport used to book.',
+      'Choose the visit date again to check the plan. The link does not save selections.',
+      'https://chinatrippages.com/forbidden-city.html#planner'
+    ].join('\n');
+  }
+  function nextBoundary(now,day,r){
+    const midnight=Date.parse(beijingDay(now)+'T00:00Z')+16*HOUR;
+    if(!r||r.state==='late'||r.state==='monday')return midnight;
+    const [h,m]=r.cutoff.split(':').map(Number);
+    const cutoff=Date.parse(day+'T00:00Z')+(h-8)*HOUR+m*60000;
+    return Math.min(...[midnight,r.release,cutoff].filter(time=>time>now));
+  }
+  if(typeof module!=='undefined'&&module.exports){module.exports={plan,reminder,fmt,beijingDay,planText,nextBoundary};return}
   const el=id=>document.getElementById(id),form=el('palace-form');
   if(!form)return;
   const visit=el('pal-day'),alertButton=el('pal-save'),choice=el('pal-zone');
@@ -41,11 +68,58 @@
   choice.options[0].textContent='This device · '+zoneLabel(zone);
   function limits(now){visit.min=beijingDay(now);visit.max=beijingDay(now+365*DAY)}
   function show(id,s){el('pal-'+id).textContent=s}
+  function renderNote(text){
+    const note=el('note-plan'),field=el('text-plan');
+    if(!note||!field)return;
+    if(text!==field.value){
+      field.value=text;
+      field.setSelectionRange(0,0);
+      el('note-alert').hidden=true;
+    }
+    if(!text)note.open=false;
+    note.hidden=!text;
+  }
+  let boundaryTimer;
+  function guardNote(event){
+    const field=el('text-plan');
+    if(!field)return;
+    const before=field.value;
+    refresh();
+    if(!field.value||field.value!==before){
+      if(event.cancelable)event.preventDefault();
+      if(field.value){
+        field.setSelectionRange(0,0);
+        el('note-alert').hidden=false;
+      }
+    }
+  }
+  if(el('text-plan')){
+    const field=el('text-plan');
+    for(const name of ['pointerdown','focus','keydown','selectstart','contextmenu','copy']){
+      field.addEventListener(name,guardNote,true);
+    }
+    window.addEventListener('focus',refresh);
+    el('note-plan').addEventListener('toggle',()=>{if(el('note-plan').open)refresh()});
+  }
+  for(const key of ['plan','gate']){
+    const field=el('text-'+key),pick=el('select-'+key);
+    if(!field||!pick)continue;
+    pick.hidden=false;
+    pick.addEventListener('click',()=>{
+      if(key==='plan')refresh();
+      if(!field.value)return;
+      field.focus();
+      field.select();
+    });
+  }
   function refresh(){
     const now=Date.now();
     limits(now);
     let num=Number(el('pal-count').value),extra=Number(el('pal-extra').value);
     const result=plan(visit.value,num,extra,el('pal-slot').value,now);
+    renderNote(planText(visit.value,num,extra,el('pal-slot').value,now));
+    clearTimeout(boundaryTimer);
+    boundaryTimer=setTimeout(refresh,Math.max(1,nextBoundary(now,visit.value,result)-Date.now()));
     alertButton.hidden=true;
     el('pal-lines').hidden=!result;
     if(!result){show('message','Choose a valid visit date within the next 365 days in Beijing.');return null}
