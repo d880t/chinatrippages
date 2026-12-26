@@ -17,7 +17,7 @@
 <meta content="See which passport to bring, how to fill in the booking form and when to add a shuttle or cable car to your Mutianyu admission ticket." name="description"/>
 <link href="pages-mark.svg" rel="icon" type="image/svg+xml"/><link href="journal.css?v=50" rel="stylesheet"/>
 <script defer="" src="issue.js?v=122"></script>
-<link href="pages.css?v=10" rel="stylesheet"/><script defer="" src="pages.js?v=10"></script></head>
+<link href="pages.css?v=10" rel="stylesheet"/><script defer="" src="pages.js?v=11"></script><link rel="stylesheet" href="visit.css?v=1"><script defer src="visit.js?v=1"></script></head>
 <body class="ct-admission"><a class="skip" href="#main">Skip to content</a>
 <header class="ct-top ct-wrap">
 <a href="index.html" class="ct-logo"><img src="pages-mark.svg" width="39" height="36" alt="">China Trip Pages</a>
@@ -54,20 +54,34 @@
     <div class="ct-spread">
       <article class="ct-sheet">
         <div class="ct-kicker"><svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v3m0 3v2m0 3v3"/></svg> Mutianyu &nbsp;/&nbsp; Beijing</div>
-        <h1>Tickets &amp; passport</h1><p class="ct-answer">Bring every original passport. For Tower 14 by cable car, choose the last row. Already booked a tour? Check what it covers first.</p>
-        <section class="ct-alert" id="sunrise">
-    <h2>Sunrise · 1 Jan 2027</h2>
-    <p>The park lists a <b>CNY 200 sunrise ticket</b> with entry, shuttle and round-trip cable car. The CNY 138 gift set alone gives no entry.</p>
-    <p>Trip.com restricts entry before 07:30 and lists standard admission after 08:00. Confirm your exact package and entry time before booking a ride. <a class="" href="about.html#sunrise-source">Read both notices</a>.</p></section><section id="cost" class="ct-price">
+        <h1>Tickets &amp; passport</h1><p class="ct-answer">Bring each original passport. For the CNY 40 adult ticket, choose Ordinary tickets. The first offer may be a postcard bundle.</p>
+        <div class="visit-card" id="visit" role="region" aria-label="Check a visit date">
+<div id="visit-tools" hidden>
+<div class="visit-line"><label for="park-day">Visit date</label><span id="visit-clock"></span></div>
+<div class="visit-edit"><input type="date" id="park-day" required><button type="button" id="visit-today">Today</button></div>
+<div aria-live="polite" aria-atomic="true">
+<div class="visit-times" id="visit-times"><strong id="visit-label"></strong>
+<small>Regular schedule · Beijing time</small>
+<div class="visit-grid"><span>Opens<b id="gate-opens"></b></span><span>Sales end<b id="gate-sales"></b></span><span>Last entry<b id="gate-last"></b></span><span>Closes<b id="gate-closes"></b></span></div></div>
+<p id="visit-note"></p></div>
+<a id="visit-event" href="admission.html#sunrise" hidden>1 January sunrise rules</a>
+<div class="visit-actions" id="visit-links"><a id="visit-link" href="day-plan.html" data-page="day-plan.html">Plan the day</a><button id="copy-plan" type="button">Copy day plan</button></div>
+<p id="visit-result" role="status"></p><textarea id="visit-copy" readonly aria-label="Copy this plan" hidden></textarea></div>
+<div class="visit-actions"><a href="https://en.mutianyugreatwall.com/Info">Park notices ↗</a><a href="https://en.mutianyugreatwall.com/reservation-center/tickets">Official ticket slots ↗</a></div>
+<small>Choose your date again on the park site. Check for closures and available slots.</small><p class="visit-backup">Blank ticket page? <a href="https://us.trip.com/travel-guide/attraction/beijing/mutianyu-great-wall-75609/">Check Trip.com ↗</a> Select your date again. Compare inclusions and cancellation rules. We earn nothing from this link.</p>
+</div><section id="cost" class="ct-price">
     <h2>Regular adult tickets</h2>
-    <p class="ct-footnote">Adult prices checked 16 December 2026. Confirm your date before paying.</p>
+    <p class="ct-footnote">Adult prices checked 26 December 2026. If your tour includes admission, skip the extra entry ticket.</p>
     <label hidden id="ct-people">Adults
     <select id="ct-adults"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
     <dl aria-live="polite" aria-atomic="true">
     <div><dt>Entry only</dt><dd id="ct-entry">CNY 40</dd></div>
     <div><dt>Entry + return park shuttle</dt><dd id="ct-shuttle">CNY 55</dd></div>
     <div><dt>Entry + return shuttle + return cable car to Tower 14</dt><dd id="ct-cable">CNY 195</dd></div>
-    </dl><p>Travel from Beijing, food and the Tower 6 rides cost extra.</p></section><div class="ct-actions"><a class="ct-btn" href="https://en.mutianyugreatwall.com/reservation-center/tickets">Open official ticket page</a></div><p class="ct-footnote"><a class="" href="family.html#child-entry">Child entry and ride rules</a></p><section><h2>On the booking form</h2><p>Choose a date, morning or afternoon, and one ordinary ticket per visitor. “Ferry ticket” means the park bus. Match each passport and check the total. Save the confirmation. <a class="" href="mutianyu-tickets.html#booking-help">Paid but no ticket?</a></p></section><section><h2>At the gate</h2><p>Bring each original passport. For an official passport booking, show it at the designated gate. Use the North Ticket Gate for the enclosed cable car. A reseller may require voucher exchange first.</p></section>
+    </dl><p>Travel from Beijing, food and the Tower 6 rides cost extra.</p></section><div class="ct-actions"><a class="ct-btn" href="https://en.mutianyugreatwall.com/reservation-center/tickets">Open official ticket page</a></div><p class="ct-footnote"><a class="" href="family.html#child-entry">Child entry and ride rules</a></p><section><h2>On the booking form</h2><p>Scroll past the photos to <b>Book online</b>. Choose your date and a time slot. Check admission and cable car availability separately. A number on the calendar does not confirm that the gate is open.</p><ol><li>For regular entry, pick <b>Ordinary tickets</b> and the adult general admission option (CNY 40).</li><li>Add <b>Ferry Ticket</b> for the park shuttle (CNY 15). This covers travel inside the park only.</li><li>For Tower 14, choose <b>Cable car ticket</b> and the two-way option (CNY 140). Look for CNY 195 per adult with all three items.</li></ol><p>Recheck each quantity, the total and your passport details. Save the confirmation. <a class="" href="mutianyu-tickets.html#booking-help">Paid but no ticket?</a></p></section><p class="visit-rule">Conflicting hours? The booking banner can differ from the <a href="https://en.mutianyugreatwall.com/">seasonal schedule</a>. If it says “Closed” or no time is available, confirm with the park before travelling. A blank calendar may still be loading.</p><section class="ct-alert" id="sunrise">
+    <h2>Sunrise · 1 Jan 2027</h2>
+    <p>The park lists a <b>CNY 200 sunrise ticket</b> with entry, shuttle and round-trip cable car. The CNY 138 gift set alone gives no entry.</p>
+    <p>Trip.com restricts entry before 07:30 and lists standard admission after 08:00. Confirm your exact package and entry time before booking a ride. <a class="" href="about.html#sunrise-source">Read both notices</a>.</p></section><section><h2>At the gate</h2><p>Bring each original passport. For an official passport booking, show it at the designated gate. Use the North Ticket Gate for the enclosed cable car. A reseller may require voucher exchange first.</p></section>
         <div class="ct-readon"><a class="" href="mutianyu-tickets.html#book-with-passport">Booking steps &amp; gate checks</a><a class="" href="mutianyu-tickets.html">Full guide</a></div>
         <a class="ct-next" href="tower-walk.html"><span>Next guide<strong>Which way up?</strong></span><svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a>
       </article>

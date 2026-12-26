@@ -1,0 +1,26 @@
+.ct-date-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:5px 0;border-top:1px solid var(--rule);font:500 14px/1.3 var(--sans);text-decoration:none;color:var(--ink)}
+.ct-date-strip b,.ct-sheet .visit-card a,.ct-sheet .visit-card button{color:var(--red);font:650 15px/1.3 var(--sans);text-decoration:underline;text-underline-offset:3px}
+.ct-date-strip b{white-space:nowrap}
+.ct-sheet .visit-card{margin:16px 0;padding:14px 16px;background:#eff4ee;border:1px solid #d9e3d9;border-radius:9px;font:400 15px/1.42 var(--sans);color:var(--ink)}
+.visit-line,.visit-edit,.visit-actions{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.visit-line label,.visit-line strong{font-weight:700}
+.visit-line span{font-size:14px}
+.ct-sheet .visit-card button{appearance:none;background:none;border:none;padding:0;cursor:pointer;min-height:42px}
+.visit-edit{margin-top:6px;flex-wrap:nowrap}
+.visit-edit input{min-width:0;max-width:100%;min-height:42px;flex:1;background:white;border:1px solid #83998e;border-radius:5px;padding:5px 9px;color:inherit;font:500 16px/1.35 var(--sans)}
+.visit-edit button{flex:none}
+.ct-sheet .visit-card p{font:inherit;margin:8px 0 0;color:inherit}
+.visit-actions a{display:inline-flex;min-height:42px;align-items:center}
+.visit-times{margin-top:9px;border-block:1px solid #c7d6cc;padding:8px 0}
+.visit-times small{display:block;font-size:13px}
+.visit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px;gap:5px}
+.visit-grid b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.visit-grid span{font-size:13px}
+.visit-card textarea{width:100%;min-height:145px;font:400 16px/1.42 var(--sans);margin-top:7px}
+.visit-card #visit-result:empty{display:none}
+.visit-card #visit-result{font-size:14px}
+.ct-sheet .ct-side-price b[data-check],.ct-sheet .ct-fares dd[data-check]{font:700 17px/1.2 var(--sans);letter-spacing:0;color:#943417}
+.ct-sheet .visit-rule{font:500 15px/1.4 var(--sans);border-left:3px solid var(--red);padding-left:10px;margin:10px 0;color:var(--ink)}
+@media(max-width:420px){.ct-sheet .visit-card{padding:12px}.ct-date-strip{font-size:13px}.ct-date-strip b{font-size:13px}.visit-line span{font-size:13px}.visit-grid b{font-size:16px}.visit-grid span{font-size:12px}}
+@media(max-width:355px){.visit-grid{grid-template-columns:repeat(2,1fr)}.visit-line{gap:3px}.ct-date-strip span{max-width:165px}}
+.ct-sheet .visit-card .visit-backup{border-top:1px solid #c7d6cc;font-size:14px;padding-top:9px}

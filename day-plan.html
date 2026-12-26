@@ -17,7 +17,7 @@
 <meta content="Check seasonal opening hours, last ticket sales and entry times. Work out how much of a day trip from Beijing you can spend on the Great Wall." name="description"/>
 <link href="pages-mark.svg" rel="icon" type="image/svg+xml"/><link href="journal.css?v=50" rel="stylesheet"/>
 <script defer="" src="issue.js?v=122"></script>
-<link href="pages.css?v=10" rel="stylesheet"/><script defer="" src="pages.js?v=10"></script></head>
+<link href="pages.css?v=10" rel="stylesheet"/><script defer="" src="pages.js?v=11"></script><link rel="stylesheet" href="visit.css?v=1"><script defer src="visit.js?v=1"></script></head>
 <body class="ct-day-plan"><a class="skip" href="#main">Skip to content</a>
 <header class="ct-top ct-wrap">
 <a href="index.html" class="ct-logo"><img src="pages-mark.svg" width="39" height="36" alt="">China Trip Pages</a>
@@ -55,7 +55,21 @@
       <article class="ct-sheet">
         <div class="ct-kicker"><svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg> Mutianyu &nbsp;/&nbsp; Beijing</div>
         <h1>How long do I need?</h1><p class="ct-answer">Allow a full day from Beijing. One coach trip took 8 hours 15 minutes, including 5 hours 10 minutes at the park. Add hotel transfers.</p>
-        <p class="ct-footnote ct-holiday"><a class="" href="admission.html#sunrise">1 Jan 2027 · Sunrise entry has separate rules</a></p><table class="ct-hours"><caption>Regular hours in Beijing time</caption>
+        <div class="visit-card" id="visit" role="region" aria-label="Check a visit date">
+<div id="visit-tools" hidden>
+<div class="visit-line"><label for="park-day">Visit date</label><span id="visit-clock"></span></div>
+<div class="visit-edit"><input type="date" id="park-day" required><button type="button" id="visit-today">Today</button></div>
+<div aria-live="polite" aria-atomic="true">
+<div class="visit-times" id="visit-times"><strong id="visit-label"></strong>
+<small>Regular schedule · Beijing time</small>
+<div class="visit-grid"><span>Opens<b id="gate-opens"></b></span><span>Sales end<b id="gate-sales"></b></span><span>Last entry<b id="gate-last"></b></span><span>Closes<b id="gate-closes"></b></span></div></div>
+<p id="visit-note"></p></div>
+<a id="visit-event" href="admission.html#sunrise" hidden>1 January sunrise rules</a>
+<div class="visit-actions" id="visit-links"><a id="visit-link" href="admission.html" data-page="admission.html">Ticket costs</a><button id="copy-plan" type="button">Copy day plan</button></div>
+<p id="visit-result" role="status"></p><textarea id="visit-copy" readonly aria-label="Copy this plan" hidden></textarea></div>
+<div class="visit-actions"><a href="https://en.mutianyugreatwall.com/Info">Park notices ↗</a><a href="https://en.mutianyugreatwall.com/reservation-center/tickets">Official ticket slots ↗</a></div>
+<small>Choose your date again on the park site. Check for closures and available slots.</small>
+</div><p class="ct-footnote ct-holiday"><a class="" href="admission.html#sunrise">1 Jan 2027 · Sunrise entry has separate rules</a></p><table class="ct-hours"><caption>Regular hours in Beijing time</caption>
         <thead><tr><th scope="col">Dates</th><th scope="col">16 Nov<br>–15 Mar</th><th scope="col" colspan="2">16 Mar–15 Nov</th></tr>
         <tr><th scope="col">Days</th><th scope="col">Daily</th><th scope="col">Mon–Fri</th><th scope="col">Sat–Sun</th></tr></thead>
         <tbody><tr><th scope="row">Open</th><td>08:00</td><td>07:30</td><td>07:30</td></tr>

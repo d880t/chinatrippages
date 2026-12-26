@@ -44,7 +44,7 @@
     if([coach,car,basic,guided].some(n=>!Number.isSafeInteger(n)||n<1))return null;
     const difference=basic-car;
     const message=Number(age)===5?
-      'At five, the car looked $'+difference+' cheaper. Its form showed zero for age five, but the offer says under five. Confirm the fare in writing.':
+      'Ask for a written quote for age five. The car form showed zero, but the listing only promises free travel under five. Confirm the total for all four and a child seat before paying.':
       'At age '+age+', '+(difference>0?'the English-speaking driver':'the tour without a guide')+' was $'+Math.abs(difference)+' less by fare band. '+(difference>0?'Check the car’s shuttle cost.':'The driver uses a translation app.');
     return {coach,car,basic,guided,message};
   }
@@ -97,6 +97,9 @@
           buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.age===age)));
           [c.coach,c.car,c.basic,c.guided].forEach((n,i)=>{by('ct-f'+i).textContent='$'+n});
           by('ct-hotel').href='compare.html?example='+age;
+          const price=by('ct-f1');
+          price.toggleAttribute('data-check',String(age)==='5');
+          if(String(age)==='5')price.textContent='Get quote';
           by('ct-verdict').textContent=c.message;
         }
         buttons.forEach(b=>b.addEventListener('click',()=>showParty(b.dataset.age)));
@@ -112,9 +115,14 @@
           family.href='family.html?example='+selected;
           family.textContent='Change age';
           document.querySelector('.ct-answer').textContent=c.message;
-          booking.querySelector('.ct-stamp strong').textContent='2 adults + ages '+selected+' & 10 · 27 Dec 2026';
+          booking.querySelector('.ct-stamp strong').textContent='Example · 2 adults + ages '+selected+' & 10 · 27 Dec 2026';
           booking.querySelector('.ct-stamp small').textContent='07:00 · Viator · USD totals · Checked 21 Dec';
           all('.ct-prices b').forEach((b,i)=>{b.textContent='$'+[c.car,c.guided][i]});
+          if(selected==='5'){
+            const price=booking.querySelector('.ct-prices b');
+            price.setAttribute('data-check','');
+            price.textContent='Get quote';
+          }
           booking.querySelector('.ct-low b').textContent='$'+c.basic+' without a guide';
           booking.querySelector('.ct-warning').textContent='Re-enter all four travellers, including anyone free. Check the final cancellation terms and seat arrangements before paying.';
           by('refund').querySelector('.ct-rules').textContent='Pickup beyond Beijing’s Fourth Ring Road can cost extra. Check refund terms beside your selected time. The two-adult cancellation example does not establish family terms.';
