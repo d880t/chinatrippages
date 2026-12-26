@@ -1,0 +1,41 @@
+/* Route choices, related reading and photographs use the journal's type scale. */
+#choose-route{display:grid;grid-template-columns:minmax(230px,1fr) 2fr;gap:16px 5%;padding:24px 0 28px;border-top:1px solid var(--rule)}
+#choose-route h2{font:400 clamp(27px,2.45vw,37px)/1.12 var(--face);letter-spacing:-.035em;margin:0 0 12px}
+#choose-route a,.reading-jump a,.reading-bridge a,.archive-credits a,.reading figcaption a{color:var(--red);text-underline-offset:3px}
+#choose-route a,.reading-jump,.reading-bridge{font:600 15px/1.45 var(--sans)}
+.route-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.route-options details{border-block:1px solid var(--rule);padding:0}
+.route-options summary{font:600 17px/1.35 var(--sans);cursor:pointer;padding:14px 0;color:var(--ink)}
+.route-options summary::marker{color:var(--red)}
+.route-options p,.archive-credits,.ct-side .reading-side p{font:400 16px/1.48 var(--sans);color:var(--text)}
+.route-options a{display:block;padding:7px 0}
+.route-options details[open]{padding-bottom:10px}
+.reading-jump,.reading-bridge{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;border-block:1px solid var(--rule);padding:9px 0;margin-block:12px 24px}
+.reading-jump a,.reading-bridge a{display:inline-block;padding:9px 0}
+.reading-jump a:last-child{margin-left:auto}
+.ct-side .reading-side{border-bottom:1px solid var(--rule);margin:0 0 24px;padding:0 0 14px}
+.ct-side .reading-side a{display:block;border:0;padding:0;min-height:0;color:var(--ink);text-decoration:none}
+.ct-side .reading-side img{display:block;width:100%;height:auto;margin:0 0 15px}
+.ct-side .reading-side span{display:block;color:var(--red);font:650 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.ct-side .reading-side strong{display:block;font:400 27px/1.12 var(--face);margin:8px 0;letter-spacing:-.025em;text-wrap:pretty}
+.ct-side .reading-side a:hover strong,.ct-side .reading-side .archive-link{text-decoration:underline;text-underline-offset:3px}
+.ct-side .reading-side .archive-link{font:400 13px/1.55 var(--sans);padding:9px 0;color:var(--text)}
+.reading .note-picture{margin:0}
+.reading .note-picture img{height:auto;max-width:100%;display:block}
+.reading .diary-copy h2{margin:30px 0 12px;font-size:clamp(29px,2.6vw,40px)}
+.reading .diary-copy section h2{margin-top:10px}
+.reading aside .note-picture,.reading aside p+p{margin-top:18px}
+.reading aside a{line-height:1.5}
+#travel-diaries .diary-grid{grid-template-columns:minmax(0,1.584fr) minmax(0,1.333fr) minmax(0,1.5fr)}
+#travel-diaries>p a{margin:0}
+@media(min-width:681px){#travel-diaries .diary-grid h3{font-size:clamp(23px,2.15vw,32px);text-wrap:balance}}
+.archive-credits{padding:24px 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+.archive-credits li{margin:9px 0}
+@media(max-width:900px){#choose-route{grid-template-columns:1fr}.reading-jump a:last-child{margin-left:0}}
+@media(max-width:680px){
+ .route-options,#travel-diaries .diary-grid{grid-template-columns:1fr}
+ .route-options{gap:0}.route-options details{border-bottom:0}.route-options details:last-child{border-bottom:1px solid var(--rule)}
+ .reading-jump{gap:3px 18px}.reading-jump a{min-height:42px}
+ .reading .diary-intro h1{font-size:clamp(39px,10.6vw,53px)}
+}
+@media print{.reading-side,.reading-jump,.reading-bridge{display:none}}

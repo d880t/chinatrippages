@@ -340,6 +340,25 @@
     const q = normalise(text);
     const result = (kind, notice, hits = []) => ({kind, notice, hits});
     const section = key => suggestion(entries.find(row => row[0] === key));
+
+    const storyQuery = q.replace(/\b(mutianyu|great wall|beijing|china|at|the|of|about|read|watch)\b/g, ' ').replace(/\s+/g,' ').trim();
+    const diaries = [{"href": "north-gate-hike.html", "title": "Ten minutes to spare at the coach", "note": "The wait for a second bus came before the first step on the wall.", "section": "Travel diary · On foot"}, {"href": "sunset-toboggan.html", "title": "A sunset at the end of the queue", "note": "One ride mattered more to this visitor than a long walk on the wall.", "section": "Travel diary · The slide"}, {"href": "wall-with-parents.html", "title": "Saving Thursday for the Great Wall", "note": "A family gave the wall a full day and took the cable car up.", "section": "Travel diary · With parents"}];
+    const films = [{"href": "grandparents-at-mutianyu.html", "title": "A day at Mutianyu with Grandma and Grandpa", "note": "Dory · Watch the full film here", "section": "Travel film"}, {"href": "kids-at-mutianyu.html", "title": "At Mutianyu, tired before the cable car", "note": "BOBO · Watch the full film here", "section": "Travel film"}, {"href": "summer-at-mutianyu.html", "title": "Two ideas of a good summer climb at Mutianyu", "note": "Yu Jian Run · Watch the full film here", "section": "Travel film"}];
+    if (/^(?:films?|full films?|videos?|vlogs?|travel (?:films?|videos?)|bilibili)$/.test(storyQuery))
+      return result('passage', '', films);
+    if (/^(?:(?:travel(?:ler|lers)?|trip) )?(?:diar(?:y|ies)|stor(?:y|ies)|reports?|travelogues?)$|^(?:xiaohongshu|red ?note|xhs)(?: (?:diaries|stories))?$/.test(storyQuery))
+      return result('passage', '', diaries);
+    if (/^(?:travel stories and films|stories and films)$/.test(storyQuery))
+      return result('passage', '', [ {href:'index.html#travel-diaries',title:'Travel diaries',section:'Read',note:'Three visits to the wall'}, {href:'index.html#traveller-stories',title:'Travel films',section:'Watch',note:'Three full films'} ]);
+    if (/^(?:choose a route|route picker|which route|compare routes)$/.test(storyQuery))
+      return result('passage', '', [{href:'index.html#choose-route',title:'Choose a route',section:'Trip planning',note:'Compare a short walk, the slide and a hike.'}]);
+    const authorIndex = ['ting ting ting ting','miao miao','ka bei xi','dory','bobo','yu jian run'].indexOf(storyQuery);
+    if (authorIndex >= 0) return result('passage','',[diaries.concat(films)[authorIndex]]);
+    if (/\b(?:diary|story|stories|diaries|trip report)\b/.test(storyQuery)) {
+      if (/\b(?:hike|hiking|coach|north gate)\b/.test(storyQuery)) return result('passage','',[diaries[0]]);
+      if (/\b(?:slide|sunset|queue|toboggan)\b/.test(storyQuery)) return result('passage','',[diaries[1]]);
+      if (/\b(?:parents|family)\b/.test(storyQuery)) return result('passage','',[diaries[2],films[0],films[1]]);
+    }
     const local = /\bmutianyu\b/.test(q);
     // Keep questions about a return journey away from outbound boarding instructions.
     if (/^(?:(?:how (?:do (?:i|we)|can (?:i|we)|to) (?:get|go|travel)|getting|going) (?:back from mutianyu(?: great wall)?(?: to beijing)?|from mutianyu(?: great wall)? (?:back )?to beijing)|(?:back|return) from mutianyu(?: great wall)?(?: to beijing)?)$/.test(q)) {
