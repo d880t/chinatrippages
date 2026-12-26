@@ -51,9 +51,14 @@
   function eventVisible(ms){
     return ms<Date.parse('2027-01-02T00:00:00+08:00');
   }
-  function totals(n){
+  function totals(n,covered=[]){
     if(!/^[1-9]$/.test(String(n)))return null;
-    return [40,55,195].map(v=>'CNY '+v*Number(n));
+    const prices=[['entry',40],['shuttle',15],['cable',140]];
+    let running=0;
+    return prices.map(([item,price])=>{
+      if(!covered.includes(item))running+=price;
+      return 'CNY '+running*Number(n);
+    });
   }
   function leaveTime(at,minutes){
     if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(at)||!/^\d{1,4}$/.test(String(minutes))||Number(minutes)<1)return null;
@@ -206,11 +211,17 @@
     }
     if(by('ct-adults')){
       const display=()=>{
-        const values=totals(by('ct-adults').value);
+        const items=all('#covered-rides input:checked').map(input=>input.value);
+        const values=totals(by('ct-adults').value,items);
         if(!values)return;
         ['ct-entry','ct-shuttle','ct-cable'].forEach((id,i)=>{by(id).textContent=values[i]});
       };
       by('ct-people').hidden=false;
+      if(by('covered-rides')){
+        by('covered-rides').hidden=false;
+        by('ct-balance').hidden=false;
+        by('covered-rides').addEventListener('change',display);
+      }
       by('ct-adults').addEventListener('change',display);
       window.addEventListener('pageshow',display);
       display();
