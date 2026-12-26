@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://chinatrippages.com/forbidden-city.html">
 <meta property="og:image" content="https://chinatrippages.com/palace-gate.svg">
 <meta property="og:image:alt" content="Illustration of the Meridian Gate">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://chinatrippages.com/forbidden-city.html", "name": "Forbidden City Tickets, Release Time & Gates | China Trip Pages", "headline": "Forbidden City tickets", "description": "Check Forbidden City prices and your local booking time. Book tickets with a passport on the museum’s website and see what to do if tickets sell out.", "mainEntityOfPage": "https://chinatrippages.com/forbidden-city.html", "inLanguage": "en", "image": "https://chinatrippages.com/palace-gate.svg", "author": {"@type": "Organization", "name": "China Trip Pages", "url": "https://chinatrippages.com/about.html"}, "dateCreated": "2026-12-26T21:03+08:00", "dateModified": "2026-12-27T04:30+08:00"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://chinatrippages.com/forbidden-city.html", "name": "Forbidden City Tickets, Release Time & Gates | China Trip Pages", "headline": "Forbidden City tickets", "description": "Check Forbidden City prices and your local booking time. Book tickets with a passport on the museum’s website and see what to do if tickets sell out.", "mainEntityOfPage": "https://chinatrippages.com/forbidden-city.html", "inLanguage": "en", "image": "https://chinatrippages.com/palace-gate.svg", "author": {"@type": "Organization", "name": "China Trip Pages", "url": "https://chinatrippages.com/about.html"}, "dateCreated": "2026-12-26T21:03+08:00", "dateModified": "2026-12-27T05:34+08:00"}</script>
 <link rel="icon" href="pages-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="journal.css?v=50"><link rel="stylesheet" href="pages.css?v=10">
 <link rel="stylesheet" href="destinations.css?v=1">
@@ -28,8 +28,18 @@
 .palace .trip-note [hidden],.palace .trip-note[hidden]{display:none}
 .palace .trip-note :focus-visible{outline:3px solid #9b481b;outline-offset:2px}
 @media print{.palace .trip-note{display:none}}
+
+#two-days{scroll-margin-top:5rem}
+.pair-tool:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;background:#f1f4ed;padding:1rem;border-radius:.8rem}
+.pair-tool label{font-weight:700}
+.pair-tool input,.pair-tool select,.pair-tool button{font:inherit;font-size:1rem;box-sizing:border-box;width:100%;min-width:0;min-height:46px;padding:.5rem;border:1px solid #718478;border-radius:.45rem;background:#fff;color:#173d31}
+.pair-tool button{background:#174839;color:white;cursor:pointer;font-weight:700}
+.pair-tool [hidden]{display:none}
+.pair-tool p,.pair-tool [role=status]{margin:.2rem 0;font-size:.96rem;line-height:1.45}
+#pair-days{white-space:pre-line;display:block}
+.pair-example summary{cursor:pointer;font-weight:700;padding:.65rem 0;color:#174839;text-decoration:underline;text-underline-offset:.22em}
 </style>
-<script defer src="palace.js?v=2"></script></head>
+<script defer src="palace.js?v=3"></script></head>
 <body class="ct-palace"><a class="skip" href="#main">Skip to content</a><header class="ct-top ct-wrap">
 <a href="index.html" class="ct-logo"><img src="pages-mark.svg" width="39" height="36" alt="">China Trip Pages</a>
 <nav class="ct-nav" aria-label="Main">
@@ -70,7 +80,7 @@
 <h1>Forbidden City tickets</h1>
 <p class="pal-lead">Tickets open <strong>7 days ahead at 20:00 Beijing time</strong>. Take the original passport you booked with to the <strong>Meridian Gate</strong>. Morning tickets must be checked by noon.</p>
 <p class="pal-note">Full-price adult entry costs <strong>CNY 40</strong> (Nov–Mar) or <strong>CNY 60</strong> (Apr–Oct). The Treasure Gallery and the Gallery of Clocks cost extra.</p>
-<div class="pal-jump"><a href="#planner">Local time &amp; total ↓</a><a href="https://bookingticket.dpm.org.cn/">Official tickets ↗</a><a href="#sold-out">Sold out?</a><a href="#gate">Which gate?</a><a href="#guide">Audio &amp; tours</a><a href="#two-hours">Two-hour route</a><a href="#evening">Dinner after your visit</a></div>
+<div class="pal-jump"><a href="#planner">Local time &amp; total ↓</a><a href="https://bookingticket.dpm.org.cn/">Official tickets ↗</a><a href="#sold-out">Sold out?</a><a href="#gate">Which gate?</a><a href="#guide">Audio &amp; tours</a><a href="#two-hours">Two-hour route</a><a href="#two-days">Two days in Beijing</a><a href="#evening">Dinner after your visit</a></div>
 <p class="pal-note">The museum normally closes on Mondays, except public holidays. It does not sell same-day tickets. Check the official calendar for exceptions.</p>
 </div>
 <section id="planner" class="pal-panel" aria-labelledby="pal-heading">
@@ -104,6 +114,31 @@
 </div>
 <div class="pal-article">
 <nav class="pal-jump" aria-label="Ticket guide"><a href="#steps">How to book</a><a href="#fees">Prices &amp; hours</a><a href="#gate">Gate route</a><a href="#lunch">Lunch inside</a><a href="#after">After the north gate</a><a href="#guide">Guided tours</a><a href="#audio-guide">Audio guide</a><a href="#english-tour">English tour fees</a></nav>
+<section id="two-days" aria-labelledby="pair-heading">
+<h2 id="pair-heading">Two days in Beijing</h2>
+<p>Give the Forbidden City and the Great Wall at Mutianyu a day each. Put the palace first if both days work. On a regular Monday, go to the Wall instead. Check holiday openings and closures at both sites.</p>
+<div class="pair-tool" id="pair-tool" hidden>
+<label for="pair-start">First full day in Beijing</label>
+<input id="pair-start" type="date" autocomplete="off">
+<label for="pair-order">When will you visit the palace?</label>
+<select id="pair-order"><option value="auto">No tickets · Help me choose</option><option value="first">Day 1 · Need tickets</option><option value="second">Day 2 · Need tickets</option><option value="booked1">Day 1 · Already booked</option><option value="booked2">Day 2 · Already booked</option></select>
+<p>Have palace tickets? Match your confirmed day. If only the Wall is booked, choose the other day for the palace. Palace tickets cannot change dates or sessions.</p>
+<div role="status" aria-live="polite" aria-atomic="true"><strong id="pair-days"></strong><span id="pair-next"></span></div>
+<button type="button" id="pair-use" hidden>Use this palace date</button>
+</div>
+<p><a href="https://bookingticket.dpm.org.cn/">Palace calendar ↗</a> · <a href="day-plan.html">Check Wall hours</a></p>
+<p>For the Wall day, <a href="getting-there.html#costs">price a bus or coach</a> or <a href="compare.html#booking">compare a car and a guided tour</a>. Book palace entry separately.</p>
+<details class="pair-example"><summary>Two adults · A January booking timeline</summary>
+<p>Example checked 27 Dec 2026. All times are in Beijing. These prices and deadlines apply only to the examples below.</p>
+<ol>
+<li><strong>Tue 5 Jan 2027, 20:00</strong> · Try for two palace tickets for 12 Jan. If sold out, check another date before committing to a Wall trip.</li>
+<li><strong>Before Sun 10 Jan, 07:00</strong> · Both 07:00 Wall options below showed free cancellation until this cutoff. That left 4 days and 11 hours from the scheduled palace release. Check your own confirmation.</li>
+<li><strong>Mon 11 Jan, 07:00</strong> · Viator hotel pickup in central Beijing. The private car was USD 176 for two, the guided tour USD 260. Both included entry and listed a three-hour stop. Transfers inside the park take up some of that time.</li>
+<li><strong>Tue 12 Jan</strong> · Palace entry for two full-price adults costs CNY 80 in winter. Bring both original passports to the Meridian Gate for your reserved session.</li>
+</ol>
+<p>Base cost for two with the car <strong>USD 176 + CNY 80</strong>, or with the guide <strong>USD 260 + CNY 80</strong>. Add travel to the palace, optional galleries, meals, tips and Wall lifts or slides. The tour included the park shuttle. Ask about the car’s shuttle fee.</p>
+</details>
+</section>
 <section id="steps">
 <h2>How to book with a foreign passport</h2>
 <ol><li>Start at the <a href="https://intl.dpm.org.cn/visit.html">Palace Museum</a>. Choose <strong>Book Tickets</strong>. Check the address is <strong>bookingticket.dpm.org.cn</strong>. The Palace Museum is the Forbidden City in Beijing.</li>
@@ -191,7 +226,7 @@ https://chinatrippages.com/forbidden-city.html#gate</textarea>
 <p>Book direct if you just need admission. The museum says it has not authorised third parties to resell its tickets. If you want a guide, first check how your museum reservation will be confirmed.</p>
 <p>We checked an English small-group listing on Viator (11301P67). It listed 2–3 hours and palace admission. Only the square option included Tiananmen Square, and hotel transport was excluded. The operator warns that the square may close at short notice.</p>
 <aside><strong>Ask before paying</strong><p>“I have a palace ticket for my visit date. Can I book guiding alone? Does this option include a square reservation? Where do we meet, and what happens if admission cannot be confirmed?”</p></aside>
-<p>Keep the Great Wall for a separate day if you can. A drive back to Beijing leaves little room for a fixed palace entry time. <a href="index.html#guides">Plan a Mutianyu day</a> or <a href="compare.html#booking">compare Great Wall cars and tours</a>. Those trips are for Mutianyu only.</p>
+<p>A long drive back from Mutianyu can leave little time for a fixed palace entry. <a href="#two-days">Plan separate days for the Wall and the palace</a>.</p>
 </section>
 <section id="evening" aria-labelledby="evening-title">
 <h2 id="evening-title">Dinner after the Forbidden City?</h2>
@@ -206,7 +241,7 @@ https://chinatrippages.com/forbidden-city.html#gate</textarea>
 <a id="viator-evening" class="pal-primary" href="https://www.viator.com/tours/Beijing/Beijing-Hutong-Walking-Food-and-Beer-Tour/d321-7494P5?pid=P00340547&amp;mcid=42383&amp;medium=link&amp;campaign=bj-fc-evening" rel="sponsored noopener" aria-describedby="evening-disclosure">Check dinner times on Viator ↗</a>
 </section>
 <section id="sources" class="pal-sources">
-<h2>How we checked</h2><div class="pal-rubric">By <a href="about.html">China Trip Pages</a> · Checked <time datetime="2026-12-26T21:03+08:00">26 December 2026</time> · Jingshan notes updated <time datetime="2026-12-27T01:04+08:00">27 December 2026 at 01:04 Beijing time</time> · Group notes added <time datetime="2026-12-27T01:27+08:00">27 December 2026 at 01:27 Beijing time</time> · English guide fees checked <time datetime="2026-12-27T01:51+08:00">27 December 2026 at 01:51 Beijing time</time> · Lunch notes edited <time datetime="2026-12-27T03:01+08:00">27 December 2026 at 03:01 Beijing time</time> (map and rules checked 27 December 2026) · Dinner notes edited <time datetime="2026-12-27T04:04+08:00">27 December 2026 at 04:04 Beijing time</time> · Two-hour route edited <time datetime="2026-12-27T04:30+08:00">27 December 2026 at 04:30 Beijing time</time></div>
+<h2>How we checked</h2><div class="pal-rubric">By <a href="about.html">China Trip Pages</a> · Checked <time datetime="2026-12-26T21:03+08:00">26 December 2026</time> · Jingshan notes updated <time datetime="2026-12-27T01:04+08:00">27 December 2026 at 01:04 Beijing time</time> · Group notes added <time datetime="2026-12-27T01:27+08:00">27 December 2026 at 01:27 Beijing time</time> · English guide fees checked <time datetime="2026-12-27T01:51+08:00">27 December 2026 at 01:51 Beijing time</time> · Lunch notes edited <time datetime="2026-12-27T03:01+08:00">27 December 2026 at 03:01 Beijing time</time> (map and rules checked 27 December 2026) · Dinner notes edited <time datetime="2026-12-27T04:04+08:00">27 December 2026 at 04:04 Beijing time</time> · Two-hour route edited <time datetime="2026-12-27T04:30+08:00">27 December 2026 at 04:30 Beijing time</time> · Two-day plan added <time datetime="2026-12-27T05:34+08:00">27 December 2026 at 05:34 Beijing time</time></div>
 <p>On 26 December 2026 we selected 29 December, Afternoon and one standard ticket on the museum’s English form. We stopped at sign-in. No ticket was purchased. The later steps follow the museum’s progress labels. Times are regular schedules. Check for holiday changes, including Lunar New Year’s Eve.</p>
 <p>On 27 December 2026 we checked both two-hour routes on the Palace Museum map. The highlights above follow Route 1. The 45 minutes in our example is an assumption, not a measured journey.</p>
 <p>On 27 December 2026 we compared the meeting instructions in Lost Plate’s Beijing Hutong Evening Food Tour FAQ with the start times and price details for two adults on Viator (product 7494P5). We did not book the walk or time the journey from the palace.</p>

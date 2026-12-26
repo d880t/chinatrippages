@@ -59,7 +59,52 @@
     const cutoff=Date.parse(day+'T00:00Z')+(h-8)*HOUR+m*60000;
     return Math.min(...[midnight,r.release,cutoff].filter(time=>time>now));
   }
-  if(typeof module!=='undefined'&&module.exports){module.exports={plan,reminder,fmt,beijingDay,planText,nextBoundary};return}
+  function pairPlan(first,order,now=Date.now()){
+    if(!['first','second','auto','booked1','booked2'].includes(order)||!plan(first,1,0,'am',now)||
+        first<=beijingDay(now)||first>beijingDay(now+364*DAY))return null;
+    const a=Date.parse(first+'T00:00Z'),b=a+DAY;
+    const swap=order==='second'||order==='booked2'||(order==='auto'&&new Date(a).getUTCDay()===1);
+    const palace=iso(swap?b:a),wall=iso(swap?a:b),r=plan(palace,1,0,'am',now);
+    return {palace,wall,state:r.state,release:r.release};
+  }
+  function dayName(instant){
+    return new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',
+      year:'numeric',timeZone:'UTC'}).format(instant);
+  }
+  function pairRender(now){
+    const tool=el('pair-tool');
+    if(!tool)return;
+    const first=el('pair-start'),use=el('pair-use'),days=el('pair-days'),next=el('pair-next');
+    first.min=beijingDay(now+DAY);
+    first.max=beijingDay(now+364*DAY);
+    const r=pairPlan(first.value,el('pair-order').value,now);
+    use.hidden=true;
+    days.textContent='';
+    if(!r){
+      next.textContent='Choose a first day from tomorrow through '+dayName(Date.parse(first.max+'T00:00Z'))+' (Beijing).';
+      return;
+    }
+    const label=day=>dayName(Date.parse(day+'T00:00Z'));
+    const wall=label(r.wall)+' · Mutianyu';
+    const palace=label(r.palace)+' · Forbidden City';
+    const booked=['booked1','booked2'].includes(el('pair-order').value);
+    if(booked){
+      days.textContent=(r.wall<r.palace?[wall,palace]:[palace,wall]).join('\n');
+      next.textContent=(r.state==='monday'?'The palace normally closes on Mondays. Confirm the exception with the museum before planning the Wall day. ':'Check the Wall calendar for the other day. ')+'Keep your confirmed palace date and session. Bring the original passport used for each ticket to the Meridian Gate.';
+      return;
+    }
+    if(r.state==='monday'){
+      days.textContent=palace;
+      next.textContent='This fixed date is a Monday. The palace normally closes. Check the museum calendar for an exception before booking anything else. Keep existing bookings unchanged.';
+      return;
+    }
+    days.textContent=(r.wall<r.palace?[wall,palace]:[palace,wall]).join('\n');
+    next.textContent=(r.state==='wait'?'Palace tickets normally go on sale on '+dayName(r.release)+' at 20:00 Beijing time. ':'The scheduled palace release has passed. Check for remaining tickets. ')+'Confirm both calendars. This plan checks no availability.';
+    use.textContent='Use '+label(r.palace)+' in the ticket planner';
+    use.hidden=false;
+    return r;
+  }
+  if(typeof module!=='undefined'&&module.exports){module.exports={pairPlan,plan,reminder,fmt,beijingDay,planText,nextBoundary};return}
   const el=id=>document.getElementById(id),form=el('palace-form');
   if(!form)return;
   const visit=el('pal-day'),alertButton=el('pal-save'),choice=el('pal-zone');
@@ -115,6 +160,7 @@
   function refresh(){
     const now=Date.now();
     limits(now);
+    pairRender(now);
     let num=Number(el('pal-count').value),extra=Number(el('pal-extra').value);
     const result=plan(visit.value,num,extra,el('pal-slot').value,now);
     renderNote(planText(visit.value,num,extra,el('pal-slot').value,now));
@@ -155,5 +201,19 @@
     let a=document.createElement('a');a.href=url;a.download='forbidden-city-'+visit.value+'.ics';a.click();
     setTimeout(()=>URL.revokeObjectURL(url),30000);
   });
+  if(el('pair-tool')){
+    for(const field of [el('pair-start'),el('pair-order')]){
+      for(const event of ['input','change'])field.addEventListener(event,()=>pairRender(Date.now()));
+    }
+    el('pair-use').addEventListener('click',()=>{
+      const r=pairRender(Date.now());
+      if(!r)return;
+      visit.value=r.palace;
+      refresh();
+      visit.focus({preventScroll:true});
+      el('planner').scrollIntoView({block:'start'});
+    });
+    el('pair-tool').hidden=false;
+  }
   refresh();window.setInterval(refresh,30000);
 })();
