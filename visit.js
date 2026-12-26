@@ -39,6 +39,20 @@
   }
   if (typeof module !== 'undefined' && module.exports) { module.exports = {plan, summary, beijing}; return; }
   const el = id => document.getElementById(id);
+  const copyGuide = el('copy-guide');
+  if (copyGuide) {
+    const canonical = document.querySelector('link[rel="canonical"]').href;
+    copyGuide.hidden = false;
+    copyGuide.addEventListener('click', async () => {
+      const result = el('guide-result');
+      try {
+        await navigator.clipboard.writeText(canonical);
+        result.textContent = 'Guide link copied.';
+      } catch {
+        result.textContent = canonical;
+      }
+    });
+  }
   const home = el('today-hours');
   const field = el('park-day');
   if (!home && !field) return;

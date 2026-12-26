@@ -24,3 +24,13 @@
 @media(max-width:420px){.ct-sheet .visit-card{padding:12px}.ct-date-strip{font-size:13px}.ct-date-strip b{font-size:13px}.visit-line span{font-size:13px}.visit-grid b{font-size:16px}.visit-grid span{font-size:12px}}
 @media(max-width:355px){.visit-grid{grid-template-columns:repeat(2,1fr)}.visit-line{gap:3px}.ct-date-strip span{max-width:165px}}
 .ct-sheet .visit-card .visit-backup{border-top:1px solid #c7d6cc;font-size:14px;padding-top:9px}
+.save-card{display:grid;grid-template-columns:clamp(72px,23%,110px) minmax(0,1fr);align-items:center;gap:14px;margin:20px 0;padding:14px;border:1px solid #cedbd5;border-radius:12px;background:#eff5ef;color:var(--ink);scroll-margin-top:80px}
+.save-card img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 2px 6px #112d241e}
+.save-card figcaption{font:400 15px/1.4 var(--sans);color:var(--ink);margin:0}
+.save-card strong,.save-card span{display:block}
+.save-card strong{font-size:18px}
+.save-card figcaption div,.card-list{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}
+.ct-sheet .save-card figcaption a,.save-card figcaption button,.card-list a{display:inline-flex;align-items:center;font:650 15px/1.2 var(--sans);color:var(--red);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer}
+.save-card button[hidden]{display:none}
+.save-card output{display:block;overflow-wrap:anywhere;font-size:14px}
+@media(max-width:420px){.save-card{gap:10px;padding:10px}.save-card figcaption div{column-gap:12px}.save-card figcaption button,.ct-sheet .save-card figcaption a{font-size:14px}}
