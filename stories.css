@@ -1,0 +1,62 @@
+/* Traveller stories share the guide's masthead and paper colours. */
+.diary-collection{border-top:1px solid var(--rule);padding:30px 0 36px}
+.diary-collection h2,.diary-copy h2{font:400 clamp(30px,3.2vw,46px)/1.12 var(--face);letter-spacing:-.044em}
+.diary-collection>p{font:400 16px/1.5 var(--sans);color:var(--text);margin:8px 0 21px}
+.diary-collection>p a{font-size:14px;margin-left:5px}
+.diary-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.125fr) minmax(0,1fr);gap:clamp(18px,2.2vw,36px)}
+.diary-grid>a{display:flex;flex-direction:column;text-decoration:none;align-items:start}
+.diary-grid img,.diary main img{display:block;max-width:100%;width:100%;height:auto}
+.diary-grid img{object-fit:contain}
+.diary-label,.diary-trail span{font:700 12px/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--red)}
+.diary-grid .diary-label{margin:17px 0 7px}
+.diary-grid h3{font:400 clamp(25px,2.35vw,34px)/1.1 var(--face);letter-spacing:-.036em;margin:0 0 14px}
+.diary-grid>a:hover h3{text-decoration:underline;text-decoration-thickness:1px}
+.diary-author{font:550 15px/1.5 var(--sans);color:var(--text);margin-top:auto}
+.diary-author span{color:var(--red);padding-left:5px}
+.diary-trail,.diary-end{display:flex;gap:10px 20px;justify-content:space-between;flex-wrap:wrap;align-items:center;border-top:1px solid var(--rule);padding:18px 0;font:600 15px/1.45 var(--sans)}
+.diary-trail span{color:#53685e}
+.diary-trail a,.diary-end a,.diary-source,.diary-copy nav a{color:var(--red)}
+.diary-intro{display:grid;gap:5%;grid-template-columns:45% 50%;align-items:center;padding:12px 0 34px;border-bottom:1px solid var(--rule)}
+.diary h1{font:400 clamp(43px,5.15vw,78px)/1.01 var(--face);letter-spacing:-.055em;margin:15px 0 21px}
+.diary-lead{font:400 clamp(21px,1.85vw,27px)/1.4 var(--face);color:var(--text);max-width:41ch}
+.diary-by,.diary figcaption{font:400 14px/1.55 var(--sans);color:#486058}
+.diary-by{margin:24px 0 0;text-wrap:balance}.diary-by a{white-space:nowrap}
+.diary figcaption{margin-top:9px}
+.diary-body{width:min(100%,1090px);margin:44px auto 58px;display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,32%);align-items:start;gap:8%}
+.diary-copy{font:400 clamp(19px,1.65vw,22px)/1.58 var(--face);color:var(--text)}
+.diary-copy p+p{margin-top:17px}
+.diary-copy section{margin-top:32px;padding-top:26px;border-top:1px solid var(--rule)}
+.diary-copy h2{color:var(--ink);margin-bottom:10px}
+.diary-copy nav{display:flex;gap:10px 24px;flex-wrap:wrap;font:600 16px/1.45 var(--sans);margin-top:24px}
+.diary aside{font:400 15px/1.55 var(--sans);padding:21px;background:#eff4ee;color:var(--text)}
+.diary aside figure{margin:14px 0 18px}
+.diary-source{font-weight:650;display:inline-block;padding-block:12px 8px}
+.diary-end{padding:23px 0 30px}
+@media(max-width:820px){
+ .diary-intro,.diary-body{grid-template-columns:1fr;gap:24px;padding-block:12px 23px}
+ .diary-body{margin:13px auto}
+ .diary h1{max-width:19ch}
+ .diary-intro>div,.diary-intro figure,.diary-body>*{width:min(100%,640px);margin-inline:auto}
+ .diary aside{display:flow-root}
+ .diary aside img{max-width:100%}
+ .diary-trail{font-size:14px}
+}
+@media(max-width:680px){
+ .diary-collection{padding:22px 0 12px}
+ .diary-collection>p{margin-bottom:6px}
+ .diary-collection>p a{margin-left:0;display:inline-block}
+ .diary-grid{display:block}
+ .diary-grid>a{display:grid;grid-template-columns:32% 1fr;gap:5px 14px;align-items:center;padding:17px 0}
+ .diary-grid>a+a{border-top:1px solid var(--rule)}
+ .diary-grid img{grid-row:1/4}
+ .diary-grid h3{font-size:clamp(21px,5.7vw,26px);margin:0;text-wrap:pretty}
+ .diary-grid .diary-label{margin:0;font-size:10.5px}
+ .diary-author{font-size:13px}
+ .diary-intro{padding-top:6px}
+ .diary h1{margin:12px 0 16px}
+ .diary-by{margin-top:14px}
+ .diary-trail span{font-size:10px}
+ .diary-trail{gap:5px;padding:14px 0}
+ .diary-copy nav a{padding-block:6px}
+ .diary-end{flex-direction:column-reverse;align-items:start;gap:18px}
+}
