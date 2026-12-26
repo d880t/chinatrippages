@@ -2,15 +2,62 @@
 (function(){
   'use strict';
   // Match common trip questions before the full subject index. Everything runs offline.
-  function shortcut(value){
+// Interpret a short query in the current destination before suggesting a Wall trip.
+  function palaceShortcut(q,onPalace){
+    const named=/\b(forbidden city|forbiden city|palace museum|meridian gate|wumen|tian ?an ?men|shenwumen|donghuamen|gugong)\b/.test(q);
+    const park=/\b(jing ?shan|wanchun pavilion|coal hill)\b/.test(q);
+    const wallPlace=/\b(mutianyu|great wall|badaling)\b/.test(q);
+    const other=/\b((?:old )?summer palace|yi ?he ?yuan|yuan ?ming ?yuan|temple of heaven|lama temple|yonghegong|beihai(?: park)?|ming tombs|tian ?tan|national museum|universal studios|shanghai|terracotta (?:army|warriors)|simatai|jin ?shan ?ling|jian ?kou|huang ?hua ?cheng|gu ?bei ?kou|ju ?yong ?guan|gu ?bei water town)\b/.test(q);
+    // Avoid turning other attractions into a Wall tour, Wall lunch or Wall day plan.
+    // Keep the earlier transport prompts and explicit two-stop itinerary lookup.
+    if(other){
+      const station=/^(?:do you mean )?(?:the )?north gate of (?:the )?summer palace or bei ?gong ?men (?:subway |metro )?station$/;
+      const pickup=/^which summer palace gate is (?:closest|nearest) to (?:the place on )?(?:our|my|the) (?:reservation|booking)$/;
+      const twoStops=/^(?:can (?:i|we) (?:visit|see) )?(?:(?:mutianyu|the great wall) (?:and|then|to) (?:the )?summer palace|(?:the )?summer palace (?:and|then|to) (?:mutianyu|the great wall))(?: in (?:one|a) day)?$/;
+      if(station.test(q.trim())||pickup.test(q.trim())||twoStops.test(q.trim()))return null;
+      return [null,'No matching guide for that destination. Try a different place.'];
+    }
+    if(wallPlace)return null;
+    const wall=/\b(cable car|toboggan|chairlift|shuttle|coach|tower|bus|private car|driver|slide)\b/.test(q);
+    const north=/\b(shenwumen|north(?:ern)? (?:gate|exit))\b/.test(q);
+    const leaving=/\b(where (?:should i )?go|where to|what next|next|after|across|opposite|hill|view|sunset)\b/.test(q);
+    const meal=/\b(dinners?|breakfast|lunch|food|restaurants?|eat|eating|dining|dine|meals?|supper|snacks?|cafes?|afternoon tea)\b/.test(q);
+    const palace=named||(onPalace&&!wall);
+    function go(section,label){return ['forbidden-city.html'+(section?'#'+section:''),label]}
+    // Only complete, positive questions about eating AFTER a visit can suggest this section.
+    // Extra qualifiers, negations and questions about eating inside must not turn into offers.
+    if(meal&&(palace||park||/\b(hutongs?|palace|museum)\b/.test(q))){
+      const explicit=/^(?:(?:where (?:can|should) (?:i|we) (?:have|eat|get)|where to (?:have|eat|get)) )?(?:dinner|supper|an evening meal) after (?:visiting )?(?:the )?(?:forbidden city|palace museum|gugong)$/.test(q.trim());
+      const local=onPalace&&/^(?:dinner|supper) after (?:my|our|the) (?:visit|palace visit|museum visit)$/.test(q.trim());
+      if(explicit||local)return go('evening','Dinner after the visit · separate, optional outing');
+      return [null,'We have not verified a dining option for this request.'];
+    }
+    if(park||(palace&&north&&leaving&&!/\b(enter|entrance)\b/.test(q)))return go('after','North gate to Jingshan Park · tickets and hours');
+    if(!palace)return null;
+    if(/\b(audio ?guides?|audio|headsets?|earphones?|headphones?)\b/.test(q))
+      return go('audio-guide','Where to ask for an audio guide');
+    if(/\b(passports?|website|online|sold out|refunds?|waiting list)\b/.test(q))
+      return go('steps','Passport booking and ticket checks');
+    if(/\b(guide[ds]?|tours?|docents?)\b/.test(q)){
+      if(/\b(english|costs?|prices?|fees?|how much|rates?|charges?|group)\b/.test(q)&&
+         !/\b(self guided|without|mandarin|chinese|french|spanish|japanese|german|italian)\b/.test(q))
+        return go('english-tour','English guide fees by group size and duration');
+      return go('guide','Visiting with or without a guide');
+    }
+    if(/\b(opening hours|hours?|costs?|prices?|fees?|seniors?|children|how much|last entry|entry time|entry window|admission)\b/.test(q))
+      return go('fees','Entry windows and ticket prices');
+    if(/\b(gates?|entry|exit|enter|square|tian ?an ?men|wumen|shenwumen|donghuamen)\b/.test(q))
+      return go('gate','Entrance, exit and the square');
+    if(/\b(book|booking|tickets?|release|time)\b/.test(q))
+      return go('planner','When to book Forbidden City tickets');
+    return named?go('','Forbidden City tickets and gates'):null;
+  }
+
+  function shortcut(value,onPalace=false){
     const q=String(value).trim().toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ');
     if(!q.trim())return null;
-    if(/\b(forbidden city|forbiden city|palace museum|meridian gate|wumen|tian ?an ?men|shenwumen|donghuamen|gugong)\b/.test(q) && !/\b(mutianyu|great wall|badaling)\b/.test(q)){
-      const section=/\b(gates?|entry|exit|enter|square|tian ?an ?men|wumen|shenwumen|donghuamen)\b/.test(q)?'#gate':
-        /\b(tours?|guide|guided)\b/.test(q)?'#guide':/\b(hours?|costs?|prices?|fees?|seniors?|children)\b/.test(q)?'#fees':
-        /\b(passports?|website|online|sold out|refunds?)\b/.test(q)?'#steps':/\b(book|tickets?|release|time)\b/.test(q)?'#planner':'';
-      return ['forbidden-city.html'+section,'Forbidden City tickets and gates'];
-    }
+    const palace=palaceShortcut(q,onPalace);
+    if(palace)return palace;
     if(/\b(new years? day|jan(?:uary)? (?:0?1|1st)|(?:0?1|1st) jan(?:uary)?|2027 0?1 0?1|sunrise (tickets?|package|event))\b/.test(q)&&!/\b(202[0-689]|203\d)\b/.test(q))return ['admission.html#sunrise','Sunrise tickets on 1 Jan 2027'];
     if(q.trim()==='last bus')return ['back-to-beijing.html','Return coach hours and backup options'];
     if(/\b(missed|stranded|no (return )?(seat|coach|bus)|stuck|last bus)\b/.test(q))return ['back-to-beijing.html#missed','No return seat or missed coach'];
@@ -198,14 +245,21 @@
     const direct=by('ct-direct'),field=by('issue-query');
     if(direct&&field){
       function offer(){
-        let match=shortcut(field.value);
-        const q=field.value.toLowerCase();
-        if(by('palace-form') && /\b(tickets?|book|prices?|admission|hours?|guided?|entry|gates?|passport|refunds?|costs?|release|website|sold out)\b/.test(q) &&
-          !/\b(mutianyu|great wall|badaling|shuttle|coach|cable|driver|tower|bus|toboggan|chairlift)\b/.test(q)){
-          match=shortcut('forbidden city '+q);
+        const match=shortcut(field.value,!!by('palace-form'));
+        const list=by('issue-results');
+        const search=by('issue-search');
+        search.classList.toggle('ct-entered',!!field.value.trim());
+        if(match&&!match[0]){
+          by('issue-choices').hidden=true;
+          list.replaceChildren();
+          list.hidden=true;
+          direct.hidden=true;
+          direct.removeAttribute('href');
+          direct.textContent='';
+          search.querySelector('[role=status]').textContent=match[1];
+          return;
         }
         if(match&&match[0].startsWith('forbidden-city.html')){
-          const list=by('issue-results');
           by('issue-choices').hidden=true;
           list.replaceChildren();
           const palaceTopics=[
@@ -213,7 +267,10 @@
             ['steps','Book with a passport','Check the official site and the email step.'],
             ['fees','What will I pay?','See entry windows and seasonal prices.'],
             ['gate','Find the Meridian Gate','Choose a route with or without the square.'],
-            ['guide','Do I need a guide?','Check what is included before paying.']
+            ['guide','Do I need a guide?','Decide whether to explore on your own.'],
+            ['after','From the north gate to Jingshan','Check the separate ticket and last entry.'],
+            ['audio-guide','Renting an audio guide','Where to ask before and after entry.'],
+            ['english-tour','English tours','Compare group fees and tour lengths.']
           ];
           for(const [id,label,description] of palaceTopics){
             const href='forbidden-city.html#'+id;
@@ -226,7 +283,6 @@
           list.hidden=false;
           by('issue-search').querySelector('[role=status]').textContent='More in the Forbidden City guide';
         }
-        by('issue-search').classList.toggle('ct-entered',!!field.value.trim());
         direct.hidden=!match;
         if(!match){direct.removeAttribute('href');direct.textContent='';return}
         direct.href=match[0];
