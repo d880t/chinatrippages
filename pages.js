@@ -24,9 +24,20 @@
     const meal=/\b(dinners?|breakfast|lunch|food|restaurants?|eat|eating|dining|dine|meals?|supper|snacks?|cafes?|afternoon tea)\b/.test(q);
     const palace=named||(onPalace&&!wall);
     function go(section,label){return ['forbidden-city.html'+(section?'#'+section:''),label]}
+// Route map and rule questions separately from a paid evening activity.
+    const lunch=/\b(lunch(?:es)?|food|restaurants?|eat|eating|dining|dine|meals?|snacks?|water|drinks?|ice (?:house|cellar) menus?)\b/.test(q);
+    const inside=/\b(forbidden city|forbiden city|palace museum|gugong)\b/.test(q);
+    // Match whole questions only. A time, budget or other added qualifier needs separate evidence.
+    const subject=q.trim().replace(/\b(?:the )?(?:forbidden city|forbiden city|palace museum|gugong)\b/g,'museumsite');
+    const short=subject.replace(/^museumsite /,'').replace(/ (?:in|inside|at|into|to|within) museumsite$/,'');
+    const location=/^(?:(?:(?:is there|are there|where (?:is|are)) (?:any |a |the )?|where (?:can|should|do) (?:i|we) (?:find|have|get) )?(?:food|eating places|lunch|restaurants?|snacks?|dining|food map|food and drink|places to eat)|where (?:to|(?:can|do|should) (?:i|we)) (?:eat|dine)(?: lunch)?|can (?:i|we) (?:eat|eat lunch|have lunch))(?: inside)?$/.test(short);
+    const rules=/^(?:(?:can (?:i|we) (?:bring|take|carry|pack|store|check) (?:my |our |a )?|(?:is|are) )?(?:packed (?:food|lunch)|food|snacks?|water(?: bottles?)?|bottled water)(?: allowed| inside| in luggage storage)?|can (?:i|we) (?:eat|drink) in (?:the )?exhibition halls?)$/.test(short);
+    const returnQuestion=/^(?:are there (?:any )?restaurants? (?:in|inside) museumsite or )?(?:can (?:i|we) )?(?:(?:re ?enter|return to|get back in|come back)(?: museumsite)? after (?:having |eating )?lunch(?: outside)?|leave(?: museumsite)? for lunch and (?:come back|re ?enter|get back in))$/.test(subject.replace(/^museumsite /,''));
+    if(lunch&&!park&&!wall&&(inside||(onPalace&&!named))&&(location||rules||returnQuestion))
+      return go('lunch','Lunch inside · food map and exit rules');
     // Only complete, positive questions about eating AFTER a visit can suggest this section.
     // Extra qualifiers, negations and questions about eating inside must not turn into offers.
-    if(meal&&(palace||park||/\b(hutongs?|palace|museum)\b/.test(q))){
+    if((meal||lunch)&&(palace||park||/\b(hutongs?|palace|museum)\b/.test(q))){
       const explicit=/^(?:(?:where (?:can|should) (?:i|we) (?:have|eat|get)|where to (?:have|eat|get)) )?(?:dinner|supper|an evening meal) after (?:visiting )?(?:the )?(?:forbidden city|palace museum|gugong)$/.test(q.trim());
       const local=onPalace&&/^(?:dinner|supper) after (?:my|our|the) (?:visit|palace visit|museum visit)$/.test(q.trim());
       if(explicit||local)return go('evening','Dinner after the visit · separate, optional outing');
@@ -267,6 +278,7 @@
             ['steps','Book with a passport','Check the official site and the email step.'],
             ['fees','What will I pay?','See entry windows and seasonal prices.'],
             ['gate','Find the Meridian Gate','Choose a route with or without the square.'],
+            ['lunch','Lunch inside','Find the food map and check the exit rules.'],
             ['guide','Do I need a guide?','Decide whether to explore on your own.'],
             ['after','From the north gate to Jingshan','Check the separate ticket and last entry.'],
             ['audio-guide','Renting an audio guide','Where to ask before and after entry.'],
