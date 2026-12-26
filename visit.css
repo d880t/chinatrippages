@@ -34,3 +34,11 @@
 .save-card button[hidden]{display:none}
 .save-card output{display:block;overflow-wrap:anywhere;font-size:14px}
 @media(max-width:420px){.save-card{gap:10px;padding:10px}.save-card figcaption div{column-gap:12px}.save-card figcaption button,.ct-sheet .save-card figcaption a{font-size:14px}}
+@media(max-width:610px){
+ .ct-family .ct-party{margin-top:8px}
+ .ct-family .ct-party-head{gap:5px;padding-block:8px}
+ .ct-family .ct-dated{padding-block:6px}
+ .ct-family .ct-fares>div{padding-block:5px}
+ .ct-family .ct-sheet p.ct-verdict{padding-block:8px}
+ .ct-family .ct-decision{margin-top:9px}
+}
