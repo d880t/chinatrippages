@@ -336,9 +336,24 @@
     return '';
   }
 
+  // Avoid unrelated Wall suggestions while the Beijing guide loads.
+  function tourDiet(value) {
+    let words=String(value).trim().toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+    words=words.replace(/\blost ?plates?\b/g,'lost plate');
+    const branded=/\blost ?plate\b/.test(words);
+    const meal=/\b(?:food|dinner|hutong|culinary) (?:walking )?(?:tours?|walks?)\b/.test(words);
+    if(!branded&&!meal)return false;
+    const diet=/\b(?:vegetarians?|vegans?|gluten ?free|gluten|coeliac|celiac|dietary|allerg(?:y|ies)|meatless|plant based|without meat|no meat)\b/.test(words);
+    if(!diet)return false;
+    if(/\b(?:mutianyu|great wall|badaling|tickets?|museum|forbidden city|gugong|inside|lunch|breakfast|morning|restaurants?)\b/.test(words))return false;
+    return true;
+  }
+
   function lookup(text) {
     const q = normalise(text);
     const result = (kind, notice, hits = []) => ({kind, notice, hits});
+    if (tourDiet(text))
+      return result('none', 'Check dietary requests with the operator of your specific tour before booking.');
     const section = key => suggestion(entries.find(row => row[0] === key));
 
     const storyQuery = q.replace(/\b(mutianyu|great wall|beijing|china|at|the|of|about|read|watch)\b/g, ' ').replace(/\s+/g,' ').trim();
