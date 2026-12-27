@@ -397,10 +397,32 @@
     return '';
   }
 
+// Never navigate to a pasted address. Even the museum's URL opens our address check.
+  function palacePortalIntent(value){
+    const typed=String(value).trim().toLowerCase();
+    if(/^(?:https:\/\/)?bookingticket\.dpm\.org\.cn\/?$/.test(typed))return 'steps';
+    const address=typed.normalize('NFKC').replace(/[\u200B-\u200D\uFEFF]/g,'').replace(/\\/g,'/');
+    // Treat an internationalized hostname as an unverified address, never as a shortcut.
+    if(!/\s/.test(address)&&/[^\x00-\x7F]/.test(address)){
+      try{if(new URL('https://'+address).hostname.includes('.'))return 'address';}catch{}
+    }
+    if(/\bbookingtickets?[.-]|\bdpm\s*\.|\/\s*\/|^www\.|^(?:https?|ftp):|^[^\s/]+\.[a-z]{2,}(?:[/?#:]|$)/.test(address))return 'address';
+    const line=typed.replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\bwe chat\b/g,'wechat');
+    const q=line.replace(/\b(?:the )?(?:forbidden city|palace museum|gugong)\b/g,' PALACE ').replace(/\s+/g,' ').trim();
+    if(!q.includes('PALACE'))return '';
+    if(/^(?:(?:no|without) wechat (?:for )?PALACE(?: tickets?)?|PALACE(?: tickets?)? (?:with no|without|no) wechat|(?:can (?:i|we) |how (?:can|do) (?:i|we) |how to )?(?:buy|book|get|reserve) (?:tickets? (?:to|for) )?PALACE(?: tickets?)? without wechat)$/.test(q))return 'payment';
+    const site=q.replace(/^(?:(?:what|where) is (?:the )?|(?:whats|wheres) (?:the )?)/,'').replace(/\b(?:official|the)\b/g,' ').replace(/\s+/g,' ').trim();
+    if(/^(?:PALACE(?: (?:booking|ticketing|tickets?))? (?:url|portal|website|site|link)|(?:booking |ticketing |tickets? )?(?:url|portal|website|site|link) (?:for|to) PALACE(?: tickets?)?)$/.test(site))return 'steps';
+    return '';
+  }
+
   function lookup(text) {
     const q = normalise(text);
     const result = (kind, notice, hits = []) => ({kind, notice, hits});
     if (differentMuseum(text)) return result('none', 'This guide covers the Forbidden City in Beijing. Check the museum named on your visit plan.');
+    const source = palacePortalIntent(text);
+    if (source === 'address') return result('none', 'We cannot verify pasted links. For Palace Museum tickets, start at intl.dpm.org.cn and choose Book Tickets.');
+    if (source) return result('none', 'For Forbidden City tickets, use bookingticket.dpm.org.cn. Book in English with your passport.');
     if (beijingPairIntent(text)) return result('none', 'For a two-day visit, check the palace reservation separately from the tour.');
     if (museumAdmission(text))
       return result('none', 'Check your official booking and the entrance named on it.');
