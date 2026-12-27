@@ -102,9 +102,30 @@
     return named?go('','Forbidden City tickets and gates'):null;
   }
 
+// A single reviewed Beijing dinner. Never send a dietary question to a car quote.
+  function dinnerQuestion(words){
+    // Apostrophes have already been stripped, including the one in Lost Plate’s.
+    words=words.replace(/\blost ?plates?\b/g,'lost plate');
+    const branded=/\blost ?plate\b/.test(words);
+    const meal=/\b(?:food|dinner|hutong|culinary) (?:walking )?(?:tours?|walks?)\b/.test(words);
+    if(!branded&&!meal)return null;
+    const diet=/\b(?:vegetarians?|vegans?|gluten ?free|gluten|coeliac|celiac|dietary|allerg(?:y|ies)|meatless|plant based|without meat|no meat)\b/.test(words);
+    if(!diet)return null;
+    if(/\b(?:mutianyu|great wall|badaling|tickets?|museum|forbidden city|gugong|inside|lunch|breakfast|morning|restaurants?)\b/.test(words))return null;
+    const out=[null,'Check dietary requests with the operator of your specific tour before booking.'];
+    // Keep other operators, locations and unsupported questions out of this one example.
+    if(!/\bbeijing\b/.test(words)||(!meal&&!/\b(?:evening|dinner)\b/.test(words)))return out;
+    const allowed=/^(?:a|an|and|or|the|one|some|of|us|on|at|in|are|there|is|do|does|doesnt|dont|have|has|any|i|you|can|could|we|my|our|join|take|go|attend|book|beijing|food|culinary|hutong|walks?|walking|tours?|lost|plate|lostplate|s|evening|dinner|suitable|for|friendly|options?|meals?|serve|offer|accommodate|accept|with|to|as|request|requests|special|restrictions?|needs?|vegetarians?|vegans?|gluten|free|glutenfree|dietary|diets?|meatless|plant|based|no|without|meat)$/;
+    if(!words.split(/ +/).every(word=>allowed.test(word)))return out;
+    if(!branded&&/\b(?:lost|plate)\b/.test(words))return out;
+    return ['forbidden-city.html#dinner-diet','Lost Plate Beijing evening walk · dietary limits'];
+  }
+
   function shortcut(value,onPalace=false,onMeal=false){
     const q=String(value).trim().toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ');
     if(!q.trim())return null;
+    const dinner=dinnerQuestion(q.trim());
+    if(dinner)return dinner;
     const palace=palaceShortcut(q,onPalace||onMeal,onMeal);
     if(palace)return palace;
     if(/\b(new years? day|jan(?:uary)? (?:0?1|1st)|(?:0?1|1st) jan(?:uary)?|2027 0?1 0?1|sunrise (tickets?|package|event))\b/.test(q)&&!/\b(202[0-689]|203\d)\b/.test(q))return ['admission.html#sunrise','Sunrise tickets on 1 Jan 2027'];
