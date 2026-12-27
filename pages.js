@@ -72,6 +72,17 @@
     }
     if(park||(palace&&north&&leaving&&!/\b(enter|entrance)\b/.test(q)))return go('after','North gate to Jingshan Park · tickets and hours');
     if(!palace)return null;
+// Museum admission only. Keep operator refunds, rides and other gate rules separate.
+    if(!wall && !park && !meal && (museum.test(query) || (onPalace && !named))){
+      const ticketTask=subject.replace(/\bmuseumsite\b/g,'').replace(/\s+/g,' ').trim();
+      const scarce=/\b(sold out|fully booked|no tickets(?: left| available)?|waiting list|wait ?list|cancell?ed tickets?|tickets? (?:are )?(?:unavailable|cancell?ed))\b/.test(ticketTask);
+      const changes=/\b(wrong (?:date|day|time|session|slot|ticket)|change (?:the |my |our |a )?(?:morning ticket|afternoon ticket|tickets?|date|day|time slot|session)|refunds?|no shows?|cancel(?:l?ing)? (?:the |my |our |a )?(?:tickets?|booking|reservation))\b/.test(ticketTask);
+      const walkUp=/\b(buy|get|purchase)\b.*\b(tickets?|admission)\b.*\b(at (?:the )?(?:gates?|entrance|door|counter)|in person|on site|on the day|today)\b|\b(same day|walk up|walk in) tickets?\b/.test(ticketTask);
+      // Only accept museum-admission language, even when the museum is named.
+      const familiar=/^(?:a|the|an|and|are|am|is|its|all|were|was|my|our|i|we|you|it|they|if|what|when|why|which|can|could|should|where|how|do|does|did|have|has|not|want|any|will|now|still|there|beijing|at|by|to|of|for|from|in|on|before|after|with|out|up|as|today|tomorrow|yesterday|midnight|late|last|minute|morning|afternoon|next|ticket|tickets|sold|fully|book|booked|booking|no|show|shows|left|available|unavailable|waiting|list|wait|waitlist|cancel|cancelled|canceled|cancelling|canceling|refund|refunds|request|wrong|change|day|date|session|time|slot|reservation|buy|get|purchase|admission|gate|gates|entrance|door|counter|person|site|same|walk|foreign|foreigner|foreigners|passport|passports)$/;
+      const inScope=museum.test(query) ? ticketTask.split(' ').every(word=>familiar.test(word)) : /^(?:(?:can|could|how (?:can|do)) (?:i|we) |how to |i |we |what if )?(?:(?:get |request )?a )?(?:(?:my|our|the) )?(?:(?:tickets? (?:are )?)?(?:sold out|fully booked|unavailable)|no tickets(?: left| available)?|waiting list|wait ?list|cancell?ed tickets?|cancel (?:my |our |a )?(?:ticket|tickets|booking|reservation)|(?:booked (?:the )?)?wrong (?:day|date|session)|refunds?(?: after midnight| today)?|no shows?|(?:buy|get) tickets? (?:at (?:the )?gate|today))$/.test(ticketTask);
+      if(inScope && (scarce || changes || walkUp)) return go('sold-out','Sold out or booked the wrong day? Ticket and refund rules');
+    }
     if(/\b(audio ?guides?|audio|headsets?|earphones?|headphones?)\b/.test(q))
       return go('audio-guide','Where to ask for an audio guide');
     if(/\b(passports?|website|online|sold out|refunds?|waiting list)\b/.test(q))
