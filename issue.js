@@ -416,6 +416,15 @@
     return '';
   }
 
+function familyAdmission(text){
+    const query=String(text).trim().toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/ in beijing$/,'');
+    const museum=/\b(forbidden city|forbiden city|palace museum|gugong)\b/;
+    const onPalace=typeof document!=='undefined'&&typeof document.getElementById==='function'&&
+        !!(document.getElementById('palace-form')||document.getElementById('meal-planner'));
+    const familySubject=query.replace(/\b(?:the )?(?:forbidden city|forbiden city|palace museum|gugong)\b/g,'museumsite');
+    const familyTopic=/^(?:museumsite (?:for foreigners )?)?(?:(?:foreign )?(?:kids?|child|children|childrens|family) (?:admission|tickets?|discounts?|ticket prices?|admission tickets?|ticket discounts?)|(?:tickets?|discounts?) for (?:foreign )?(?:kids?|children)|do (?:foreign )?(?:children|kids) (?:need (?:a )?(?:museumsite )?(?:tickets?|reservations?)|have to pay|get in free)|are (?:foreign )?(?:kids|children) free)(?: (?:at|for|to|in) museumsite)?$/;
+    return (museum.test(query)||onPalace)&&familyTopic.test(familySubject);
+  }
   function lookup(text) {
     const q = normalise(text);
     const result = (kind, notice, hits = []) => ({kind, notice, hits});
@@ -423,6 +432,10 @@
     const source = palacePortalIntent(text);
     if (source === 'address') return result('none', 'We cannot verify pasted links. For Palace Museum tickets, start at intl.dpm.org.cn and choose Book Tickets.');
     if (source) return result('none', 'For Forbidden City tickets, use bookingticket.dpm.org.cn. Book in English with your passport.');
+    if (familyAdmission(text)) return result('passage','',[{
+      href:'forbidden-city.html#family-tickets',section:'Forbidden City',
+      title:'Children’s tickets',note:'Free entry, proof of study and family costs.'
+    }]);
     if (beijingPairIntent(text)) return result('none', 'For a two-day visit, check the palace reservation separately from the tour.');
     if (museumAdmission(text))
       return result('none', 'Check your official booking and the entrance named on it.');

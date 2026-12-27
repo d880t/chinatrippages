@@ -44,7 +44,26 @@
     ['America/Toronto','Toronto'],['Europe/London','London'],['Europe/Paris','Paris'],
     ['Asia/Kolkata','New Delhi'],['Asia/Singapore','Singapore'],['Australia/Sydney','Sydney']
   ]);
-  function planText(day,adults,extra,slot,now,cityZone=''){
+// Three counts only. Do not ask for ages, names or document details.
+  function familyQuote(adults,extra,groups,price){
+    if(!Number.isInteger(adults)||adults<1||adults>10||
+       !Number.isInteger(extra)||extra<0||extra>2||![40,60].includes(price)||
+       !Array.isArray(groups)||groups.length!==3||
+       ![...groups].every(n=>Number.isInteger(n)&&n>=0&&n<=9)){
+      return {error:'Check your adult, child and gallery counts.'};
+    }
+    const [free,young,older]=groups,students=young+older,kids=free+students,tickets=adults+kids;
+    const problems=[];
+    if(tickets>10)problems.push('That is '+tickets+' tickets. The museum allows up to 10 per order.');
+    if(free+young>adults*3)problems.push('Children under 14 need an adult. Allow no more than three per adult.');
+    if(problems.length)return {error:problems.join(' ')};
+    const a=price+10*extra,s=20+5*extra,total=adults*a+students*s;
+    const rows=['Standard tickets · '+adults+' × CNY '+a];
+    if(students)rows.push('Student discounts · '+students+' × CNY '+s);
+    if(free)rows.push('Children free admission · '+free+' × CNY 0');
+    return {kids,students,free,tickets,total,rows};
+  }
+  function planText(day,adults,extra,slot,now,cityZone='',family=null){
     const r=plan(day,adults,extra,slot,now);
     if(!r||!['wait','check','today'].includes(r.state))return '';
     const date=ms=>new Intl.DateTimeFormat('en-GB',{weekday:'short',year:'numeric',month:'short',day:'numeric',timeZone:'Asia/Shanghai'}).format(ms);
@@ -60,7 +79,10 @@
       when,
       ...(r.state==='wait'&&noteCities.has(cityZone)
         ? ['Ticket release in '+noteCities.get(cityZone)+' · '+fmt(r.release,cityZone)+'.'] : []),
-      'Standard estimate for '+count+', '+galleries+' · CNY '+r.total+' total.',
+...(family&&family.kids ? [
+        'Family estimate for '+family.tickets+' visitors, '+galleries+' · CNY '+family.total+' total.',
+        'Reserve one ticket for each visitor, including free admission. Check school proof for student tickets.'
+      ] : ['Standard estimate for '+count+', '+galleries+' · CNY '+r.total+' total.']),
       'English ticket site · bookingticket.dpm.org.cn. Check Reservation result for each visitor.',
       'Confirm dates and hours with the museum. Bring the original passport used to book.',
       'Choose the visit date again to check the plan. The link does not save selections.',
@@ -119,7 +141,7 @@
     use.hidden=false;
     return r;
   }
-  if(typeof module!=='undefined'&&module.exports){module.exports={clockNote,pairPlan,plan,reminder,fmt,beijingDay,planText,nextBoundary};return}
+  if(typeof module!=='undefined'&&module.exports){module.exports={familyQuote,clockNote,pairPlan,plan,reminder,fmt,beijingDay,planText,nextBoundary};return}
   const el=id=>document.getElementById(id),form=el('palace-form');
   if(!form)return;
   const visit=el('pal-day'),alertButton=el('pal-save'),choice=el('pal-zone');
@@ -198,13 +220,43 @@ const include=el('note-city');
       field.select();
     });
   }
+const familyBox=el('family-box'),familyButton=el('family-use');
+  const hasFamily=familyBox&&el('family-free')&&el('family-free').tagName==='SELECT';
+  const fields=hasFamily?['free','young','older'].map(k=>el('family-'+k)):[];
+  if(hasFamily){
+    familyButton.hidden=false;
+    familyButton.addEventListener('click',()=>{
+      familyBox.open=true;
+      refresh();
+      el('pal-slot').focus({preventScroll:true});
+      form.scrollIntoView({block:'start'});
+    });
+    el('family-clear').addEventListener('click',()=>{
+      fields.forEach(s=>{s.value='0'});
+      refresh();
+      familyBox.open=false;
+      el('family-summary').focus();
+    });
+  }
+  function readFamily(num,extra,r){
+    if(!hasFamily)return null;
+    const groups=fields.map(s=>s.value===''?NaN:Number(s.value));
+    const f=familyQuote(num,extra,groups,r?r.price:40);
+    const children=groups.reduce((a,b)=>a+b,0);
+    el('family-summary').textContent=f.error?'Check family counts':!children?'Add children · foreign passports':
+      'Edit family · '+children+(children===1?' child':' children');
+    return f;
+  }
   function refresh(){
     const now=Date.now();
     limits(now);
     pairRender(now);
     let num=Number(el('pal-count').value),extra=Number(el('pal-extra').value);
     const result=plan(visit.value,num,extra,el('pal-slot').value,now);
-    renderNote(planText(visit.value,num,extra,el('pal-slot').value,now,noteZone(result)));
+const family=readFamily(num,extra,result);
+    const bad=family&&family.error;
+    const clock=noteZone(bad?null:result);
+    renderNote(bad?'':planText(visit.value,num,extra,el('pal-slot').value,now,clock,family));
     clearTimeout(boundaryTimer);
     boundaryTimer=setTimeout(refresh,Math.max(1,nextBoundary(now,visit.value,result)-Date.now()));
     alertButton.hidden=true;
@@ -218,6 +270,12 @@ const include=el('note-city');
       today:'Visiting today requires an existing booking. The museum does not sell same-day tickets.',
       late:'This session’s regular check-in deadline has passed in Beijing. Pick another date.'
     };
+    if(bad){
+      el('pal-lines').hidden=true;
+      show('amount','');
+      show('message',bad+(state==='monday'||state==='late'||state==='today'?' '+messages[state]:''));
+      return null;
+    }
     show('message',messages[state]);
     el('pal-lines').hidden=state==='monday'||state==='late';
     if(el('pal-lines').hidden)return null;
@@ -225,7 +283,8 @@ const include=el('note-city');
     show('release',new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Shanghai'}).format(release)+' · 20:00 Beijing');
     show('local',fmt(release,local)+(state==='wait'?clockNote(release,local):''));
     show('check',opens+'–'+cutoff+' · Closes '+closes);
-    show('amount','CNY '+total+' · '+num+' × '+(extra?'('+price+' + '+extra*10+')':price));
+    if(family&&family.kids)show('amount','CNY '+family.total+' · '+family.tickets+' tickets\n'+family.rows.join('\n'));
+    else show('amount','CNY '+total+' · '+num+' × '+(extra?'('+price+' + '+extra*10+')':price));
     alertButton.hidden=state!=='wait';
     return result;
   }

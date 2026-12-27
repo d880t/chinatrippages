@@ -20,6 +20,11 @@
 // Two full days need a different plan from a same-day transfer.
     const museum=/\b(forbidden city|forbiden city|palace museum|gugong)\b/;
     const query=q.trim().replace(/ in beijing$/,'');
+// Family admissions only. A dining, tour, date or transport question needs its own answer.
+    const familySubject=query.replace(/\b(?:the )?(?:forbidden city|forbiden city|palace museum|gugong)\b/g,'museumsite');
+    const familyTopic=/^(?:museumsite (?:for foreigners )?)?(?:(?:foreign )?(?:kids?|child|children|childrens|family) (?:admission|tickets?|discounts?|ticket prices?|admission tickets?|ticket discounts?)|(?:tickets?|discounts?) for (?:foreign )?(?:kids?|children)|do (?:foreign )?(?:children|kids) (?:need (?:a )?(?:museumsite )?(?:tickets?|reservations?)|have to pay|get in free)|are (?:foreign )?(?:kids|children) free)(?: (?:at|for|to|in) museumsite)?$/;
+    if((museum.test(query)||onPalace)&&familyTopic.test(familySubject))
+      return ['forbidden-city.html#family-tickets','Children’s tickets · free entry, student ID and family costs'];
     if(wallPlace&&museum.test(query)&&/\b(two|2) (?:full )?days?\b/.test(query)){
       const pair=query.replace(/\b(?:the )?(?:forbidden city|forbiden city|palace museum|gugong)\b/g,'museumsite')
         .replace(/\b(?:the )?(?:mutianyu(?: great wall)?|great wall(?: at mutianyu)?)\b/g,'wallsite')
