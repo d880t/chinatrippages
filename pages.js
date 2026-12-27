@@ -75,6 +75,24 @@
 // Museum admission only. Keep operator refunds, rides and other gate rules separate.
     if(!wall && !park && !meal && (museum.test(query) || (onPalace && !named))){
       const ticketTask=subject.replace(/\bmuseumsite\b/g,'').replace(/\s+/g,' ').trim();
+// Match the visitor's task, not every mention of a gate, payment or passport.
+      const international=ticketTask.replace(/\bon site\b/g,'onsite').replace(/\bwe chat\b/g,'wechat')
+        .replace(/\b(?:the )?foreign (?:visitors?|tourists?)\b/g,'foreigners')
+        .replace(/\b(?:entry |admission )?tickets?\b/g,'ticket').trim();
+      const explicit=museum.test(query);
+      const core=international.replace(/\s+(?:at|for|to|in)$/,'').replace(/^(?:at|for|in) /,'');
+      if(explicit||!onMeal){
+        const payment=/^(?:can (?:i|we|you|foreigners) |how (?:can|do) (?:i|we) |how to )?(?:book|buy|pay(?: for)?|purchase)(?: (?:a |my |the )?ticket)? (?:without wechat|onsite|at the (?:gate|counter)|(?:using|by|with) (?:a |my |an )?(?:(?:foreign|international|overseas) )?(?:credit |bank )?card)$/.test(core);
+        const method=/^(?:onsite payment|(?:foreign|international|overseas) (?:bank |credit )?cards?|(?:does (?:it |the museum )?|do (?:you|they) )?accept (?:foreign|international) (?:bank |credit )?cards?)$/.test(core);
+        const payThere=/\b(?:onsite|at the (?:gate|counter))$/.test(core);
+        if(method||(payment&&(!payThere||/\bpay\b/.test(core))))
+          return go('payment','Paying without WeChat · cards and booking status');
+        const entry=/^(?:(?:where|how) (?:can|do|should) (?:i|we) (?:show|scan|present) (?:my|our|a|the) (?:original )?(?:foreign )?passports?|(?:where is (?:the )?)?(?:manual|passport) (?:ticket )?check(?:ing)?(?: (?:channel|lane|line))?)$/.test(core);
+        if(entry)return go('passport-check','Show your passport · manual check at the Meridian Gate');
+        if(/^(?:(?:onsite|walk up|walk in|same day) ticket|ticket (?:onsite|at (?:the )?(?:gate|counter)))(?: for foreigners)?$/.test(core)
+            || /^(?:can (?:i|we|foreigners)|how (?:can|do) (?:i|we)) (?:buy|get|purchase) (?:a )?(?:onsite ticket|ticket onsite)(?: (?:as a foreigner|for foreigners))?$/.test(core))
+          return go('sold-out','On-site tickets? Same-day sales and refund rules');
+      }
       const scarce=/\b(sold out|fully booked|no tickets(?: left| available)?|waiting list|wait ?list|cancell?ed tickets?|tickets? (?:are )?(?:unavailable|cancell?ed))\b/.test(ticketTask);
       const changes=/\b(wrong (?:date|day|time|session|slot|ticket)|change (?:the |my |our |a )?(?:morning ticket|afternoon ticket|tickets?|date|day|time slot|session)|refunds?|no shows?|cancel(?:l?ing)? (?:the |my |our |a )?(?:tickets?|booking|reservation))\b/.test(ticketTask);
       const walkUp=/\b(buy|get|purchase)\b.*\b(tickets?|admission)\b.*\b(at (?:the )?(?:gates?|entrance|door|counter)|in person|on site|on the day|today)\b|\b(same day|walk up|walk in) tickets?\b/.test(ticketTask);
@@ -121,7 +139,14 @@
     return ['forbidden-city.html#dinner-diet','Lost Plate Beijing evening walk · dietary limits'];
   }
 
+// Match named museums, never the visitor's nationality or place of departure.
+  function differentMuseum(value) {
+    const words=String(value).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+    return /\b(?:(?:hong ?kong|hk|taipei|taiwan|shenyang)(?:s)? (?:national |imperial )?palace museum|national palace museum|palace museum (?:in |of |at )?(?:hong ?kong|hk|taipei|taiwan|shenyang)|mukden palace|national museum of china)\b/.test(words);
+  }
+
   function shortcut(value,onPalace=false,onMeal=false){
+    if(differentMuseum(value))return [null,'This guide covers the Forbidden City in Beijing. Check the museum named on your visit plan.'];
     const q=String(value).trim().toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ');
     if(!q.trim())return null;
     const dinner=dinnerQuestion(q.trim());

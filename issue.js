@@ -349,9 +349,35 @@
     return true;
   }
 
+// Match named museums, never the visitor's nationality or place of departure.
+  function differentMuseum(value) {
+    const words=String(value).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+    return /\b(?:(?:hong ?kong|hk|taipei|taiwan|shenyang)(?:s)? (?:national |imperial )?palace museum|national palace museum|palace museum (?:in |of |at )?(?:hong ?kong|hk|taipei|taiwan|shenyang)|mukden palace|national museum of china)\b/.test(words);
+  }
+
+// Limit the early Wall index only for self-contained admission tasks.
+  function museumAdmission(text) {
+    const q=String(text).trim().toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+    const manual=/^(?:where is (?:the )?)?(?:manual|passport) (?:ticket )?check(?:ing)?(?: (?:line|lane|channel))?$/;
+    if (manual.test(q)) return true;
+    const place=/\b(?:the )?(?:forbidden city|forbiden city|gugong|palace museum)\b/g;
+    const sites=q.match(place);
+    if (!sites || sites.length!==1) return false;
+    const task=q.replace(place,'').replace(/\s+/g,' ').trim().replace(/\s+(?:at|for|to|in)$/,'').replace(/^(?:at|for|in) /,'');
+    if (manual.test(task)) return true;
+    const word=/^(?:can|could|i|we|you|they|is|are|do|does|the|a|an|my|our|by|to|for|with|without|at|in|of|how|where|should|foreign|foreigner|foreigners|international|overseas|visitors?|tourists?|show|scan|present|original|passports?|wechat|chat|on|site|onsite|buy|get|purchase|tickets?|entry|admission|gate|counter|person|today|pay|payment|using|accept|bank|credit|cards?|book)$/;
+    if (!task.split(' ').every(s=>word.test(s))) return false;
+    return /\b(?:pay|payment|wechat|we chat|credit cards?|bank cards?|on ?site)\b/.test(task) ||
+      /\b(?:show|present|scan)\b.*\bpassports?\b/.test(task) ||
+      /\b(?:buy|get|purchase)\b.*\b(?:tickets?|admission)\b.*\b(?:at (?:the )?(?:gate|counter)|in person|today)$/.test(task);
+  }
+
   function lookup(text) {
     const q = normalise(text);
     const result = (kind, notice, hits = []) => ({kind, notice, hits});
+    if (differentMuseum(text)) return result('none', 'This guide covers the Forbidden City in Beijing. Check the museum named on your visit plan.');
+    if (museumAdmission(text))
+      return result('none', 'Check your official booking and the entrance named on it.');
     if (tourDiet(text))
       return result('none', 'Check dietary requests with the operator of your specific tour before booking.');
     const section = key => suggestion(entries.find(row => row[0] === key));
