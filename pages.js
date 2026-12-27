@@ -3,7 +3,7 @@
   'use strict';
   // Match common trip questions before the full subject index. Everything runs offline.
 // Interpret a short query in the current destination before suggesting a Wall trip.
-  function palaceShortcut(q,onPalace){
+  function palaceShortcut(q,onPalace,onMeal){
     const named=/\b(forbidden city|forbiden city|palace museum|meridian gate|wumen|tian ?an ?men|shenwumen|donghuamen|gugong)\b/.test(q);
     const park=/\b(jing ?shan|wanchun pavilion|coal hill)\b/.test(q);
     const wallPlace=/\b(mutianyu|great wall|badaling)\b/.test(q);
@@ -17,7 +17,34 @@
       if(station.test(q.trim())||pickup.test(q.trim())||twoStops.test(q.trim()))return null;
       return [null,'No matching guide for that destination. Try a different place.'];
     }
+// Two full days need a different plan from a same-day transfer.
+    const museum=/\b(forbidden city|forbiden city|palace museum|gugong)\b/;
+    const query=q.trim().replace(/ in beijing$/,'');
+    if(wallPlace&&museum.test(query)&&/\b(two|2) (?:full )?days?\b/.test(query)){
+      const pair=query.replace(/\b(?:the )?(?:forbidden city|forbiden city|palace museum|gugong)\b/g,'museumsite')
+        .replace(/\b(?:the )?(?:mutianyu(?: great wall)?|great wall(?: at mutianyu)?)\b/g,'wallsite')
+        .replace(/^(?:(?:can|should|could) (?:i|we|you) |how (?:can|do) (?:i|we) |how to )?(?:visit|see|do) /,'')
+        .replace(/^(?:beijing )?(?:two|2) (?:full )?days?(?: in beijing)?(?: itinerary)?(?: for| to visit| to see)? /,'')
+        .replace(/ (?:in |over |on )?(?:two|2) (?:full )?days?(?: itinerary)?$/,'');
+      if(/^(?:museumsite (?:and |plus )?wallsite|wallsite (?:and |plus )?museumsite)$/.test(pair))
+        return ['forbidden-city.html#two-days','Two days · Forbidden City and Mutianyu'];
+      return [null,'Try “Forbidden City and Mutianyu in two days” for two separate visits.'];
+    }
     if(wallPlace)return null;
+    const foodGuide='forbidden-city-lunch.html';
+    const context=onPalace&&!named&&!park;
+    if(!park&&(museum.test(query)||context)){
+      const words=query.replace(/\b(?:the )?(?:forbidden city|forbiden city|palace museum|gugong)\b/g,'museumsite');
+      const task=words.replace(/^museumsite /,'').replace(/ (?:in|inside|at|within) museumsite$/,'');
+      if(/^(?:(?:can|could) (?:i|we|you) (?:have|find|get|buy|eat) (?:lunch|food|a meal)|is (?:lunch|food) available)(?: inside)?$/.test(task))
+        return [foodGuide,'Lunch inside the Forbidden City · food and exit rules'];
+      if(/^(?:lunch|meal|food)(?: time)? (?:planner|calculator|tool)$/.test(task))
+        return [foodGuide+'#meal-planner','Check lunch against your entry time'];
+      if(/^(?:can|should) (?:i|we|you) (?:eat|have lunch) before (?:my|our|a|the) (?:morning|afternoon) (?:entry|ticket|slot)$/.test(task))
+        return [foodGuide+'#limits','Eat first or scan first?'];
+      if(onMeal&&/^(?:lunch|food|food map|where to eat)$/.test(query))
+        return [foodGuide+'#food','Find food on the museum map'];
+    }
     const wall=/\b(cable car|toboggan|chairlift|shuttle|coach|tower|bus|private car|driver|slide)\b/.test(q);
     const north=/\b(shenwumen|north(?:ern)? (?:gate|exit))\b/.test(q);
     const leaving=/\b(where (?:should i )?go|where to|what next|next|after|across|opposite|hill|view|sunset)\b/.test(q);
@@ -64,10 +91,10 @@
     return named?go('','Forbidden City tickets and gates'):null;
   }
 
-  function shortcut(value,onPalace=false){
+  function shortcut(value,onPalace=false,onMeal=false){
     const q=String(value).trim().toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ');
     if(!q.trim())return null;
-    const palace=palaceShortcut(q,onPalace);
+    const palace=palaceShortcut(q,onPalace||onMeal,onMeal);
     if(palace)return palace;
     if(/\b(new years? day|jan(?:uary)? (?:0?1|1st)|(?:0?1|1st) jan(?:uary)?|2027 0?1 0?1|sunrise (tickets?|package|event))\b/.test(q)&&!/\b(202[0-689]|203\d)\b/.test(q))return ['admission.html#sunrise','Sunrise tickets on 1 Jan 2027'];
     if(q.trim()==='last bus')return ['back-to-beijing.html','Return coach hours and backup options'];
@@ -256,7 +283,7 @@
     const direct=by('ct-direct'),field=by('issue-query');
     if(direct&&field){
       function offer(){
-        const match=shortcut(field.value,!!by('palace-form'));
+        const match=shortcut(field.value,!!by('palace-form'),!!by('meal-planner'));
         const list=by('issue-results');
         const search=by('issue-search');
         search.classList.toggle('ct-entered',!!field.value.trim());
@@ -270,7 +297,7 @@
           search.querySelector('[role=status]').textContent=match[1];
           return;
         }
-        if(match&&match[0].startsWith('forbidden-city.html')){
+        if(match&&/^forbidden-city(?:-lunch)?\.html(?:#|$)/.test(match[0])){
           by('issue-choices').hidden=true;
           list.replaceChildren();
           const palaceTopics=[
