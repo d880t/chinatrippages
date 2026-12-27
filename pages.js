@@ -145,12 +145,41 @@
     return /\b(?:(?:hong ?kong|hk|taipei|taiwan|shenyang)(?:s)? (?:national |imperial )?palace museum|national palace museum|palace museum (?:in |of |at )?(?:hong ?kong|hk|taipei|taiwan|shenyang)|mukden palace|national museum of china)\b/.test(words);
   }
 
+// Keep a two-day package distinct from a single ride to the Wall.
+  function beijingPairIntent(value) {
+    const q=String(value).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+    const day=/\b(?:two|2)(?: full)? days?\b/;
+    const deal=/\b(?:tours?|packages?|operators?|tour companies|tour company|excursions?)\b/;
+    if (!q || q.length>190) return '';
+    if (/^(?:how (?:can|do|should) (?:i|we) spend |how to spend |what to do (?:with |in )?)?(?:beijing (?:for )?(?:two|2)(?: full)? days?(?: itinerary)?|(?:two|2)(?: full)? days?(?: itinerary)? (?:in |for )?beijing(?: itinerary)?)$/.test(q)) return 'two-days';
+    if (/^(?:(?:a |best |private |guided )?beijing (?:two|2) days? (?:private |guided )?(?:tours?|packages?|tour packages?)|(?:a |best |private |guided )?(?:two|2) days? (?:beijing (?:private |guided )?(?:tours?|packages?|tour packages?)|(?:tours?|packages?|tour packages?) (?:of |in |to )?beijing))$/.test(q)) return 'tour-check';
+    if (!deal.test(q)) return '';
+    const palace=/\b(?:forbidden city|forbiden city|palace museum|gugong)\b/.test(q);
+    const wall=/\b(?:mutianyu|huanghuacheng|great wall)\b/.test(q);
+    const bothSections=/\bmutianyu\b/.test(q) && /\bhuanghuacheng\b/.test(q);
+    const gap=/\b(?:cant|cannot|can not|couldnt|unable|fails?|wont|doesnt|sold out|unavailable|no tickets?|refund|misses|missed|already (?:have|bought|booked|got)|own (?:(?:forbidden city|forbiden city|palace museum|gugong) )?(?:tickets?|reservation|admission)|self booked|bring my|bring our|double charged|twice|existing|included|guaranteed)\b/.test(q);
+    const pair=day.test(q);
+    if (!pair && /\b(?:audio|museum guide|guided walk|english guide|english tour|central axis)\b/.test(q)) return '';
+    if (!(palace && (pair || gap) || pair && bothSections)) {
+      return pair && /\bbeijing\b/.test(q)?'unsupported':'';
+    }
+    // Decline other requests rather than invent coverage, prices or booking support.
+    if (/\b(?:price|prices|cost|how much|cheap|recommend|best rated|book for me|layover|stopover|famil(?:y|ies)|kids?|child(?:ren)?|bab(?:y|ies)|toddlers?|infants?|youth|teens?|minors?|parents?|seniors?|elderly|elders?|older|ageing|aging|retired|retirees?|pensioners?|grand(?:parents?|ma|pa|mother|father)|mums?|moms?|fathers?|mothers?|dads?|aged?|[1-9]\d(?:s| years? old| yr old| yo)|mobility|accessible|disabilit(?:y|ies)|disabled|strollers?|years? old|wheelchairs?|pickup time|gluten|lunch|dinner|food|diet|allergies|shanghai|xian|xi an|chengdu|guangzhou|hong kong|badaling|summer palace|temple of heaven|national museum|airport|train|bus|one day|same day|1 day)\b/.test(q)) return pair?'unsupported':'';
+    if (palace && gap && /\b(?:tickets?|admission|entry|reservations?|pass(?:es)?|sold out|refund)\b/.test(q)) return 'tour-check';
+    if (pair && (bothSections || (palace && wall))) return 'tour-check';
+    return '';
+  }
+
   function shortcut(value,onPalace=false,onMeal=false){
     if(differentMuseum(value))return [null,'This guide covers the Forbidden City in Beijing. Check the museum named on your visit plan.'];
     const q=String(value).trim().toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ');
     if(!q.trim())return null;
     const dinner=dinnerQuestion(q.trim());
     if(dinner)return dinner;
+    const route=beijingPairIntent(value);
+    if(route==='two-days')return ['forbidden-city.html#two-days','Beijing in two days · Palace and Wall'];
+    if(route==='tour-check')return ['forbidden-city.html#tour-check','Two-day tours · Check before paying'];
+    if(route==='unsupported')return [null,'Check the exact dates, stops and terms with your operator.'];
     const palace=palaceShortcut(q,onPalace||onMeal,onMeal);
     if(palace)return palace;
     if(/\b(new years? day|jan(?:uary)? (?:0?1|1st)|(?:0?1|1st) jan(?:uary)?|2027 0?1 0?1|sunrise (tickets?|package|event))\b/.test(q)&&!/\b(202[0-689]|203\d)\b/.test(q))return ['admission.html#sunrise','Sunrise tickets on 1 Jan 2027'];

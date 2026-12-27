@@ -372,10 +372,36 @@
       /\b(?:buy|get|purchase)\b.*\b(?:tickets?|admission)\b.*\b(?:at (?:the )?(?:gate|counter)|in person|today)$/.test(task);
   }
 
+// Keep a two-day package distinct from a single ride to the Wall.
+  function beijingPairIntent(value) {
+    const q=String(value).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+    const day=/\b(?:two|2)(?: full)? days?\b/;
+    const deal=/\b(?:tours?|packages?|operators?|tour companies|tour company|excursions?)\b/;
+    if (!q || q.length>190) return '';
+    if (/^(?:how (?:can|do|should) (?:i|we) spend |how to spend |what to do (?:with |in )?)?(?:beijing (?:for )?(?:two|2)(?: full)? days?(?: itinerary)?|(?:two|2)(?: full)? days?(?: itinerary)? (?:in |for )?beijing(?: itinerary)?)$/.test(q)) return 'two-days';
+    if (/^(?:(?:a |best |private |guided )?beijing (?:two|2) days? (?:private |guided )?(?:tours?|packages?|tour packages?)|(?:a |best |private |guided )?(?:two|2) days? (?:beijing (?:private |guided )?(?:tours?|packages?|tour packages?)|(?:tours?|packages?|tour packages?) (?:of |in |to )?beijing))$/.test(q)) return 'tour-check';
+    if (!deal.test(q)) return '';
+    const palace=/\b(?:forbidden city|forbiden city|palace museum|gugong)\b/.test(q);
+    const wall=/\b(?:mutianyu|huanghuacheng|great wall)\b/.test(q);
+    const bothSections=/\bmutianyu\b/.test(q) && /\bhuanghuacheng\b/.test(q);
+    const gap=/\b(?:cant|cannot|can not|couldnt|unable|fails?|wont|doesnt|sold out|unavailable|no tickets?|refund|misses|missed|already (?:have|bought|booked|got)|own (?:(?:forbidden city|forbiden city|palace museum|gugong) )?(?:tickets?|reservation|admission)|self booked|bring my|bring our|double charged|twice|existing|included|guaranteed)\b/.test(q);
+    const pair=day.test(q);
+    if (!pair && /\b(?:audio|museum guide|guided walk|english guide|english tour|central axis)\b/.test(q)) return '';
+    if (!(palace && (pair || gap) || pair && bothSections)) {
+      return pair && /\bbeijing\b/.test(q)?'unsupported':'';
+    }
+    // Decline other requests rather than invent coverage, prices or booking support.
+    if (/\b(?:price|prices|cost|how much|cheap|recommend|best rated|book for me|layover|stopover|famil(?:y|ies)|kids?|child(?:ren)?|bab(?:y|ies)|toddlers?|infants?|youth|teens?|minors?|parents?|seniors?|elderly|elders?|older|ageing|aging|retired|retirees?|pensioners?|grand(?:parents?|ma|pa|mother|father)|mums?|moms?|fathers?|mothers?|dads?|aged?|[1-9]\d(?:s| years? old| yr old| yo)|mobility|accessible|disabilit(?:y|ies)|disabled|strollers?|years? old|wheelchairs?|pickup time|gluten|lunch|dinner|food|diet|allergies|shanghai|xian|xi an|chengdu|guangzhou|hong kong|badaling|summer palace|temple of heaven|national museum|airport|train|bus|one day|same day|1 day)\b/.test(q)) return pair?'unsupported':'';
+    if (palace && gap && /\b(?:tickets?|admission|entry|reservations?|pass(?:es)?|sold out|refund)\b/.test(q)) return 'tour-check';
+    if (pair && (bothSections || (palace && wall))) return 'tour-check';
+    return '';
+  }
+
   function lookup(text) {
     const q = normalise(text);
     const result = (kind, notice, hits = []) => ({kind, notice, hits});
     if (differentMuseum(text)) return result('none', 'This guide covers the Forbidden City in Beijing. Check the museum named on your visit plan.');
+    if (beijingPairIntent(text)) return result('none', 'For a two-day visit, check the palace reservation separately from the tour.');
     if (museumAdmission(text))
       return result('none', 'Check your official booking and the entrance named on it.');
     if (tourDiet(text))
