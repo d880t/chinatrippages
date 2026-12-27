@@ -8,6 +8,12 @@
     weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',
     hourCycle:'h23',timeZone:zone,timeZoneName:'short'
   }).format(ms);
+  function clockNote(release,zone){
+    // Compare the same Beijing hour one week apart, independent of the device zone.
+    const localTime=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:zone});
+    return localTime.format(release)===localTime.format(release+7*DAY) ? '' :
+      ' Clocks change that week. Use this time for booking, before the clocks change.';
+  }
   function plan(day,adults,galleries,slot,now=Date.now()){
     if(!/^\d{4}-\d\d-\d\d$/.test(day)||!Number.isInteger(adults)||adults<1||adults>10||
        !Number.isInteger(galleries)||galleries<0||galleries>2||!['am','pm'].includes(slot))return null;
@@ -104,7 +110,7 @@
     use.hidden=false;
     return r;
   }
-  if(typeof module!=='undefined'&&module.exports){module.exports={pairPlan,plan,reminder,fmt,beijingDay,planText,nextBoundary};return}
+  if(typeof module!=='undefined'&&module.exports){module.exports={clockNote,pairPlan,plan,reminder,fmt,beijingDay,planText,nextBoundary};return}
   const el=id=>document.getElementById(id),form=el('palace-form');
   if(!form)return;
   const visit=el('pal-day'),alertButton=el('pal-save'),choice=el('pal-zone');
@@ -182,7 +188,7 @@
     if(el('pal-lines').hidden)return null;
     let local=choice.value||zone;
     show('release',new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Shanghai'}).format(release)+' · 20:00 Beijing');
-    show('local',fmt(release,local));
+    show('local',fmt(release,local)+(state==='wait'?clockNote(release,local):''));
     show('check',opens+'–'+cutoff+' · Closes '+closes);
     show('amount','CNY '+total+' · '+num+' × '+(extra?'('+price+' + '+extra*10+')':price));
     alertButton.hidden=state!=='wait';
