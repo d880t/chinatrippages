@@ -38,7 +38,13 @@
       'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT10M','DESCRIPTION:Check Palace Museum ticket release',
       'END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
   }
-  function planText(day,adults,extra,slot,now){
+// The note never uses the detected device zone. Only explicit menu cities qualify.
+  const noteCities=new Map([
+    ['America/New_York','New York'],['America/Los_Angeles','Los Angeles'],
+    ['America/Toronto','Toronto'],['Europe/London','London'],['Europe/Paris','Paris'],
+    ['Asia/Kolkata','New Delhi'],['Asia/Singapore','Singapore'],['Australia/Sydney','Sydney']
+  ]);
+  function planText(day,adults,extra,slot,now,cityZone=''){
     const r=plan(day,adults,extra,slot,now);
     if(!r||!['wait','check','today'].includes(r.state))return '';
     const date=ms=>new Intl.DateTimeFormat('en-GB',{weekday:'short',year:'numeric',month:'short',day:'numeric',timeZone:'Asia/Shanghai'}).format(ms);
@@ -52,8 +58,11 @@
       date(Date.parse(day+'T00:00Z'))+' · '+(slot==='am'?'Morning':'Afternoon')+' entry',
       'Regular gate hours for this ticket '+r.opens+'–'+r.cutoff+' Beijing time. Allow time for security.',
       when,
+      ...(r.state==='wait'&&noteCities.has(cityZone)
+        ? ['Ticket release in '+noteCities.get(cityZone)+' · '+fmt(r.release,cityZone)+'.'] : []),
       'Standard estimate for '+count+', '+galleries+' · CNY '+r.total+' total.',
-      'Confirm the date and hours with the Palace Museum. Bring the original passport used to book.',
+      'English ticket site · bookingticket.dpm.org.cn. Check Reservation result for each visitor.',
+      'Confirm dates and hours with the museum. Bring the original passport used to book.',
       'Choose the visit date again to check the plan. The link does not save selections.',
       'https://chinatrippages.com/forbidden-city.html#planner'
     ].join('\n');
@@ -130,6 +139,32 @@
     if(!text)note.open=false;
     note.hidden=!text;
   }
+const include=el('note-city');
+  let optedCity='',optedDate='';
+  function clearCity(){
+    optedCity='';optedDate='';
+    if(include)include.checked=false;
+  }
+  function noteZone(r){
+    if(!include)return '';
+    const pending=r?.state==='wait';
+    const name=pending&&noteCities.get(choice.value);
+    if(!name||optedCity!==choice.value||optedDate!==visit.value)clearCity();
+    el('note-pick').hidden=!name;
+    el('note-how').hidden=!pending||!!name;
+    include.disabled=!name;
+    el('note-label').textContent=name?'Include the release time in '+name:'';
+    return include.checked?optedCity:'';
+  }
+  if(include){
+    clearCity();
+    include.addEventListener('change',()=>{
+      if(include.checked&&noteCities.has(choice.value)){
+        optedCity=choice.value;optedDate=visit.value;
+      }else clearCity();
+      refresh();
+    });
+  }
   let boundaryTimer;
   function guardNote(event){
     const field=el('text-plan');
@@ -169,7 +204,7 @@
     pairRender(now);
     let num=Number(el('pal-count').value),extra=Number(el('pal-extra').value);
     const result=plan(visit.value,num,extra,el('pal-slot').value,now);
-    renderNote(planText(visit.value,num,extra,el('pal-slot').value,now));
+    renderNote(planText(visit.value,num,extra,el('pal-slot').value,now,noteZone(result)));
     clearTimeout(boundaryTimer);
     boundaryTimer=setTimeout(refresh,Math.max(1,nextBoundary(now,visit.value,result)-Date.now()));
     alertButton.hidden=true;
@@ -199,7 +234,7 @@
   form.hidden=false;
   form.addEventListener('input',refresh);form.addEventListener('change',refresh);
   form.addEventListener('submit',e=>e.preventDefault());
-  window.addEventListener('pageshow',refresh);
+  window.addEventListener('pageshow',()=>{clearCity();refresh()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
   alertButton.addEventListener('click',()=>{
     const r=refresh();if(!r||r.state!=='wait')return;
