@@ -44,27 +44,34 @@
     ['America/Toronto','Toronto'],['Europe/London','London'],['Europe/Paris','Paris'],
     ['Asia/Kolkata','New Delhi'],['Asia/Singapore','Singapore'],['Australia/Sydney','Sydney']
   ]);
-// Three counts only. Do not ask for ages, names or document details.
-  function familyQuote(adults,extra,groups,price){
-    if(!Number.isInteger(adults)||adults<1||adults>10||
+  // Counts only. No ages, names or identity documents are collected.
+  function familyQuote(adults,extra,groups,price,seniors=0){
+    if(!Number.isInteger(adults)||adults<0||adults>10||
+       !Number.isInteger(seniors)||seniors<0||seniors>10||
        !Number.isInteger(extra)||extra<0||extra>2||![40,60].includes(price)||
        !Array.isArray(groups)||groups.length!==3||
        ![...groups].every(n=>Number.isInteger(n)&&n>=0&&n<=9)){
-      return {error:'Check your adult, child and gallery counts.'};
+      return {error:'Check your adult, senior, child and gallery counts.'};
     }
-    const [free,young,older]=groups,students=young+older,kids=free+students,tickets=adults+kids;
+    const [free,young,older]=groups,students=young+older,kids=free+students;
+    const grown=adults+seniors,tickets=grown+kids;
     const problems=[];
+    if(grown===0)problems.push('This planner needs at least one full-price adult or senior. Check other groups with the museum.');
     if(tickets>10)problems.push('That is '+tickets+' tickets. The museum allows up to 10 per order.');
-    if(free+young>adults*3)problems.push('Children under 14 need an adult. Allow no more than three per adult.');
+    if(free+young>grown*3)problems.push('Children under 14 need an adult. Allow no more than three per adult.');
     if(problems.length)return {error:problems.join(' ')};
-    const a=price+10*extra,s=20+5*extra,total=adults*a+students*s;
-    const rows=['Standard tickets · '+adults+' × CNY '+a];
+    const a=price+10*extra,s=20+5*extra,sr=price/2+5*extra;
+    const total=adults*a+seniors*sr+students*s;
+    const rows=[];
+    if(adults)rows.push('Standard tickets · '+adults+' × CNY '+a);
+    if(seniors)rows.push('Senior citizen discounts · '+seniors+' × CNY '+sr);
     if(students)rows.push('Student discounts · '+students+' × CNY '+s);
     if(free)rows.push('Children free admission · '+free+' × CNY 0');
-    return {kids,students,free,tickets,total,rows};
+    return {kids,students,free,seniors,tickets,total,rows};
   }
   function planText(day,adults,extra,slot,now,cityZone='',family=null){
-    const r=plan(day,adults,extra,slot,now);
+    if(family?.error)return '';
+    const r=plan(day,adults+(family?.seniors||0),extra,slot,now);
     if(!r||!['wait','check','today'].includes(r.state))return '';
     const date=ms=>new Intl.DateTimeFormat('en-GB',{weekday:'short',year:'numeric',month:'short',day:'numeric',timeZone:'Asia/Shanghai'}).format(ms);
     const count=adults===1?'1 adult':adults+' adults';
@@ -79,7 +86,10 @@
       when,
       ...(r.state==='wait'&&noteCities.has(cityZone)
         ? ['Ticket release in '+noteCities.get(cityZone)+' · '+fmt(r.release,cityZone)+'.'] : []),
-...(family&&family.kids ? [
+...(family?.seniors ? [
+        'Group estimate for '+family.tickets+(family.tickets===1?' visitor, ':' visitors, ')+galleries+' · CNY '+family.total+' total.',
+        'Reserve a ticket for everyone. Check discount eligibility and bring the required documents.'
+      ] : family&&family.kids ? [
         'Family estimate for '+family.tickets+' visitors, '+galleries+' · CNY '+family.total+' total.',
         'Reserve one ticket for each visitor, including free admission. Check school proof for student tickets.'
       ] : ['Standard estimate for '+count+', '+galleries+' · CNY '+r.total+' total.']),
@@ -238,12 +248,13 @@ const familyBox=el('family-box'),familyButton=el('family-use');
       el('family-summary').focus();
     });
   }
-  function readFamily(num,extra,r){
+  const seniorCount=el('pal-senior');
+  function readFamily(num,extra,r,seniors){
     if(!hasFamily)return null;
     const groups=fields.map(s=>s.value===''?NaN:Number(s.value));
-    const f=familyQuote(num,extra,groups,r?r.price:40);
+    const f=familyQuote(num,extra,groups,r?r.price:40,seniors);
     const children=groups.reduce((a,b)=>a+b,0);
-    el('family-summary').textContent=f.error?'Check family counts':!children?'Add children · foreign passports':
+    el('family-summary').textContent=f.error&&children?'Check family counts':!children?'Add children · foreign passports':
       'Edit family · '+children+(children===1?' child':' children');
     return f;
   }
@@ -252,8 +263,14 @@ const familyBox=el('family-box'),familyButton=el('family-use');
     limits(now);
     pairRender(now);
     let num=Number(el('pal-count').value),extra=Number(el('pal-extra').value);
-    const result=plan(visit.value,num,extra,el('pal-slot').value,now);
-const family=readFamily(num,extra,result);
+    const seniors=seniorCount&&seniorCount.tagName==='SELECT'&&seniorCount.options.length>1
+      ? (seniorCount.value===''?NaN:Number(seniorCount.value)):0;
+    if(el('pal-count').value==='')num=NaN;
+    // Date/session validation is independent of ticket counts. A bad group never gets a quote.
+    const grown=num+seniors;
+    const basis=hasFamily&&!(grown>=1&&grown<=10)?1:grown;
+    const result=plan(visit.value,basis,extra,el('pal-slot').value,now);
+    const family=readFamily(num,extra,result,seniors);
     const bad=family&&family.error;
     const clock=noteZone(bad?null:result);
     renderNote(bad?'':planText(visit.value,num,extra,el('pal-slot').value,now,clock,family));
@@ -261,6 +278,7 @@ const family=readFamily(num,extra,result);
     boundaryTimer=setTimeout(refresh,Math.max(1,nextBoundary(now,visit.value,result)-Date.now()));
     alertButton.hidden=true;
     el('pal-lines').hidden=!result;
+    show('amount','');
     if(!result){show('message','Choose a valid visit date within the next 365 days in Beijing.');return null}
     let {state,release,price,total,opens,cutoff,closes}=result;
     const messages={
@@ -283,7 +301,7 @@ const family=readFamily(num,extra,result);
     show('release',new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Shanghai'}).format(release)+' · 20:00 Beijing');
     show('local',fmt(release,local)+(state==='wait'?clockNote(release,local):''));
     show('check',opens+'–'+cutoff+' · Closes '+closes);
-    if(family&&family.kids)show('amount','CNY '+family.total+' · '+family.tickets+' tickets\n'+family.rows.join('\n'));
+    if(family&&(family.kids||family.seniors))show('amount','CNY '+family.total+' · '+family.tickets+(family.tickets===1?' ticket\n':' tickets\n')+family.rows.join('\n'));
     else show('amount','CNY '+total+' · '+num+' × '+(extra?'('+price+' + '+extra*10+')':price));
     alertButton.hidden=state!=='wait';
     return result;

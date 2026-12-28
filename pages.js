@@ -194,6 +194,17 @@
     return '';
   }
 
+  function palaceSeniorFare(value){
+    const raw=String(value).toLowerCase();
+    if(/[\/@#:]|[a-z0-9]\.[a-z]/.test(raw))return false;
+    const q=raw.replace(/[’']/g,'').replace(/60\s*\+/g,'60 plus ').replace(/[^a-z0-9]+/g,' ').trim();
+    if(!/\b(?:forbidden city|palace museum)\b/.test(q))return false;
+    if(!/\b(?:seniors?|pensioners?|elderly|older (?:adults?|visitors?|people)|60|sixty)\b/.test(q))return false;
+    if(!/\b(?:tickets?|discounts?|price[sd]?|fares?|fees?|costs?|admission|rate[s]?|pay|half price|free|concessions?|qualify|eligible)\b/.test(q))return false;
+    if(/\bchinese\b/.test(q.replace(/\bnon chinese\b/g,'')))return false;
+    const words=/^(?:the|a|an|in|of|to|for|at|with|is|are|there|from|on|before|after|by|if|and|plus|or|both|my|our|we|i|it|what|how|much|where|can|could|do|does|who|when|will|be|as|only|any|one|two|2|59|60|sixty|over|above|under|age|aged|turn|turning|birthday|years?|old|older|elderly|adults?|seniors?|pensioners?|citizens?|visitors?|people|parents?|foreigners?|foreign|international|non|chinese|beijing|forbidden|city|palace|museum|china|passport[s]?|ticket[s]?|discount[s]?|prices?|fares?|fees?|costs?|entry|admission|rate[s]?|pay|half|free|concessions?|qualify|eligible|get|have|available|apply|applicable|include[s]?|buy|book|booking|visit|visiting|gallery|galleries|treasure|clocks?|proof|need|id)$/;
+    return q.split(' ').every(w=>words.test(w));
+  }
   function familyFoodWalk(value){
     const raw=String(value).toLowerCase();
     if(/[\/@#:]|[a-z0-9]\.[a-z]/.test(raw))return false;
@@ -223,6 +234,7 @@
     if(portal==='payment')return ['forbidden-city.html#payment','Book without WeChat · check the website and payment options'];
     if(portal==='steps')return ['forbidden-city.html#steps','Forbidden City tickets · check the official website'];
     if(palaceBags(value,onPalace||onMeal))return ['forbidden-city.html#luggage','Forbidden City luggage · where to check bags and when to collect them'];
+    if(palaceSeniorFare(value))return ['forbidden-city.html#senior-tickets','Foreign visitors aged 60+ · senior prices and ID'];
     if(familyFoodWalk(value))return ['forbidden-city.html#dinner-family','Lost Plate Beijing evening walk · ages, prices and finish time'];
     const dinner=dinnerQuestion(q.trim());
     if(dinner)return dinner;

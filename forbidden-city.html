@@ -13,11 +13,11 @@
 <meta property="og:url" content="https://chinatrippages.com/forbidden-city.html">
 <meta property="og:image" content="https://chinatrippages.com/palace-gate.svg">
 <meta property="og:image:alt" content="Illustration of the Meridian Gate">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://chinatrippages.com/forbidden-city.html", "name": "Forbidden City Tickets, Release Time & Gates | China Trip Pages", "headline": "Forbidden City tickets", "description": "Check Forbidden City prices and your local booking time. Book tickets with a passport on the museum’s website and see what to do if tickets sell out.", "mainEntityOfPage": "https://chinatrippages.com/forbidden-city.html", "inLanguage": "en", "image": "https://chinatrippages.com/palace-gate.svg", "author": {"@type": "Organization", "name": "China Trip Pages", "url": "https://chinatrippages.com/about.html"}, "dateCreated": "2026-12-26T21:03+08:00", "dateModified": "2026-12-28T11:46+08:00"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://chinatrippages.com/forbidden-city.html", "name": "Forbidden City Tickets, Release Time & Gates | China Trip Pages", "headline": "Forbidden City tickets", "description": "Check Forbidden City prices and your local booking time. Book tickets with a passport on the museum’s website and see what to do if tickets sell out.", "mainEntityOfPage": "https://chinatrippages.com/forbidden-city.html", "inLanguage": "en", "image": "https://chinatrippages.com/palace-gate.svg", "author": {"@type": "Organization", "name": "China Trip Pages", "url": "https://chinatrippages.com/about.html"}, "dateCreated": "2026-12-26T21:03+08:00", "dateModified": "2026-12-28T12:44+08:00"}</script>
 <link rel="icon" href="pages-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="journal.css?v=50"><link rel="stylesheet" href="pages.css?v=10">
 <link rel="stylesheet" href="destinations.css?v=1">
-<script defer src="palace.js?v=7"></script><script defer src="issue.js?v=130"></script><script defer src="pages.js?v=23"></script>
+<script defer src="palace.js?v=8"></script><script defer src="issue.js?v=131"></script><script defer src="pages.js?v=24"></script>
 <style>
 .palace .trip-note{margin:12px 0;border-block:1px solid #b4c8ba;color:#163c31}
 .palace .trip-note summary{padding:13px 0;cursor:pointer;font:650 16px/1.4 var(--sans)}
@@ -76,6 +76,7 @@
 #dinner-family tbody td:last-child{color:#85401c}
 #evening-disclosure,#dinner-times,#dinner-diet{scroll-margin-top:6.5rem}
 @media(max-width:420px){#dinner-family th,#dinner-family td{padding:8px 3px}#dinner-family table{font-size:14px}#dinner-family td{white-space:normal}}
+#senior-tickets{scroll-margin-top:5.5rem}#senior-tickets .pal-note{font:500 15px/1.5 var(--sans)}
 </style>
 </head>
 <body class="ct-palace"><a class="skip" href="#main">Skip to content</a><header class="ct-top ct-wrap">
@@ -117,7 +118,7 @@
 <div class="pal-rubric">Beijing &nbsp; / &nbsp; The Palace Museum</div>
 <h1>Forbidden City tickets</h1>
 <p class="pal-lead">Tickets open <strong>7 days ahead at 20:00 Beijing time</strong>. Take the original passport you booked with to the <strong>Meridian Gate</strong>. Morning tickets must be checked by noon.</p>
-<p class="pal-note">Full-price adult entry costs <strong>CNY 40</strong> (Nov–Mar) or <strong>CNY 60</strong> (Apr–Oct). The Treasure Gallery and the Gallery of Clocks cost extra.</p>
+<p class="pal-note">Full-price adult entry costs <strong>CNY 40</strong> (Nov–Mar) or <strong>CNY 60</strong> (Apr–Oct). The Treasure Gallery and the Gallery of Clocks cost extra. <a href="#senior-tickets">Aged 60 or over?</a></p>
 <div class="pal-jump"><a href="#planner">Local time &amp; total ↓</a><a href="https://bookingticket.dpm.org.cn/">Official tickets ↗</a><a href="#sold-out">Sold out?</a><a href="#gate">Which gate?</a><a href="#luggage">Luggage</a><a href="#guide">Audio &amp; tours</a><a href="#family-tickets">Kids’ tickets</a><a href="#two-hours">Two-hour route</a><a href="#two-days">Two days in Beijing</a><a href="#evening">Dinner after your visit</a></div>
 <p class="pal-note">The museum normally closes on Mondays, except public holidays. It does not sell same-day tickets. Check the official calendar for exceptions.</p>
 </div>
@@ -132,9 +133,11 @@
 <label>Entry session<select id="pal-slot"><option value="am">Morning</option><option value="pm">Afternoon</option></select></label>
 <label class="pal-wide">Show release time in<select id="pal-zone"><option value="">This device</option>
 <option value="America/New_York">New York</option><option value="America/Los_Angeles">Los Angeles</option><option value="America/Toronto">Toronto</option><option value="Europe/London">London</option><option value="Europe/Paris">Paris</option><option value="Asia/Kolkata">New Delhi</option><option value="Asia/Singapore">Singapore</option><option value="Australia/Sydney">Sydney</option><option value="Asia/Shanghai">Beijing</option></select></label>
-<label>Full-price adults<select id="pal-count"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
-<label>Galleries each<select id="pal-extra"><option value="0">None</option><option value="1">One</option><option value="2">Both</option></select></label>
+<label>Full-price adults<select id="pal-count"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+<label>Seniors (60+)<select id="pal-senior" aria-describedby="senior-tip"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+<label class="pal-wide">Galleries each<select id="pal-extra"><option value="0">None</option><option value="1">One</option><option value="2">Both</option></select></label>
 </div>
+<p class="pal-note" id="senior-tip">Count each person once. Two seniors only? Set full-price adults to 0 and seniors to 2. <a href="#senior-tickets">Check eligibility</a></p>
 <details class="family-counts" id="family-box">
 <summary id="family-summary">Add children · foreign passports</summary>
 <p class="pal-note">Enter numbers of children. Everyone visits the same galleries. Ages 7–17 need a student ID or school letter for this estimate. Under 14s need an adult, up to three per adult. <a href="#family-tickets">Which tickets do I need?</a></p>
@@ -144,7 +147,7 @@
 <label>Ages 14–17<select id="family-older"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
 <button type="button" id="family-clear">Clear children</button>
 </div>
-<p class="pal-note">Regular rates only. Count full-price adults above. Check other concessions and special dates separately.</p>
+<p class="pal-note">Regular rates only. Count adults and seniors above. Check other concessions and special dates separately.</p>
 </details>
 <div class="pal-result" role="status" aria-live="polite" aria-atomic="true">
 <p id="pal-message"></p>
@@ -240,6 +243,14 @@
 <table><caption>Regular hours in Beijing and standard adult prices</caption><thead><tr><th scope="col">Visit</th><th scope="col">Apr–Oct</th><th scope="col">Nov–Mar</th></tr></thead>
 <tbody><tr><th scope="row">Admission</th><td>CNY 60</td><td>CNY 40</td></tr><tr><th scope="row">Morning entry</th><td>08:30–12:00</td><td>08:30–12:00</td></tr><tr><th scope="row">Afternoon entry</th><td>11:00–16:00</td><td>11:00–15:30</td></tr><tr><th scope="row">Museum closes</th><td>17:00</td><td>16:30</td></tr></tbody></table>
 <p>At the last afternoon entry you have just one hour before closing. The Treasure Gallery and the Gallery of Clocks cost an extra CNY 10 each at full price. Two full-price adults visiting both in winter pay 2 × (40 + 10 + 10) = <strong>CNY 120</strong>.</p>
+<div id="senior-tickets" class="family-answer">
+<h3>Do foreign visitors get the senior discount at the Forbidden City?</h3>
+<p><strong>Yes, from age 60.</strong> On the museum’s English form choose <strong>Senior citizen discounts</strong> for each eligible visitor. Reserve with your passport and bring the same original to the Meridian Gate. A discount still requires a reservation.</p>
+<p>Still 59 when you visit? Budget for a standard ticket. If you turn 60 between booking and entry, check with the museum before buying. Its English notice does not say which date it uses.</p>
+<p><strong>Two seniors with both galleries</strong> would pay CNY 60 in November–March or CNY 80 in April–October at regular rates. Per person, allow CNY 20 in November–March or CNY 30 in April–October for entry plus CNY 5 each for the Treasure Gallery and the Gallery of Clocks.</p>
+<p class="pal-note"><a href="#planner">Calculate the group total ↑</a> · <a href="#steps">Check the official booking steps</a></p>
+<p class="pal-note">International form checked for a visit on 29 December 2026. Guide updated <time datetime="2026-12-28T12:44+08:00">28 December 2026 at 12:44 Beijing time</time>.</p>
+</div>
 <div id="family-tickets" class="family-answer">
 <h3>Do foreign children need Forbidden City tickets?</h3>
 <p><strong>Yes. Reserve one ticket per child, even when it costs CNY 0.</strong> Use each visitor’s passport details and bring the original passports. Pick these categories on the museum’s English form.</p>
@@ -250,7 +261,7 @@
 <p>Children under 14 must come with an adult. Each adult can accompany up to three children under 14. Allow a maximum of 10 tickets per order. The museum cannot change the ticket type after issue.</p>
 <button id="family-use" class="family-go" type="button" hidden>Work out my family’s tickets ↑</button>
 <p><strong>Four visitors, four tickets.</strong> For 29 December 2026, two full-price adults, a 10-year-old with school ID and a 6-year-old would pay 40 + 40 + 20 + 0 = <strong>CNY 100</strong> for admission. With both galleries, budget CNY 150.</p>
-<p class="pal-note">We checked the international form for that morning. Standard tickets cover ages 18–59. At 18, age alone no longer qualifies you for the student rate. Check the enrolment rules. Foreign visitors aged 60 and over can get half-price entry with ID. Check your categories for your date before booking.</p>
+<p class="pal-note">We checked the international form for that morning. Standard tickets cover ages 18–59. At 18, age alone no longer qualifies you for the student rate. Check the enrolment rules. Check your categories for your date before booking.</p>
 <p><a href="#dinner-family">Taking children on a food walk?</a> A child who enters the palace free may still need a paid tour place.</p>
 </div>
 </section>
