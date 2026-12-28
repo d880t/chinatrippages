@@ -194,6 +194,16 @@
     return '';
   }
 
+  function palaceBags(value,local){
+    const text=String(value).toLowerCase();
+    if(/[\/@:#]|[a-z0-9]\.[a-z]/i.test(text))return false;
+    const line=text.replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+    const site=/\b(?:forbidden city|forbiden city|palace museum|gugong)\b/;
+    if(!site.test(line)&&!local)return false;
+    const q=line.replace(site,' ').trim();
+    if(!/\b(?:luggage|baggage|suitcases?|backpacks?|rucksacks?|bags?|daypacks?|lockers?|carry ons?)\b/.test(q))return false;
+    return q.split(/\s+/).every(word=>/^(?:a|an|any|the|one|two|both|and|or|too|together|after|before|at|by|for|from|in|into|inside|outside|near|of|on|to|with|there|here|is|are|can|could|does|do|i|my|me|our|we|us|you|your|it|they|have|has|no|not|up|off|visit|visiting|during|while|bring|carry|take|go|allowed|enter|entrance|exit|gate|north|east|meridian|beijing|museum|left|place|where|what|when|how|much|long|late|early|latest|time|times|hours?|open|close|free|pay|price|cost|transfer|store|storage|deposit|drop|check|claim|collect|collection|get|back|leave|pick|pickup|dropoff|large|small|big|oversized|size|inch|inches|[0-9]{1,2}|luggage|baggage|suitcases?|backpacks?|rucksacks?|bags?|daypacks?|lockers?|ons?)$/.test(word));
+  }
   function shortcut(value,onPalace=false,onMeal=false){
     if(differentMuseum(value))return [null,'This guide covers the Forbidden City in Beijing. Check the museum named on your visit plan.'];
     const q=String(value).trim().toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ');
@@ -202,6 +212,7 @@
     if(portal==='address')return [null,'We cannot verify pasted links. For Palace Museum tickets, start at intl.dpm.org.cn and choose Book Tickets.'];
     if(portal==='payment')return ['forbidden-city.html#payment','Book without WeChat · check the website and payment options'];
     if(portal==='steps')return ['forbidden-city.html#steps','Forbidden City tickets · check the official website'];
+    if(palaceBags(value,onPalace||onMeal))return ['forbidden-city.html#luggage','Forbidden City luggage · where to check bags and when to collect them'];
     const dinner=dinnerQuestion(q.trim());
     if(dinner)return dinner;
     const route=beijingPairIntent(value);

@@ -425,6 +425,16 @@ function familyAdmission(text){
     const familyTopic=/^(?:museumsite (?:for foreigners )?)?(?:(?:foreign )?(?:kids?|child|children|childrens|family) (?:admission|tickets?|discounts?|ticket prices?|admission tickets?|ticket discounts?)|(?:tickets?|discounts?) for (?:foreign )?(?:kids?|children)|do (?:foreign )?(?:children|kids) (?:need (?:a )?(?:museumsite )?(?:tickets?|reservations?)|have to pay|get in free)|are (?:foreign )?(?:kids|children) free)(?: (?:at|for|to|in) museumsite)?$/;
     return (museum.test(query)||onPalace)&&familyTopic.test(familySubject);
   }
+  function palaceBags(value,local){
+    const text=String(value).toLowerCase();
+    if(/[\/@:#]|[a-z0-9]\.[a-z]/i.test(text))return false;
+    const line=text.replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+    const site=/\b(?:forbidden city|forbiden city|palace museum|gugong)\b/;
+    if(!site.test(line)&&!local)return false;
+    const q=line.replace(site,' ').trim();
+    if(!/\b(?:luggage|baggage|suitcases?|backpacks?|rucksacks?|bags?|daypacks?|lockers?|carry ons?)\b/.test(q))return false;
+    return q.split(/\s+/).every(word=>/^(?:a|an|any|the|one|two|both|and|or|too|together|after|before|at|by|for|from|in|into|inside|outside|near|of|on|to|with|there|here|is|are|can|could|does|do|i|my|me|our|we|us|you|your|it|they|have|has|no|not|up|off|visit|visiting|during|while|bring|carry|take|go|allowed|enter|entrance|exit|gate|north|east|meridian|beijing|museum|left|place|where|what|when|how|much|long|late|early|latest|time|times|hours?|open|close|free|pay|price|cost|transfer|store|storage|deposit|drop|check|claim|collect|collection|get|back|leave|pick|pickup|dropoff|large|small|big|oversized|size|inch|inches|[0-9]{1,2}|luggage|baggage|suitcases?|backpacks?|rucksacks?|bags?|daypacks?|lockers?|ons?)$/.test(word));
+  }
   function lookup(text) {
     const q = normalise(text);
     const result = (kind, notice, hits = []) => ({kind, notice, hits});
@@ -432,6 +442,11 @@ function familyAdmission(text){
     const source = palacePortalIntent(text);
     if (source === 'address') return result('none', 'We cannot verify pasted links. For Palace Museum tickets, start at intl.dpm.org.cn and choose Book Tickets.');
     if (source) return result('none', 'For Forbidden City tickets, use bookingticket.dpm.org.cn. Book in English with your passport.');
+    if (palaceBags(text,typeof document!=='undefined'&&typeof document.getElementById==='function'&&
+        !!(document.getElementById('palace-form')||document.getElementById('meal-planner')))) return result('passage','',[{
+      href:'forbidden-city.html#luggage',section:'Forbidden City',
+      title:'Luggage storage',note:'Free transfer, two pickup points and the deadline before closing.'
+    }]);
     if (familyAdmission(text)) return result('passage','',[{
       href:'forbidden-city.html#family-tickets',section:'Forbidden City',
       title:'Children’s tickets',note:'Free entry, proof of study and family costs.'
