@@ -18,7 +18,7 @@ function coachStep(leg,pass,confirmed) {
     ? answer('From Wangfujing take Line 8 towards Yinghai. Stay on at Qianmen. Get off at Zhushikou and follow Exit D. The example meets at 07:50 for 08:00.', 'first-ride','Continue from the coach to the wall')
     : answer('From Wangfujing take Line 8 towards Yinghai. Get off at Qianmen, the first stop. Follow the exact exit and meeting pin on your booking.', 'qianmen-exits','Check the Qianmen exits');
   return pass==='z'
-    ? answer('Use the bay and deadline your driver gave you at P1. The example ends near the Bird’s Nest and Water Cube. Allow time to reach your hotel from there.', 'direct-coach','Check the Zhushikou journey')
+    ? answer('P1 was the arrival point in this example. Use the return bay and boarding time your driver confirmed. The example ends near the Bird’s Nest and Water Cube. Allow time to reach your hotel from there.', 'direct-coach','Check the Zhushikou journey')
     : answer('For the Beijing Tourism Distribution Center service, head to P4. Check the bus goes on to Qianmen. Your confirmed time takes priority over the published window.', 'return-coach-title','Read the P4 instructions');
 }
 
