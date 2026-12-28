@@ -194,6 +194,17 @@
     return '';
   }
 
+  function palaceMapRequest(value){
+    const raw=String(value);
+    if(raw.length>160||/[:\/@#=]|www\.|\.[a-z]/i.test(raw))return false;
+    const query=raw.toLowerCase().replace(/[?,!.()–—-]/g,' ').replace(/\s+/g,' ').trim();
+    const q=query.replace(/\b(?:the )?(?:forbidden city|palace museum|gugong)\b/,'palaceplace');
+    if(q===query)return false;
+    const task=q.replace(/^(?:please )?(?:show me |where (?:can i find|is) |can i see |is there )?/,'')
+      .replace(/^(?:an? |the )?/,'').replace(/^(?:beijing )?/,'').replace(/(?: (?:in )?beijing)?(?: in english)?$/,'');
+    const wanted=task.replace(/\b(?:(?:official|english|interactive|visitor|tourist|gate|entrance|exit|route|service|walking|tour) ){0,3}maps?\b/,'maprequest');
+    return wanted!==task&&/^(?:(?:(?:english|official) )?palaceplace maprequest|maprequest (?:of |for |inside )?palaceplace)$/.test(wanted);
+  }
   function palaceSeniorFare(value){
     const raw=String(value).toLowerCase();
     if(/[\/@#:]|[a-z0-9]\.[a-z]/.test(raw))return false;
@@ -234,6 +245,7 @@
     if(portal==='payment')return ['forbidden-city.html#payment','Book without WeChat · check the website and payment options'];
     if(portal==='steps')return ['forbidden-city.html#steps','Forbidden City tickets · check the official website'];
     if(palaceBags(value,onPalace||onMeal))return ['forbidden-city.html#luggage','Forbidden City luggage · where to check bags and when to collect them'];
+    if(palaceMapRequest(value))return ['forbidden-city.html#palace-map','Forbidden City map · routes, entrance and exits'];
     if(palaceSeniorFare(value))return ['forbidden-city.html#senior-tickets','Foreign visitors aged 60+ · senior prices and ID'];
     if(familyFoodWalk(value))return ['forbidden-city.html#dinner-family','Lost Plate Beijing evening walk · ages, prices and finish time'];
     const dinner=dinnerQuestion(q.trim());
@@ -452,6 +464,7 @@
             ['planner','When can I book?','Convert the release time and save a reminder.'],
             ['steps','Book with a passport','Check the official site and the email step.'],
             ['fees','What will I pay?','See entry windows and seasonal prices.'],
+            ['palace-map','Forbidden City map','Open the museum’s English route and service maps.'],
             ['gate','Find the Meridian Gate','Choose a route with or without the square.'],
             ['lunch','Lunch inside','Find the food map and check the exit rules.'],
             ['guide','Do I need a guide?','Decide whether to explore on your own.'],

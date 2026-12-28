@@ -425,6 +425,17 @@ function familyAdmission(text){
     const familyTopic=/^(?:museumsite (?:for foreigners )?)?(?:(?:foreign )?(?:kids?|child|children|childrens|family) (?:admission|tickets?|discounts?|ticket prices?|admission tickets?|ticket discounts?)|(?:tickets?|discounts?) for (?:foreign )?(?:kids?|children)|do (?:foreign )?(?:children|kids) (?:need (?:a )?(?:museumsite )?(?:tickets?|reservations?)|have to pay|get in free)|are (?:foreign )?(?:kids|children) free)(?: (?:at|for|to|in) museumsite)?$/;
     return (museum.test(query)||onPalace)&&familyTopic.test(familySubject);
   }
+  function palaceMapRequest(value){
+    const raw=String(value);
+    if(raw.length>160||/[:\/@#=]|www\.|\.[a-z]/i.test(raw))return false;
+    const query=raw.toLowerCase().replace(/[?,!.()–—-]/g,' ').replace(/\s+/g,' ').trim();
+    const q=query.replace(/\b(?:the )?(?:forbidden city|palace museum|gugong)\b/,'palaceplace');
+    if(q===query)return false;
+    const task=q.replace(/^(?:please )?(?:show me |where (?:can i find|is) |can i see |is there )?/,'')
+      .replace(/^(?:an? |the )?/,'').replace(/^(?:beijing )?/,'').replace(/(?: (?:in )?beijing)?(?: in english)?$/,'');
+    const wanted=task.replace(/\b(?:(?:official|english|interactive|visitor|tourist|gate|entrance|exit|route|service|walking|tour) ){0,3}maps?\b/,'maprequest');
+    return wanted!==task&&/^(?:(?:(?:english|official) )?palaceplace maprequest|maprequest (?:of |for |inside )?palaceplace)$/.test(wanted);
+  }
   function palaceSeniorFare(value){
     const raw=String(value).toLowerCase();
     if(/[\/@#:]|[a-z0-9]\.[a-z]/.test(raw))return false;
@@ -467,6 +478,10 @@ function familyAdmission(text){
         !!(document.getElementById('palace-form')||document.getElementById('meal-planner')))) return result('passage','',[{
       href:'forbidden-city.html#luggage',section:'Forbidden City',
       title:'Luggage storage',note:'Free transfer, two pickup points and the deadline before closing.'
+    }]);
+    if (palaceMapRequest(text)) return result('passage','',[{
+      href:'forbidden-city.html#palace-map',section:'Forbidden City',
+      title:'Forbidden City map',note:'Find the entrance, both exits and the museum’s English maps.'
     }]);
     if (palaceSeniorFare(text)) return result('passage','',[{
       href:'forbidden-city.html#senior-tickets',section:'Forbidden City',
