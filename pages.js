@@ -254,6 +254,11 @@
     if(route==='two-days')return ['forbidden-city.html#two-days','Beijing in two days · Palace and Wall'];
     if(route==='tour-check')return ['forbidden-city.html#tour-check','Two-day tours · Check before paying'];
     if(route==='unsupported')return [null,'Check the exact dates, stops and terms with your operator.'];
+    const ticketQuery=String(value).trim().toLowerCase().replace(/\s+/g,' ').replace(/ *\?$/,'');
+    if(ticketQuery==='entrance to forbidden city')
+      return ['forbidden-city.html#gate','Meridian Gate entrance and passport checks'];
+    if(ticketQuery==='tickets to forbidden city')
+      return ['forbidden-city.html#main','Official ticket link, prices and booking time'];
     const palace=palaceShortcut(q,onPalace||onMeal,onMeal);
     if(palace)return palace;
     if(/\b(new years? day|jan(?:uary)? (?:0?1|1st)|(?:0?1|1st) jan(?:uary)?|2027 0?1 0?1|sunrise (tickets?|package|event))\b/.test(q)&&!/\b(202[0-689]|203\d)\b/.test(q))return ['admission.html#sunrise','Sunrise tickets on 1 Jan 2027'];
