@@ -194,6 +194,16 @@
     return '';
   }
 
+  function familyFoodWalk(value){
+    const raw=String(value).toLowerCase();
+    if(/[\/@#:]|[a-z0-9]\.[a-z]/.test(raw))return false;
+    const q=raw.replace(/[’']/g,'').replace(/\blost ?plates?\b/g,'operator').replace(/[^a-z0-9]+/g,' ').trim();
+    if(!/\bbeijing\b/.test(q)||!/\b(?:age limits?|minimum age|maximum age|kids?|child|children|childrens|famil(?:y|ies)|bab(?:y|ies)|infants?|toddlers?|teen(?:s|agers?)?|strollers?|pushchairs?|[0-9]{1,2} years? olds?)\b/.test(q))return false;
+    if(!/\b(?:food (?:walking )?(?:tours?|walks?)|(?:dinner|evening food|hutong food) (?:walking )?(?:tours?|walks?))\b/.test(q)&&!(/\boperator\b/.test(q)&&/\b(?:tours?|walks?|evening|food|dinner)\b/.test(q)))return false;
+    if(raw.includes('operator'))return false;
+    const words=/^(?:a|an|for|of|in|after|with|and|or|the|who|what|when|how|much|many|old|olds|long|late|will|my|our|their|i|we|they|do|does|is|are|can|could|should|be|allowed|welcome|suitable|friendly|join|attend|go|on|bring|take|use|come|need|have|pay|full|price|prices|rates?|costs?|fees?|pricing|discounts?|tickets?|free|book|add|age|ages|limits?|minimum|maximum|start|finish|end|time|to|years?|[0-9]{1,2}|two|adults?|beijing|operator|hutong|food|dinner|evening|walking|walks?|tours?|kids?|child|children|childrens|families|family|baby|babies|infants?|toddlers?|teen(?:s|agers?)?|strollers?|pushchairs?)$/;
+    return q.split(' ').every(s=>words.test(s));
+  }
   function palaceBags(value,local){
     const text=String(value).toLowerCase();
     if(/[\/@:#]|[a-z0-9]\.[a-z]/i.test(text))return false;
@@ -213,6 +223,7 @@
     if(portal==='payment')return ['forbidden-city.html#payment','Book without WeChat · check the website and payment options'];
     if(portal==='steps')return ['forbidden-city.html#steps','Forbidden City tickets · check the official website'];
     if(palaceBags(value,onPalace||onMeal))return ['forbidden-city.html#luggage','Forbidden City luggage · where to check bags and when to collect them'];
+    if(familyFoodWalk(value))return ['forbidden-city.html#dinner-family','Lost Plate Beijing evening walk · ages, prices and finish time'];
     const dinner=dinnerQuestion(q.trim());
     if(dinner)return dinner;
     const route=beijingPairIntent(value);

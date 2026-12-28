@@ -425,6 +425,16 @@ function familyAdmission(text){
     const familyTopic=/^(?:museumsite (?:for foreigners )?)?(?:(?:foreign )?(?:kids?|child|children|childrens|family) (?:admission|tickets?|discounts?|ticket prices?|admission tickets?|ticket discounts?)|(?:tickets?|discounts?) for (?:foreign )?(?:kids?|children)|do (?:foreign )?(?:children|kids) (?:need (?:a )?(?:museumsite )?(?:tickets?|reservations?)|have to pay|get in free)|are (?:foreign )?(?:kids|children) free)(?: (?:at|for|to|in) museumsite)?$/;
     return (museum.test(query)||onPalace)&&familyTopic.test(familySubject);
   }
+  function familyFoodWalk(value){
+    const raw=String(value).toLowerCase();
+    if(/[\/@#:]|[a-z0-9]\.[a-z]/.test(raw))return false;
+    const q=raw.replace(/[’']/g,'').replace(/\blost ?plates?\b/g,'operator').replace(/[^a-z0-9]+/g,' ').trim();
+    if(!/\bbeijing\b/.test(q)||!/\b(?:age limits?|minimum age|maximum age|kids?|child|children|childrens|famil(?:y|ies)|bab(?:y|ies)|infants?|toddlers?|teen(?:s|agers?)?|strollers?|pushchairs?|[0-9]{1,2} years? olds?)\b/.test(q))return false;
+    if(!/\b(?:food (?:walking )?(?:tours?|walks?)|(?:dinner|evening food|hutong food) (?:walking )?(?:tours?|walks?))\b/.test(q)&&!(/\boperator\b/.test(q)&&/\b(?:tours?|walks?|evening|food|dinner)\b/.test(q)))return false;
+    if(raw.includes('operator'))return false;
+    const words=/^(?:a|an|for|of|in|after|with|and|or|the|who|what|when|how|much|many|old|olds|long|late|will|my|our|their|i|we|they|do|does|is|are|can|could|should|be|allowed|welcome|suitable|friendly|join|attend|go|on|bring|take|use|come|need|have|pay|full|price|prices|rates?|costs?|fees?|pricing|discounts?|tickets?|free|book|add|age|ages|limits?|minimum|maximum|start|finish|end|time|to|years?|[0-9]{1,2}|two|adults?|beijing|operator|hutong|food|dinner|evening|walking|walks?|tours?|kids?|child|children|childrens|families|family|baby|babies|infants?|toddlers?|teen(?:s|agers?)?|strollers?|pushchairs?)$/;
+    return q.split(' ').every(s=>words.test(s));
+  }
   function palaceBags(value,local){
     const text=String(value).toLowerCase();
     if(/[\/@:#]|[a-z0-9]\.[a-z]/i.test(text))return false;
@@ -446,6 +456,10 @@ function familyAdmission(text){
         !!(document.getElementById('palace-form')||document.getElementById('meal-planner')))) return result('passage','',[{
       href:'forbidden-city.html#luggage',section:'Forbidden City',
       title:'Luggage storage',note:'Free transfer, two pickup points and the deadline before closing.'
+    }]);
+    if (familyFoodWalk(text)) return result('passage','',[{
+      href:'forbidden-city.html#dinner-family',section:'Forbidden City',
+      title:'Lost Plate Beijing evening walk with kids',note:'Check age bands, a family quote and the finish time.'
     }]);
     if (familyAdmission(text)) return result('passage','',[{
       href:'forbidden-city.html#family-tickets',section:'Forbidden City',
