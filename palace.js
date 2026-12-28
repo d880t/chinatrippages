@@ -290,6 +290,42 @@ const family=readFamily(num,extra,result);
   }
   visit.value=beijingDay(Date.now()+8*DAY);
   if(new Date(visit.value+'T00:00Z').getUTCDay()===1)visit.value=beijingDay(Date.now()+9*DAY);
+  // A delayed search index must not take a reader away from a calculator
+  // already in use. Keep the original URL and normal section navigation.
+  if(document.readyState==='interactive'){
+    const pending=new AbortController();
+    const options={signal:pending.signal};
+    let tool=null;
+    function watch(node,type,panel){
+      if(node)node.addEventListener(type,event=>{
+        if(event.isTrusted)tool=panel;
+      },options);
+    }
+    const pair=el('pair-tool');
+    watch(form,'input',form);
+    watch(pair,'input',pair);
+    watch(el('family-use'),'click',form);
+    watch(el('pair-use'),'click',form);
+    document.addEventListener('DOMContentLoaded',()=>{
+      pending.abort();
+      if(!tool)return;
+      const panel=tool;
+      const {top,bottom}=panel.getBoundingClientRect();
+      if(top>=window.innerHeight || bottom<=0)return;
+      const pause=new AbortController();
+      const cancel=()=>pause.abort();
+      for(const name of ['click','pointerdown','keydown','wheel','touchstart','hashchange','popstate','pagehide']){
+        window.addEventListener(name,cancel,{signal:pause.signal,capture:true,passive:true});
+      }
+      // Run once after the initial fragment handler. Later user navigation wins.
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        if(pause.signal.aborted)return;
+        cancel();
+        const delta=panel.getBoundingClientRect().top-top;
+        if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'});
+      }));
+    },{once:true});
+  }
   form.hidden=false;
   form.addEventListener('input',refresh);form.addEventListener('change',refresh);
   form.addEventListener('submit',e=>e.preventDefault());
