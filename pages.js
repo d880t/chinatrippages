@@ -299,6 +299,10 @@
       'At age '+age+', '+(difference>0?'the English-speaking driver':'the tour without a guide')+' was $'+Math.abs(difference)+' less by fare band. '+(difference>0?'Check the car’s shuttle cost.':'The driver uses a translation app.');
     return {coach,car,basic,guided,message};
   }
+  function expiredExample(kind,ms){
+    const cutoff=kind==='wall'?'2027-01-10T07:00:00+08:00':kind==='dinner'?'2027-01-11T18:30:00+08:00':'';
+    return !!cutoff && ms>=Date.parse(cutoff);
+  }
   function eventVisible(ms){
     return ms<Date.parse('2027-01-02T00:00:00+08:00');
   }
@@ -322,7 +326,7 @@
     if(!/^[1-9]\d{0,2}$/.test(String(total)) || !/^(0|[1-9]\d{0,2})$/.test(String(away)))return null;
     return Math.max(0,Number(total)-Number(away));
   }
-  if(typeof module!=='undefined'&&module.exports){module.exports={shortcut,totals,leaveTime,wallBudget,example,eventVisible};return}
+  if(typeof module!=='undefined'&&module.exports){module.exports={shortcut,totals,leaveTime,wallBudget,example,eventVisible,expiredExample};return}
 
   // Hold the default adult fare and both booking links until the selected group is ready.
   const selected=new URLSearchParams(location.search).get('example');
@@ -335,11 +339,16 @@
     const all=(sel,scope=document)=>Array.from(scope.querySelectorAll(sel));
     const by=id=>document.getElementById(id);
     function refreshEvent(){
-      const past=!eventVisible(Date.now());
+      const now=Date.now(),past=!eventVisible(now);
+      for(const n of all('[data-expired]'))n.hidden=!expiredExample(n.dataset.expired,now);
       for(const note of all('.ct-holiday'))note.hidden=past;
       if(by('sunrise'))by('sunrise').classList.toggle('ct-past',past);
     }
     window.addEventListener('pageshow',refreshEvent);
+    if(document.querySelector('[data-expired], .ct-holiday, #sunrise')){
+      document.addEventListener('visibilitychange',refreshEvent);
+      window.setInterval(refreshEvent,60000);
+    }
     refreshEvent();
     // Only the three documented examples can cross pages. No personal data or storage.
     const party=by('ct-family-party'),booking=document.querySelector('#booking.ct-pair');
@@ -352,7 +361,7 @@
           if(!c)return;
           buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.age===age)));
           [c.coach,c.car,c.basic,c.guided].forEach((n,i)=>{by('ct-f'+i).textContent='$'+n});
-          by('ct-hotel').href='compare.html?example='+age;
+          by('ct-hotel').href='compare.html?example='+age+'#booking';
           const price=by('ct-f1');
           price.toggleAttribute('data-check',String(age)==='5');
           if(String(age)==='5')price.textContent='Get quote';
@@ -371,8 +380,8 @@
           family.href='family.html?example='+selected;
           family.textContent='Change age';
           document.querySelector('.ct-answer').textContent=c.message;
-          booking.querySelector('.ct-stamp strong').textContent='Example · 2 adults + ages '+selected+' & 10 · 27 Dec 2026';
-          booking.querySelector('.ct-stamp small').textContent='07:00 · Viator · USD totals · Checked 21 Dec';
+          booking.querySelector('.ct-stamp strong').textContent='11 Jan 2027 · 2 adults + ages '+selected+' & 10';
+          booking.querySelector('.ct-stamp small').textContent='07:00 Beijing · USD · Viator · Checked 28 Dec 2026';
           all('.ct-prices b').forEach((b,i)=>{b.textContent='$'+[c.car,c.guided][i]});
           if(by('family-extras')){
             by('extras').hidden=true;
@@ -385,8 +394,8 @@
             price.textContent='Get quote';
           }
           booking.querySelector('.ct-low b').textContent='$'+c.basic+' without a guide';
-          booking.querySelector('.ct-warning').textContent='Re-enter all four travellers, including anyone free. Check the final cancellation terms and seat arrangements before paying.';
-          by('refund').querySelector('.ct-rules').textContent='Pickup beyond Beijing’s Fourth Ring Road can cost extra. Check refund terms beside your selected time. The two-adult cancellation example does not establish family terms.';
+          booking.querySelector('.ct-warning').textContent=(selected==='5'?'Age five? Ask for a written car quote. ':'')+'Re-enter all four travellers, even those riding free. Check seats and time. The car reset to 06:00 when we changed numbers. Check the cancellation terms for your time slot.';
+          by('refund').querySelector('.ct-rules').textContent='The 07:00 family examples showed free cancellation before 07:00 on 10 Jan 2027 in Beijing. Confirm the terms of your own rate. Ask for a written car quote at age five.';
           by('wall-time').querySelector('.ct-cite a').href='about.html#age-source';
         }
       }
