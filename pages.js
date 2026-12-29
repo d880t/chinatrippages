@@ -11,6 +11,17 @@
     // Avoid turning other attractions into a Wall tour, Wall lunch or Wall day plan.
     // Keep the earlier transport prompts and explicit two-stop itinerary lookup.
     if(other){
+      // A single-destination Summer Palace visit. Preserve transfers and other parks.
+      const garden=q.trim();
+      if(/\b(?:summer palace|yi ?he ?yuan)\b/.test(garden)&&
+         !/\b(?:old|former|yuan ?ming ?yuan|forbidden|palace museum|gugong|mutianyu|wall|badaling|beihai|jing ?shan|tian ?an ?men|temple|airport|hotel|driver|reservation|pickup|pick up|station or|or bei ?gong ?men|book for|tour|guide fee|shanghai|jin ?shan ?ling|simatai|train station|transfer|universal|layover|food|restaurant|lunch)\b/.test(garden)){
+        const dest=(key,label)=>['summer-palace.html#'+key,'Summer Palace · '+label];
+        if(/\b(?:wechat|passport|senior|child|children|kids|cash|visa|mastercard|counter|window|online|buy|purchase|phone)\b/.test(garden))return dest('passport','buying tickets at a gate');
+        if(/\b(?:opens?|opening|closing|closes?|last entry|monday|hours of operation)\b/.test(garden))return dest('hours','hours and last entry');
+        if(/\b(?:ticket|tickets|combined|combo|pass|price|cost|costs|fee|fees|how much|through|admission)\b/.test(garden))return dest('tickets','compare ticket prices');
+        if(/\b(?:gate|gateways|subway|metro|line 4|north|east|walk|route|beigongmen|xiyuan|boat|ferry|enter|exit)\b/.test(garden))return dest('walks','gates and subway stops');
+        if(/^(?:(?:beijing|the|visit|half day at the|half day|how long (?:at|in) (?:the )?) )?(?:summer palace|yi ?he ?yuan)(?: (?:in )?beijing)?(?: (?:half day|itinerary|guide|3 hours|5 hours|how long|in (?:three|five|3|5) hours))?$/.test(garden)||/^how long (?:at|in) (?:the )?summer palace$/.test(garden))return dest('main','three or five hours');
+      }
       const station=/^(?:do you mean )?(?:the )?north gate of (?:the )?summer palace or bei ?gong ?men (?:subway |metro )?station$/;
       const pickup=/^which summer palace gate is (?:closest|nearest) to (?:the place on )?(?:our|my|the) (?:reservation|booking)$/;
       const twoStops=/^(?:can (?:i|we) (?:visit|see) )?(?:(?:mutianyu|the great wall) (?:and|then|to) (?:the )?summer palace|(?:the )?summer palace (?:and|then|to) (?:mutianyu|the great wall))(?: in (?:one|a) day)?$/;
@@ -496,6 +507,12 @@
           }
           list.hidden=false;
           by('issue-search').querySelector('[role=status]').textContent='More in the Forbidden City guide';
+        }
+        if(match && match[0].startsWith('summer-palace.html#')){
+          by('issue-choices').hidden=true;
+          list.replaceChildren();
+          list.hidden=true;
+          search.querySelector('[role=status]').textContent='Summer Palace guide';
         }
         direct.hidden=!match;
         if(!match){direct.removeAttribute('href');direct.textContent='';return}
