@@ -14,6 +14,9 @@
     return localTime.format(release)===localTime.format(release+7*DAY) ? '' :
       ' Clocks change that week. Use this time for booking, before the clocks change.';
   }
+  // A dated exception in the museum's regular calendar, not live availability.
+  const eve='2027-02-05';
+  const caution='5 February 2027 is Lunar New Year’s Eve. The usual opening and ticket schedule may not apply.';
   function plan(day,adults,galleries,slot,now=Date.now()){
     if(!/^\d{4}-\d\d-\d\d$/.test(day)||!Number.isInteger(adults)||adults<1||adults>10||
        !Number.isInteger(galleries)||galleries<0||galleries>2||!['am','pm'].includes(slot))return null;
@@ -22,6 +25,7 @@
     const date=new Date(t),month=date.getUTCMonth()+1;
     const peak=month>=4&&month<=10,mon=date.getUTCDay()===1;
     const price=peak?60:40,release=t-7*DAY+12*HOUR;
+    if(day===eve)return {mon,price,state:'eve',release:null,total:null,opens:null,cutoff:null,closes:null};
     const last=slot==='am'?12:(peak?16:15.5);
     const state=mon?'monday':now>=t+(last-8)*HOUR?'late':day===beijingDay(now)?'today':now<release?'wait':'check';
     return {mon,release,price,total:adults*(price+10*galleries),state,
@@ -29,6 +33,7 @@
       closes:peak?'17:00':'16:30'};
   }
   function reminder(release,day){
+    if(day===eve)return '';
     const stamp=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').replace('.000','');
     return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//China Trip Pages//Palace planner//EN',
       'BEGIN:VEVENT','UID:palace-'+day+'@chinatrippages.com','DTSTAMP:'+stamp(Date.now()),
@@ -101,7 +106,7 @@
   }
   function nextBoundary(now,day,r){
     const midnight=Date.parse(beijingDay(now)+'T00:00Z')+16*HOUR;
-    if(!r||r.state==='late'||r.state==='monday')return midnight;
+    if(!r||r.release===null||r.state==='late'||r.state==='monday')return midnight;
     const [h,m]=r.cutoff.split(':').map(Number);
     const cutoff=Date.parse(day+'T00:00Z')+(h-8)*HOUR+m*60000;
     return Math.min(...[midnight,r.release,cutoff].filter(time=>time>now));
@@ -135,6 +140,13 @@
     const wall=label(r.wall)+' · Mutianyu';
     const palace=label(r.palace)+' · Forbidden City';
     const booked=['booked1','booked2'].includes(el('pair-order').value);
+    if(r.state==='eve'){
+      days.textContent=palace;
+      next.textContent=caution+(booked
+        ? ' Keep your reservation. Confirm the date and session with the museum before planning the Wall day.'
+        : ' Check the palace calendar below before choosing either day. If your dates are flexible, try a different date. Keep existing bookings.');
+      return;
+    }
     if(booked){
       days.textContent=(r.wall<r.palace?[wall,palace]:[palace,wall]).join('\n');
       next.textContent=(r.state==='monday'?'The palace normally closes on Mondays. Confirm the exception with the museum before planning the Wall day. ':'Check the Wall calendar for the other day. ')+'Keep your confirmed palace date and session. Bring the original passport used for each ticket to the Meridian Gate.';
@@ -288,6 +300,12 @@ const familyBox=el('family-box'),familyButton=el('family-use');
       today:'Visiting today requires an existing booking. The museum does not sell same-day tickets.',
       late:'This session’s regular check-in deadline has passed in Beijing. Pick another date.'
     };
+    if(state==='eve'){
+      el('pal-lines').hidden=true;
+      for(const id of ['release','local','check'])show(id,'');
+      show('message',caution+' Check the museum calendar before booking. Already booked? Keep your reservation and confirm it with the museum.'+(bad?' '+bad:''));
+      return null;
+    }
     if(bad){
       el('pal-lines').hidden=true;
       show('amount','');
