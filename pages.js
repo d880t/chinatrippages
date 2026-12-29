@@ -1,4 +1,4 @@
-/* Navigation for the compact Beijing edition. All state stays on this page. */
+/* Navigation for the compact Beijing edition. Search history stays on this page. */
 (function(){
   'use strict';
   // Match common trip questions before the full subject index. Everything runs offline.
@@ -630,4 +630,78 @@
     window.addEventListener('hashchange',jump);
     if(location.hash)requestAnimationFrame(jump);
   }
+})();
+
+// Count page loads and sponsored link activations without identifying a visitor.
+(function(){
+  'use strict';
+  if(typeof window==='undefined'||typeof document==='undefined'||typeof location==='undefined'||
+     location.origin!=='https://chinatrippages.com'||window.top!==window||typeof fetch!=='function')return;
+  function skip(){
+    return navigator.globalPrivacyControl===true||[navigator.doNotTrack,window.doNotTrack,navigator.msDoNotTrack].some(v=>v==='1'||v==='yes')||
+      navigator.webdriver||/bot\b|crawler|spider|headless|lighthouse|inspectiontool|preview/i.test(navigator.userAgent||'');
+  }
+  if(skip())return;
+  const page=location.pathname==='/'?'index':(/^\/([a-z0-9-]+)\.html$/.exec(location.pathname)||[])[1];
+  if(!'about admission back-to-beijing bus-map compare day-plan family forbidden-city-lunch forbidden-city getting-there grandparents-at-mutianyu index kids-at-mutianyu lunch mutianyu-food mutianyu-tickets mutianyu-tour-or-driver mutianyu-transport mutianyu-walk north-gate-hike phrases summer-at-mutianyu summer-palace sunset-toboggan tower-map tower-walk wall-with-parents'.split(' ').includes(page))return;
+  const slots=[["compare","booking","viator-driver","74275P2","bj-mty-driver"],["compare","booking","viator-guide","74850P2","bj-mty-guide"],["forbidden-city","evening","viator-evening","7494P5","bj-fc-evening"],["forbidden-city","wall-pickup","pair-car","74275P2","fc2-car"],["forbidden-city","wall-pickup","pair-tour","74850P2","fc2-tour"]];
+  const test=new URLSearchParams(location.search).has('ctp-check');
+  function source(){
+    try{
+      const host=new URL(document.referrer).hostname;
+      if(host==='chinatrippages.com'||host==='www.chinatrippages.com')return 'internal';
+      if(/^(?:www\.)?google\.(?:com|[a-z]{2}|(?:co|com)\.[a-z]{2})$/.test(host))return 'google';
+      if(/^(?:www\.)?bing\.com$/.test(host))return 'bing';
+      if(/^(?:(?:www|m)\.)?youtube\.com$|^youtu\.be$/.test(host))return 'youtube';
+      if(/^(?:chatgpt\.com|chat\.openai\.com|claude\.ai|(?:www\.)?perplexity\.ai|copilot\.microsoft\.com|gemini\.google\.com)$/.test(host))return 'ai';
+      return 'other';
+    }catch{return 'unknown'}
+  }
+  const from=test?'unknown':source();
+  function count(action){
+    if(skip()||test!==(action==='check'))return;
+    try{
+      const sent=fetch('https://count.chinatrippages.com/v1',{
+        method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',
+        redirect:'error',cache:'no-store',keepalive:true,body:page+'|'+from+'|'+action
+      });
+      if(action==='check'){
+        sent.then(r=>r.status===204,()=>false).then(ok=>{
+          const node=document.createElement('p');
+          node.setAttribute('role','status');
+          node.textContent=ok?'Test count received. Excluded from readership.':'Test count not confirmed.';
+          const panel=document.querySelector('#privacy .copy');
+          if(panel)panel.prepend(node);
+        }).catch(()=>{});
+      }else sent.catch(()=>{});
+    }catch{}
+  }
+  let started=false;
+  function start(){
+    if(started||document.prerendering||document.visibilityState!=='visible')return;
+    started=true;
+    if(test){
+      if(page==='about'&&location.search==='?ctp-check=1')count('check');
+      return;
+    }
+    count('view');
+    function follow(e){
+      if(!e.isTrusted||e.defaultPrevented||e.button!==(e.type==='auxclick'?1:0))return;
+      const link=e.target.closest?.('a[rel~="sponsored"]');
+      if(!link)return;
+      const slot=slots.find(s=>s[0]===page&&link.id===s[2]&&link.closest('#'+s[1]));
+      if(!slot)return;
+      try{
+        const u=new URL(link.href);
+        if(u.origin==='https://www.viator.com'&&u.pathname.endsWith('/d321-'+slot[3])&&
+          u.searchParams.getAll('campaign').length===1&&u.searchParams.get('campaign')===slot[4])count(slot[4]);
+      }catch{}
+    }
+    document.addEventListener('click',follow);
+    document.addEventListener('auxclick',follow);
+  }
+  document.addEventListener('visibilitychange',start);
+  document.addEventListener('prerenderingchange',start);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
 })();
