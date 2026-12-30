@@ -674,6 +674,12 @@
       if(!e.isTrusted||e.defaultPrevented||e.button!==(e.type==='auxclick'?1:0))return;
       const link=e.target.closest?.('a[rel~="sponsored"]');
       if(!link)return;
+      if(page==='compare'&&(link.id==='mty-bus-gyg'||link.id==='mty-bus-klook')&&link.closest('#shared-buses')){
+        const buses=[["mty-bus-gyg","https://www.getyourguide.com/beijing-l186/mutianyu-great-wall-bus-departure-8910am-return-345pm-t829559/?partner_id=WNXKSGN&utm_medium=online_publisher&cmp=ctp-mty-gyg","ctp-mty-gyg"],["mty-bus-klook","https://affiliate.klook.com/redirect?aid=151200&aff_adid=1722961&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F200203-sale-mutianyu-great-wall-downtown-beijing-round-trip-bus-pass%2F","ctp-mty-klook"]];
+        const bus=buses.find(([id,href])=>link.id===id&&link.href===href);
+        if(bus)count(bus[2]);
+        return;
+      }
       const slot=slots.find(s=>s[0]===page&&link.id===s[2]&&link.closest('#'+s[1]));
       if(!slot)return;
       try{
