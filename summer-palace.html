@@ -93,6 +93,21 @@ main .vr-strips>div:last-child{background:#fffbf3}
  #main .vr-lake a+a{margin-top:11px;padding-top:11px}
 }
 </style>
+<style>
+.lake .entry-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 15px}
+.lake .entry-pair a{display:flex;align-items:center;justify-content:center;min-height:52px;border:1px solid #155748;border-radius:8px;padding:9px 5px;flex-direction:column;line-height:1.22;font-size:16px;text-align:center;background:#edf5f0;color:#11493d;text-decoration:none}
+.lake .entry-pair a:last-child{background:#154d43;color:white}
+.lake .entry-pair a span{font-size:14px;margin-top:3px}
+.lake .entry-pair a:hover strong{text-decoration:underline}
+#private-tour{scroll-margin-top:86px;padding:20px 0}
+#private-tour .option-box{background:#f0f5ee;border-radius:12px;padding:17px;line-height:1.43;font-size:16px}
+#private-tour h2{font-size:clamp(24px,4vw,30px);margin:0 0 10px}
+#private-tour .sample{font-size:15px;border-left:3px solid #a76031;padding-left:11px}
+#private-tour .notice{font-size:15px;margin:0 0 8px;font-weight:600}
+#private-tour .tour-link{display:flex;align-items:center;justify-content:center;padding:12px 10px;min-height:48px;border-radius:7px;background:#144b40;color:white;font-weight:700;text-align:center}
+#private-tour .direct{margin:15px 0 0;font-size:16px}
+#passport .park-direct{font-size:16px}
+</style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="ct-top ct-wrap">
@@ -135,6 +150,10 @@ main .vr-strips>div:last-child{background:#fffbf3}
 <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Summer_Palace_-_Marble_Boat.jpg/960px-Summer_Palace_-_Marble_Boat.jpg" width="960" height="640" alt="Two tiers of arched windows on a white stone boat at the edge of Kunming Lake." referrerpolicy="no-referrer" crossorigin="anonymous" decoding="async" fetchpriority="high">
 <figcaption>At the <strong>Marble Boat</strong>, follow the Long Corridor east on the <a href="#north">five-hour walk</a>.<small><a href="https://commons.wikimedia.org/wiki/File:Summer_Palace_-_Marble_Boat.jpg" rel="noreferrer" aria-label="Summer Palace - Marble Boat by xiquinhosilva on Wikimedia Commons">xiquinhosilva</a> · <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noreferrer">CC BY 2.0</a> · Resized</small></figcaption>
 </figure>
+<div class="entry-pair" role="group" aria-label="Choose how to visit">
+<a href="#passport"><strong>Buy your own ticket</strong><span>Official options ↓</span></a>
+<a href="#private-tour"><strong>Private English tour</strong><span>2 hours · Entry included ↓</span></a>
+</div>
 <div class="vr-lake" data-reading-graphic="route"><b class="vr-caption">Choose a walk · Stop order</b>
 <a href="#east"><strong>3 hours · Lakeside return</strong><div class="vr-stations"><span>East Gate</span><span>Turn back<br>at 75 min</span><span>East Gate</span></div><small>From Xiyuan station, follow signs for the East Palace Gate. A basic ticket covers the walk.</small></a>
 <a href="#north"><strong>5 hours · Cross the park</strong><div class="vr-stations"><span>North Gate</span><span>Marble Boat</span><span>East Gate</span></div><small>From Beigongmen station, start at the North Palace Gate. Allow for hills. Keep the last hour for your exit.</small></a></div>
@@ -164,6 +183,18 @@ main .vr-strips>div:last-child{background:#fffbf3}
 </form>
 <p>Museum + tower = CNY 30. If you might skip the climb, pay separately. All four extras cost CNY 45 separately, so the combined ticket saves CNY 15 if you visit them all.</p>
 <p class="note">On Mondays the four paid sights normally close, with holiday exceptions. The main park has its own hours. Check the day’s notices before paying.</p>
+</section>
+<section id="private-tour" aria-labelledby="private-title">
+<div class="option-box">
+<p class="kicker">East Gate · 2 hours · Private</p>
+<h2 id="private-title">An English guide for your group</h2>
+<p>On Viator, choose <strong>P 1: 2 Hour-Meet at Entrance</strong>. A different package may be selected when you open the page.</p>
+<p>Meet your guide at the East Gate. Park entry is included. Museum tickets, hotel transfers and tips are extra. If you already have a ticket, check with the operator before paying twice.</p>
+<p class="sample"><strong>Sample for two adults · US$124 total</strong><br>For 12 January 2027 at 8 am, free cancellation was offered before 8 am on 11 January, Beijing time. Checked 30 December 2026. Recheck your date, group size and cancellation terms.</p>
+<p class="notice">We may earn a commission if you book through this link.</p>
+<a class="tour-link" id="viator-summer-guide" rel="sponsored noopener" href="https://www.viator.com/tours/Beijing/2-Hour-Small-Group-Summer-Palace-Walking-Tour/d321-11301P83?pid=P00340547&amp;mcid=42383&amp;medium=link&amp;campaign=bj-sp-tour">Check private tour dates on Viator ↗</a>
+</div>
+<p class="direct"><strong>Going on your own?</strong> <a href="#passport">Buy directly from the park</a> or <a href="#tickets">compare ticket prices</a>.</p>
 </section>
 <section id="walks">
 <p class="kicker">Two walks · Beijing subway Line 4</p>
@@ -197,7 +228,8 @@ main .vr-strips>div:last-child{background:#fffbf3}
 <p class="note"><strong>Winter boat check.</strong> The park suspended boat services, including ferries, from 2 November 2026. Check for a new operating notice before planning a crossing.</p>
 </section>
 <section id="passport">
-<p class="kicker">Buying tickets</p>
+<p class="kicker">Buying tickets · Self-guided</p>
+<p class="park-direct"><a href="https://www.summerpalace.net.cn/en/index.html?_isa=1">Official visitor guide</a> · <a href="https://www.summerpalace.net.cn/visit.html">Park prices (Chinese)</a><br>We earn nothing when you buy directly from the park.</p>
 <h2>Can I buy at the north gate without WeChat?</h2>
 <p>Staffed windows vary. <strong>Confirm North Palace Gate before taking Line 4 to Beigongmen.</strong></p>
 <p>Call <a href="tel:+861062881144">+86 10 6288 1144</a> for English help, 08:30–17:00 Beijing time. Try this question.</p>
@@ -217,7 +249,7 @@ main .vr-strips>div:last-child{background:#fffbf3}
 </section>
 <section id="sources">
 <h2>Check before you go</h2>
-<p>Checked on <time datetime="2026-12-29T16:17+08:00">29 December 2026</time> by China Trip Pages. We earn nothing from park tickets.</p>
+<p>Checked on <time datetime="2026-12-29T16:17+08:00">29 December 2026</time> by China Trip Pages. We earn nothing from direct park purchases. We may earn a commission on the optional Viator tour.</p>
 <ul>
 <li>Summer Palace · <a href="https://www.summerpalace.net.cn/visit.html">Hours and prices (Chinese)</a> · <a href="https://www.summerpalace.net.cn/en/index.html?_isa=1">English visitor guide</a></li>
 <li>Park notices · <a href="https://www.summerpalace.net.cn/single/detail/506.html">Gate transport</a> · <a href="https://www.summerpalace.net.cn/single/detail/512.html">Concessions</a> · <a href="https://www.summerpalace.net.cn/noticelist/detail/2000666.html">Winter boats</a> (Chinese)</li>
