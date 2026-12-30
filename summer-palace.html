@@ -72,6 +72,27 @@ main .vr-strips>div:last-child{background:#fffbf3}
 
 }
 </style>
+<style>
+#main .landmark{display:block;width:100%;max-width:100%;padding:0;border:0;margin:12px auto 14px;text-align:left}
+#main .landmark img{display:block;width:100%;height:auto;max-height:none;border-radius:4px;object-fit:contain;aspect-ratio:3/2}
+#main .landmark figcaption{margin:7px 0 0;padding:0;color:#203f39;font:500 15px/1.32 var(--sans,system-ui)}
+#main .landmark small{display:block;margin-top:2px;font:400 13px/1.45 var(--sans,system-ui);color:#465950}
+#main .landmark a{color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){
+ #main .landmark{width:106%;max-width:106%;margin:9px -3% 11px}
+ #main .landmark figcaption{padding-inline:3%}
+}
+@media(min-width:701px){#main .landmark{max-width:555px}}
+@media(min-width:1024px){#main .pal-intro>.landmark{grid-column:2;grid-row:1/4;margin:0;align-self:center}}
+</style><style>
+@media(max-width:700px){
+ #main .lead{padding-top:10px}
+ #main .lead h1{margin-bottom:7px;font-size:clamp(30px,8.2vw,35px)}
+ #main .vr-lake{margin-top:10px;padding:13px 14px}
+ #main .vr-lake .vr-stations{margin-block:9px}
+ #main .vr-lake a+a{margin-top:11px;padding-top:11px}
+}
+</style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="ct-top ct-wrap">
@@ -110,6 +131,10 @@ main .vr-strips>div:last-child{background:#fffbf3}
 <header class="lead">
 <p class="kicker">Beijing &nbsp; / &nbsp; Summer Palace · Yiheyuan</p>
 <h1>Half a day at the Summer Palace</h1>
+<figure class="landmark">
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Summer_Palace_-_Marble_Boat.jpg/960px-Summer_Palace_-_Marble_Boat.jpg" width="960" height="640" alt="Two tiers of arched windows on a white stone boat at the edge of Kunming Lake." referrerpolicy="no-referrer" crossorigin="anonymous" decoding="async" fetchpriority="high">
+<figcaption>At the <strong>Marble Boat</strong>, follow the Long Corridor east on the <a href="#north">five-hour walk</a>.<small><a href="https://commons.wikimedia.org/wiki/File:Summer_Palace_-_Marble_Boat.jpg" rel="noreferrer" aria-label="Summer Palace - Marble Boat by xiquinhosilva on Wikimedia Commons">xiquinhosilva</a> · <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noreferrer">CC BY 2.0</a> · Resized</small></figcaption>
+</figure>
 <div class="vr-lake" data-reading-graphic="route"><b class="vr-caption">Choose a walk · Stop order</b>
 <a href="#east"><strong>3 hours · Lakeside return</strong><div class="vr-stations"><span>East Gate</span><span>Turn back<br>at 75 min</span><span>East Gate</span></div><small>From Xiyuan station, follow signs for the East Palace Gate. A basic ticket covers the walk.</small></a>
 <a href="#north"><strong>5 hours · Cross the park</strong><div class="vr-stations"><span>North Gate</span><span>Marble Boat</span><span>East Gate</span></div><small>From Beigongmen station, start at the North Palace Gate. Allow for hills. Keep the last hour for your exit.</small></a></div>

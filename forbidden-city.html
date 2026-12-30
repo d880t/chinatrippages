@@ -184,6 +184,19 @@ main figure.vr-photo a{color:inherit;text-decoration:underline;text-underline-of
 
 }
 </style>
+<style>
+#main .landmark{display:block;width:100%;max-width:100%;padding:0;border:0;margin:12px auto 14px;text-align:left}
+#main .landmark img{display:block;width:100%;height:auto;max-height:none;border-radius:4px;object-fit:contain;aspect-ratio:3/2}
+#main .landmark figcaption{margin:7px 0 0;padding:0;color:#203f39;font:500 15px/1.32 var(--sans,system-ui)}
+#main .landmark small{display:block;margin-top:2px;font:400 13px/1.45 var(--sans,system-ui);color:#465950}
+#main .landmark a{color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){
+ #main .landmark{width:106%;max-width:106%;margin:9px -3% 11px}
+ #main .landmark figcaption{padding-inline:3%}
+}
+@media(min-width:701px){#main .landmark{max-width:555px}}
+@media(min-width:1024px){#main .pal-intro>.landmark{grid-column:2;grid-row:1/4;margin:0;align-self:center}#main .pal-intro>.pal-lead{grid-column:1;grid-row:3;margin:12px 0 0;font-size:18px;line-height:1.36}}
+</style>
 </head>
 <body class="ct-palace"><a class="skip" href="#main">Skip to content</a><header class="ct-top ct-wrap">
 <a href="index.html" class="ct-logo"><img src="pages-mark.svg" width="39" height="36" alt="">China Trip Pages</a>
@@ -220,7 +233,10 @@ main figure.vr-photo a{color:inherit;text-decoration:underline;text-underline-of
 <nav class="pal-path" aria-label="Breadcrumb"><a href="index.html#beijing">Beijing</a> / The Palace Museum<a href="#vr-index" class="vr-top">Guide index ↓</a></nav>
 <div class="pal-grid">
 <div class="pal-intro">
-<img src="palace-gate.svg" width="640" height="272" alt="Illustration of the Meridian Gate, the south entrance to the Forbidden City">
+<figure class="landmark">
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Meridian_Gate%2C_Beijing.jpg/960px-Meridian_Gate%2C_Beijing.jpg" width="960" height="640" alt="Golden roofs and two flanking wings above the red walls of the Meridian Gate." referrerpolicy="no-referrer" crossorigin="anonymous" decoding="async" fetchpriority="high">
+<figcaption>The blue plaque reads <strong>Wumen</strong>, the Meridian Gate.<small><a href="https://commons.wikimedia.org/wiki/File:Meridian_Gate,_Beijing.jpg" rel="noreferrer" aria-label="Meridian Gate, Beijing by Legolas1024 on Wikimedia Commons">Legolas1024</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noreferrer">CC BY-SA 4.0</a> · Resized</small></figcaption>
+</figure>
 <div class="pal-rubric">Beijing &nbsp; / &nbsp; The Palace Museum</div>
 <h1>Forbidden City tickets in Beijing</h1>
 <p class="pal-lead">Tickets usually open <strong>7 days ahead at 20:00 Beijing time</strong>. No same-day sales. Bring the original passport you booked with to the <strong>Meridian Gate</strong>.</p>
