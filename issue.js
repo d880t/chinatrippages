@@ -467,9 +467,126 @@ function familyAdmission(text){
     if(!/\b(?:luggage|baggage|suitcases?|backpacks?|rucksacks?|bags?|daypacks?|lockers?|carry ons?)\b/.test(q))return false;
     return q.split(/\s+/).every(word=>/^(?:a|an|any|the|one|two|both|and|or|too|together|after|before|at|by|for|from|in|into|inside|outside|near|of|on|to|with|there|here|is|are|can|could|does|do|i|my|me|our|we|us|you|your|it|they|have|has|no|not|up|off|visit|visiting|during|while|bring|carry|take|go|allowed|enter|entrance|exit|gate|north|east|meridian|beijing|museum|left|place|where|what|when|how|much|long|late|early|latest|time|times|hours?|open|close|free|pay|price|cost|transfer|store|storage|deposit|drop|check|claim|collect|collection|get|back|leave|pick|pickup|dropoff|large|small|big|oversized|size|inch|inches|[0-9]{1,2}|luggage|baggage|suitcases?|backpacks?|rucksacks?|bags?|daypacks?|lockers?|ons?)$/.test(word));
   }
+  // A result belongs to one place. Both the short answer and the subject
+  // index use this decision, including when only the index has loaded.
+  // Undefined delegates to the existing guides. An empty target stops both.
+  function destination(value,atLake=false) {
+    const q=normalise(String(value).replace(/[’']/g,''));
+    if(!q)return;
+    const decline=()=>[null,'No guide for that trip yet. Try the Summer Palace, Forbidden City or Mutianyu.'];
+    // Paid sights, walks and landmarks named in the Summer Palace guide.
+    const paid=/\b(?:tower of buddhist incense|buddhist incense tower|garden of virtue and harmony|su ?zhou street|summer ?palace museum|foxiangge)\b/.test(q);
+    const trail=/\b(?:(?:east|north) palace gate|marble boat|kunming lake|long corridor|yiyun hall|hall of (?:benevolence and longevity|jade ripples|happiness and longevity)|gate that dispels the clouds|gate tower of cloud retaining eaves|main road for emperor)\b/.test(q);
+    const lake=paid||trail||/\b(?:summer ?palace|yi ?he ?yuan)\b/.test(q);
+    const museum=/\b(?:forbi(?:d|dd)en city|palace museum|meridian gate|gugong|wu ?men|tian ?an ?men|jing ?shan|shen ?wu ?men|dong ?hua ?men|coal hill|wanchun pavilion)\b/.test(q.replace(/\b(?:summer ?palace|yi ?he ?yuan) museum\b/g,''));
+    const wall=/\b(?:mu ?tian ?yu|great wall|ba ?da ?ling|huai ?rou|zheng ?bei ?lou)\b/.test(q);
+    // The coach notes mention a drop-off, not admission to the Olympic venues.
+    if(/\b(?:birds? (?:s )?nest|national stadium|water cube|olympic (?:park|green|stadium|tower|sports cent(?:er|re)))\b/.test(q)&&
+       !(wall&&/\b(?:coach|bus|drop off|shuttle)\b/.test(q)&&!/\b(?:opens?|hour[s]?|opening|admission|entrance|tickets?)\b/.test(q)))return decline();
+    const outside=/\b(?:(?:old|former) (?:summer ?palace|yi ?he ?yuan)|yuan ?ming ?yuan|temple of heaven|lama temple|yonghegong|bei ?hai(?: park)?|ming tombs|tian ?tan|national museum|universal (?:studios|beijing|resort)|shanghai|terracotta (?:army|warriors)|si ?ma ?tai|jin ?shan ?ling|jian ?kou|huang ?hua ?cheng|gu ?bei ?kou|ju ?yong ?guan|gu ?bei water town|zoo|aquarium|safari park|wildlife park|theme park|disney(?:land)?|pandas?|the bund|bund|waitan|cheng ?du|hang ?zhou|chong ?qing|guang ?zhou|shen ?zhen|guilin|zhang ?jia ?jie|huang ?shan|potala palace|longmen grottoes|beijing happy valley|temple of (?:earth|the sun|the moon)|pagoda|mount tai|west lake|pudong|tianmen mountain|tianjin|aqua park|ocean park)\b/;
+    if(outside.test(q)||/\b(?:planetarium|observatory|safari|disneyland|legoland|art gallery|botanical gardens?|giant buddha|national park|theme parks?|science (?:and technology )?museum)\b/.test(q))return decline();
+    const station=/^(?:do you mean )?(?:the )?north gate of (?:the )?summer palace or bei ?gong ?men (?:subway |metro )?station$/;
+    const pickup=/^which summer palace gate is (?:closest|nearest) to (?:the place on )?(?:our|my|the) (?:reservation|booking)$/;
+    const twoStops=/^(?:can (?:i|we) (?:visit|see) )?(?:(?:mutianyu|the great wall) (?:and|then|to) (?:the )?summer palace|(?:the )?summer palace (?:and|then|to) (?:mutianyu|the great wall))(?: in (?:one|a) day)?$/;
+    // Keep the original, specific gate-to-gate answer for these three cases.
+    if(lake&&(station.test(q)||pickup.test(q)||twoStops.test(q)))return 'passage';
+    // Only inherit the current place for short, unqualified questions.
+    const localWord=/^(?:open(?:ing|s)?|clos(?:e|ed|es|ing)|last|park|admission|entry|combined|ticket(?:s|ing)?|entrance|gate|how|visit(?:ing)?|the|for|a|an|do|i|we|can|time|is|it|there|what|are|does|to|take|should|spend|much|long|many|in|at|of|and|when|on|today|tomorrow|monday|fees?|hours?|costs?|prices?|office|counter|cash|duration|passport|foreigners?|without|wechat|subway|metro|east|north|gates?|walks?|routes?|3|5|three|five|from|arrive|getting|get|go|need(?:ed)?|where|start|buy(?:ing)?|transport)$/;
+    const qualifier=/^(?:with|use|choose|enter|through|site|onsite|credit|debit|without|an|into|nearest|entrances?|adults|take|queue|map|bus|metro|train|many|kids?|get|walk|another|explore|realistically|budget|visit|got|needed|full|short|window|now|stay(?:ing)?|you|its|we|here|whats|whens|they|their|this|these|that|those|am|pm|\d{1,4}|season|regular|schedule|shuts?|shutting|later|early|tomorrows?|still|currently|usually|enough|allow|allowance|plan|trip|my|our|before|after|until|by|or|each|per|around|about|adult[s]?|full|fare|basic|standard|pay|payment|card|pass|lake|half|day|your|which|please|best|suggest(?:ed)?|will|would|could|me|us|recommend(?:ed)?|visitors?|first|next|evening|morning|afternoon|tonight|weekday[s]?|weekend[s]?|summer|winter|(?:mon|tues|wednes|thurs|fri|satur|sun)days?|hrs?|lasts?|times?|longer|during|see|gates?|exit|closes|stay|go|start|finish|normal|do|have|directions?|line|children|kids|seniors?|book(?:ing)?|boat|ferry|passport[s]?|reservation[s]?|operating|of)$/;
+    // Conversational fillers may qualify a follow-up, but not name a new place.
+    const conversational=/^(?:moment|present|right|just|yet|actually|late|earliest|latest|normally|typical(?:ly)?|average|generally|standard|approximate(?:ly)?|roughly|likely|probably|reasonabl[ey]|quick|short|brief|entire|whole|most|people|travell?ers?|tourists?|visits?|shall|might|must|ought|suggestion|requires?|takes?|usual|able|ways?|easiest|easier|fastest|quickest|convenient|reach|entering|arriving|travel(?:l?ing)?|spending|be|tell|give|lets|enjoy|everything|minimum|maximum|seeing|available|possible|really|keeps?|stop|admitting|access|minutes?|daily|taken|lot|put|aside|schedule|current|few|wondering)$/;
+    const localTopic=q.split(' ').every(word=>localWord.test(word)||qualifier.test(word)||
+      (atLake&&conversational.test(word)));
+    const inGarden=atLake&&!wall&&!museum;
+    if(inGarden&&/^(?:lunch|bus|last bus|where to eat|dinner|toilets?|food|wheelchair|map|tour|restaurant|transportation|book a tour)$/.test(q))return decline();
+    if(lake||(inGarden&&localTopic)){
+      const dest=(key,label)=>['summer-palace.html#'+key,'Summer Palace · '+label];
+      if(/\b(?:metro|railway|subway) station\b.*\b(?:hours?|opening|close[ds]?|last train)\b|\b(?:hours?|opening|close[ds]?|last train)\b.*\b(?:metro|subway|railway) station\b/.test(q))return decline();
+      if(wall||museum||/\b(?:cable ?cars?|ropeway|chair ?lifts?|toboggans?|gondolas?|slides?|temple|airport|hotel|driver|pickup|pick up|book for|tours?|guide fee|train station|transfer|layover|food|restaurants?|dinner|breakfast|eat|lunch|toilets?|luggage|wheelchair)\b/.test(q))return decline();
+      const span=/\b(?:how (?:long|much time|many hours)|time (?:needed|required|to spend)|duration|(?:3|5|three|five) hours?|half (?:a )?day|itinerary|length of (?:stay|visit))\b/.test(q);
+      const hours=/\b(?:earliest time|latest time|(?:last|latest|earliest) (?:admission|entry)|how (?:late|early) can|opens?|opening|closing|shuts?|shutting|close[ds]?|last (?:entry|admission)|mondays?|operating|business hours|visiting hours|what time|when (?:does|do|can))\b/.test(q);
+      const way=/\b(?:get(?:ting)? (?:there|to)|go (?:there|to)|reach|directions?|arrive|gates?|gateways|subway|metro|line 4|north|east|walks?|routes?|bei ?gong ?men|xi ?yuan|boats?|ferr(?:y|ies)|exit|entrances?)\b/.test(q);
+      if(span&&!hours&&!way)return dest('main','three or five hours');
+      if(/\b(?:wechat|passports?|seniors?|child|children|kids?|cash|visa|mastercard|counter|ticket office|pay|payment|card|window|online|buy|purchase|phone|book(?:ing)?|reservations?)\b/.test(q)&&!/\b(?:what time|when|opening hours|last entry)\b/.test(q))
+        return dest('passport','buying tickets at a gate');
+      if(hours||(!span&&/\b(?:hours?|hrs?|timings?|schedule)\b/.test(q)))
+        return dest('hours','hours and last entry');
+      if(way&&/\b(?:get(?:ting)? (?:there|to)|go (?:there|to)|reach|subway|metro|directions?|arrive)\b/.test(q))
+        return dest('walks','gates and subway stops');
+      if(way&&/\b(?:which|where|directions?|what gate|what entrance)\b/.test(q))return dest('walks','gates and subway stops');
+      if(span)return dest('main','three or five hours');
+      if(/\b(?:tickets?|combined|combo|pass|prices?|costs?|fees?|how much|through|admission|worth)\b/.test(q))return dest('tickets','compare ticket prices');
+      if(way||/\b(?:enter|where is|transport|train)\b/.test(q))return dest('walks','gates and subway stops');
+      if(paid)return dest('tickets','compare ticket prices');
+      if(trail)return dest('walks','gates and subway stops');
+      if(lake||inGarden)return dest('main','three or five hours');
+    }
+    // Only explicit destinations bypass the unknown-place check. A ride
+    // type or a numbered tower alone is not a destination.
+    if(museum||wall)return;
+    // Do not silently switch a follow-up in the garden guide to a Wall visit.
+    if(inGarden&&!/\b(?:original bricks|wall|battlements?|tower map|qian ?men|mubus|916|busda|zhushikou|back in beijing)\b/.test(q))return decline();
+    if(/\blockers?\b/.test(q)&&/\b(?:width|deep|wide)\b/.test(q))return 'passage';
+    if(/\b(?:palace of|temple of|art (?:museum|gallery)|science museum|history museum|botanical gardens?|water park|safari|ocean world|circus|resort|opera house|mountain park|mansion|theme park)\b/.test(q))return decline();
+    // A generic price or transport keyword is not evidence of a Wall trip.
+    // Leave short, unqualified questions and documented local transit names alone.
+    // Don't downgrade an unknown place to the default attraction. Check
+    // the subject of place-based questions, leaving booking-help phrases intact.
+    const place=/\b(?:tickets?|tours?|shuttles?|buses|bus|transportation|coaches|coach|guides?|cable ?cars?|ropeway|chair ?lifts?|toboggans?|gondolas?|slides?|towers?|palace|park|castle|tower|museum|zoo|temple|monument|attraction|hill|mountain|street|gallery|plaza|cathedral|square|hall|pagoda|stadium|resort|lake|pavilion|theatre|theater|tombs?|gardens?|island|village|town|market|monastery|safari)\b/.test(q);
+    const hours=/\b(?:open|closes?|opens|opening|closing|admission fee|entrance fees?|ticket prices?|visiting hours|opening hours|hours of operation)\b/.test(q);
+    const aboutPlace=/^(?:how (?:to|(?:do|can|should) (?:we|i|you)) (?:get to|go to|reach|travel to)|directions to|(?:can i buy |how much (?:is|are) (?:a |the )?)?(?:tickets?|admission|entry fee|hours|prices?) (?:for|to|at|of)|when (?:can|do|does)|(?:what (?:is|are) (?:the )?)?(?:opening times?|tickets?|hours) (?:at|for|to|of))\b/.test(q);
+    const topic=/ (?:tickets|hours|admission|entrance|prices?|opening time|open now|closed today|ticket costs?|tours?)$/.test(q);
+    if(!localTopic&&(aboutPlace||hours||topic||place)){
+      // Remove known transit origins, then allow ordinary travel vocabulary.
+      // A remaining unidentified subject must not become a Wall result by default.
+      const plain=q.replace(/\b(?:bei ?jing|huai ?rou|dong ?zhi ?men|qian ?men|wang ?fu ?jing|zhu ?shi ?kou|bei ?gong ?men|xi ?yuan|da ?xing|pe[kx]|pkx|mubus|busda|viator|klook|tripadvisor|trip com|wechat|h ?(?:23|24|80)|916(?: express)?|bus tours?)\b/g,' ');
+      const vocabulary=new Set((
+        'advance after again age ages ahead airport alipay all allow alone along also altogether announce ' +
+        'another any apply area as ask audio available away back backpack bag bags based be because before ' +
+        'being between board boarding booked bookings booth both bottom bought bring buffet bus buses cabin ' +
+        'cable cablecar cablecars called camera cancel cancellation cancelled cant capital car card cars ' +
+        'cash catch center central centre chair chairlift chairlifts change changed charge charged charges ' +
+        'cheap cheaper cheapest check checked checking checks child children china chinese city clear climbing ' +
+        'cny coach coaches code collect come commentary compare confirmation connecting cover covered covers ' +
+        'cross current date dates days departure deposit descent desk device did didi different dinner ' +
+        'direct direction discount discounts dish distance does doesnt dont down downhill downtown driver ' +
+        'drives driving drop each earlier earliest early eat else enclosed end english enough event everyone ' +
+        'exchange existing explain express extra fails families family far fare fares farther fewest fifteen ' +
+        'find fixed flight food foreign free gate general give go goes going gondola gondolas group guide ' +
+        'guided guides hailing has have height help her here hike hiking his holiday holidays hotel hours ' +
+        'how hualikan hub id if include included includes including inside instead isnt issue its itself ' +
+        'jan january join just kid kids know late later latest leave left less lets lift like limit limits ' +
+        'line local locker lockers luggage lunch make mark marked meal meals mean meet minutes miss more ' +
+        'most must my near nearest need new no not notices number off one online only option options order ' +
+        'original other ours out outside own pace package palace paper parking part parts partway pass ' +
+        'passes path pauses pay payment pedestrian people per person phone photos pick picks pickup place ' +
+        'plate platform please point positions possible price private provide public railway rain rains ' +
+        'rank rate reach reaches reaching recommend refund refunds rent requesting require requirements ' +
+        'reserve reserved restarted restaurant restaurants restrictions return ride riders rides riding ' +
+        'right rmb ropeway roughly round roundabout route rules running sales same save scan scenic schedule ' +
+        'seat seats section select self sell senior separate service serving shortest show shuttle shuttles ' +
+        'side sign single skip slide slides slot snow sold some something spanish speaking speaks special ' +
+        'specific stairs stamping station stay steepest step steps stop stops storage straight stretch ' +
+        'student students subway sunrise sunset table taking tall taxi taxis technical tell temporary terminal ' +
+        'that them then there theres these those throughout ticket ticketing tickets times timetable toboggan ' +
+        'toboggans today todays together tolls too top total tour tourist tours tower towers train transfer ' +
+        'transit travel trip turn turning two up uphill us usd using valid very view village visiting visitor ' +
+        'visitors wai wait waiting walking wall wanchun want was way weather wed weight wheelchair where ' +
+        'whether which while who whole why will would xinying yanqihu year years yet yisonglou your yuan ' +
+        'yujiayuan zone '
+      ).trim().split(' '));
+      if(plain.trim().split(/\s+/).some(w=>w&&!localWord.test(w)&&!qualifier.test(w)&&!vocabulary.has(w)))return decline();
+    }
+  }
+
   function lookup(text) {
     const q = normalise(text);
     const result = (kind, notice, hits = []) => ({kind, notice, hits});
+    const route=destination(text,typeof document!=='undefined'&&!!document.getElementById?.('lake-form'));
+    if(Array.isArray(route)){
+      if(!route[0])return result('none',route[1]);
+      return result('passage','',[{href:route[0],section:'Summer Palace',title:route[1].split(' · ')[1],note:'Open the Summer Palace guide.'}]);
+    }
     if (differentMuseum(text)) return result('none', 'This guide covers the Forbidden City in Beijing. Check the museum named on your visit plan.');
     const source = palacePortalIntent(text);
     if (source === 'address') return result('none', 'We cannot verify pasted links. For Palace Museum tickets, start at intl.dpm.org.cn and choose Book Tickets.');
@@ -1545,11 +1662,12 @@ function familyAdmission(text){
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {find, lookup, followUp, keys: entries.map(item => item[0])};
+    module.exports = {destination, find, lookup, followUp, keys: entries.map(item => item[0])};
     return;
   }
   const panel = document.getElementById('issue-search');
   if (!panel) return;
+  panel.resolveTrip=destination;
   const input = panel.querySelector('input');
   const clear = panel.querySelector('[data-clear]');
   const output = panel.querySelector('ul');

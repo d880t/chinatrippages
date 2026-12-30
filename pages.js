@@ -7,27 +7,6 @@
     const named=/\b(forbidden city|forbiden city|palace museum|meridian gate|wumen|tian ?an ?men|shenwumen|donghuamen|gugong)\b/.test(q);
     const park=/\b(jing ?shan|wanchun pavilion|coal hill)\b/.test(q);
     const wallPlace=/\b(mutianyu|great wall|badaling)\b/.test(q);
-    const other=/\b((?:old )?summer palace|yi ?he ?yuan|yuan ?ming ?yuan|temple of heaven|lama temple|yonghegong|beihai(?: park)?|ming tombs|tian ?tan|national museum|universal studios|shanghai|terracotta (?:army|warriors)|simatai|jin ?shan ?ling|jian ?kou|huang ?hua ?cheng|gu ?bei ?kou|ju ?yong ?guan|gu ?bei water town)\b/.test(q);
-    // Avoid turning other attractions into a Wall tour, Wall lunch or Wall day plan.
-    // Keep the earlier transport prompts and explicit two-stop itinerary lookup.
-    if(other){
-      // A single-destination Summer Palace visit. Preserve transfers and other parks.
-      const garden=q.trim();
-      if(/\b(?:summer palace|yi ?he ?yuan)\b/.test(garden)&&
-         !/\b(?:old|former|yuan ?ming ?yuan|forbidden|palace museum|gugong|mutianyu|wall|badaling|beihai|jing ?shan|tian ?an ?men|temple|airport|hotel|driver|reservation|pickup|pick up|station or|or bei ?gong ?men|book for|tour|guide fee|shanghai|jin ?shan ?ling|simatai|train station|transfer|universal|layover|food|restaurant|lunch)\b/.test(garden)){
-        const dest=(key,label)=>['summer-palace.html#'+key,'Summer Palace · '+label];
-        if(/\b(?:wechat|passport|senior|child|children|kids|cash|visa|mastercard|counter|window|online|buy|purchase|phone)\b/.test(garden))return dest('passport','buying tickets at a gate');
-        if(/\b(?:opens?|opening|closing|closes?|last entry|monday|hours of operation)\b/.test(garden))return dest('hours','hours and last entry');
-        if(/\b(?:ticket|tickets|combined|combo|pass|price|cost|costs|fee|fees|how much|through|admission)\b/.test(garden))return dest('tickets','compare ticket prices');
-        if(/\b(?:gate|gateways|subway|metro|line 4|north|east|walk|route|beigongmen|xiyuan|boat|ferry|enter|exit)\b/.test(garden))return dest('walks','gates and subway stops');
-        if(/^(?:(?:beijing|the|visit|half day at the|half day|how long (?:at|in) (?:the )?) )?(?:summer palace|yi ?he ?yuan)(?: (?:in )?beijing)?(?: (?:half day|itinerary|guide|3 hours|5 hours|how long|in (?:three|five|3|5) hours))?$/.test(garden)||/^how long (?:at|in) (?:the )?summer palace$/.test(garden))return dest('main','three or five hours');
-      }
-      const station=/^(?:do you mean )?(?:the )?north gate of (?:the )?summer palace or bei ?gong ?men (?:subway |metro )?station$/;
-      const pickup=/^which summer palace gate is (?:closest|nearest) to (?:the place on )?(?:our|my|the) (?:reservation|booking)$/;
-      const twoStops=/^(?:can (?:i|we) (?:visit|see) )?(?:(?:mutianyu|the great wall) (?:and|then|to) (?:the )?summer palace|(?:the )?summer palace (?:and|then|to) (?:mutianyu|the great wall))(?: in (?:one|a) day)?$/;
-      if(station.test(q.trim())||pickup.test(q.trim())||twoStops.test(q.trim()))return null;
-      return [null,'No matching guide for that destination. Try a different place.'];
-    }
 // Two full days need a different plan from a same-day transfer.
     const museum=/\b(forbidden city|forbiden city|palace museum|gugong)\b/;
     const query=q.trim().replace(/ in beijing$/,'');
@@ -247,7 +226,13 @@
     if(!/\b(?:luggage|baggage|suitcases?|backpacks?|rucksacks?|bags?|daypacks?|lockers?|carry ons?)\b/.test(q))return false;
     return q.split(/\s+/).every(word=>/^(?:a|an|any|the|one|two|both|and|or|too|together|after|before|at|by|for|from|in|into|inside|outside|near|of|on|to|with|there|here|is|are|can|could|does|do|i|my|me|our|we|us|you|your|it|they|have|has|no|not|up|off|visit|visiting|during|while|bring|carry|take|go|allowed|enter|entrance|exit|gate|north|east|meridian|beijing|museum|left|place|where|what|when|how|much|long|late|early|latest|time|times|hours?|open|close|free|pay|price|cost|transfer|store|storage|deposit|drop|check|claim|collect|collection|get|back|leave|pick|pickup|dropoff|large|small|big|oversized|size|inch|inches|[0-9]{1,2}|luggage|baggage|suitcases?|backpacks?|rucksacks?|bags?|daypacks?|lockers?|ons?)$/.test(word));
   }
-  function shortcut(value,onPalace=false,onMeal=false){
+  function shortcut(value,onPalace=false,onMeal=false,atLake=false){
+    // Resolve at search time. On fare pages this file loads before the index.
+    const resolve=typeof module!=='undefined'&&module.exports ? require('./issue.js').destination :
+      document.getElementById('issue-search')?.resolveTrip;
+    if(!resolve)return null;
+    const dest=resolve(value,atLake);
+    if(dest!==undefined)return dest==='passage'?null:dest;
     if(differentMuseum(value))return [null,'This guide covers the Forbidden City in Beijing. Check the museum named on your visit plan.'];
     const q=String(value).trim().toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ');
     if(!q.trim())return null;
@@ -468,7 +453,7 @@
     const direct=by('ct-direct'),field=by('issue-query');
     if(direct&&field){
       function offer(){
-        const match=shortcut(field.value,!!by('palace-form'),!!by('meal-planner'));
+        const match=shortcut(field.value,!!by('palace-form'),!!by('meal-planner'),!!by('lake-form'));
         const list=by('issue-results');
         const search=by('issue-search');
         search.classList.toggle('ct-entered',!!field.value.trim());
