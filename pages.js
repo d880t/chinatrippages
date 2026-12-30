@@ -629,7 +629,7 @@
   if(skip())return;
   const page=location.pathname==='/'?'index':(/^\/([a-z0-9-]+)\.html$/.exec(location.pathname)||[])[1];
   if(!'about admission back-to-beijing bus-map compare day-plan family forbidden-city-lunch forbidden-city getting-there grandparents-at-mutianyu index kids-at-mutianyu lunch mutianyu-food mutianyu-tickets mutianyu-tour-or-driver mutianyu-transport mutianyu-walk north-gate-hike phrases summer-at-mutianyu summer-palace sunset-toboggan tower-map tower-walk wall-with-parents'.split(' ').includes(page))return;
-  const slots=[["compare","booking","viator-driver","74275P2","bj-mty-driver"],["compare","booking","viator-guide","74850P2","bj-mty-guide"],["forbidden-city","evening","viator-evening","7494P5","bj-fc-evening"],["forbidden-city","wall-pickup","pair-car","74275P2","fc2-car"],["forbidden-city","wall-pickup","pair-tour","74850P2","fc2-tour"]];
+  const slots=[["compare","booking","viator-driver","74275P2","bj-mty-driver"],["compare","booking","viator-guide","74850P2","bj-mty-guide"],["forbidden-city","evening","viator-evening","7494P5","bj-fc-evening"],["forbidden-city","wall-pickup","pair-car","74275P2","fc2-car"],["forbidden-city","wall-pickup","pair-tour","74850P2","fc2-tour"],["summer-palace","private-tour","viator-summer-guide","11301P83","bj-sp-tour"]];
   const test=new URLSearchParams(location.search).has('ctp-check');
   function source(){
     try{
