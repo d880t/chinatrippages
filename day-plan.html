@@ -38,7 +38,35 @@
 .ct-sheet :is(.bj-steps a,.bj-advice a):focus-visible{outline:3px solid #a24a2a;outline-offset:3px}
 .ct-sheet :is(#cost,#wall-budget,#wall-time,#coach-stop,#covered-rides,#shuttle-rules){scroll-margin-top:90px}
 
-</style></head>
+</style><style>
+.ct-sheet .vr-split{display:grid;grid-template-columns:310fr 185fr;gap:2px;font:700 15px/1.38 var(--sans);border-radius:9px;overflow:hidden}.vr-split span{background:#164f41;color:white;padding:12px}.vr-split span+span{background:#f2dfc7;color:#733923}
+</style>
+<style>
+main figure.vr-photo{display:block;width:100%;margin:18px 0;padding:0;border:0;max-width:100%}
+main figure.vr-photo img{display:block;width:100%;height:auto;object-fit:contain;border-radius:10px;max-height:none}
+main figure.vr-photo>a{display:block;padding:0;margin:0}
+main figure.vr-photo figcaption{display:block;font:400 14px/1.45 var(--sans);margin:8px 0 4px;color:#455850}
+main figure.vr-photo a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:900px){main figure.vr-photo{width:min(100%,580px);margin:28px auto}}
+
+main .vr-caption{display:block;font:700 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.11em;color:#91502c;margin:0 0 14px}
+main .vr-flow{margin:18px 0;padding:20px;background:#f1f4ea;border-radius:12px;color:#183f34}
+main .vr-flow ol{display:grid;gap:0;padding:0;margin:0;list-style:none;counter-reset:legs}
+main .vr-flow li{display:block;position:relative;margin:0;padding:0 0 17px 41px;font:400 15px/1.42 var(--sans);counter-increment:legs}
+main .vr-flow li:last-child{padding-bottom:0}
+main .vr-flow li::before{content:counter(legs);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#185749;color:white;text-align:center;font:700 14px/28px var(--sans);z-index:1}
+main .vr-flow li:not(:last-child)::after{content:"";position:absolute;inset:24px auto -1px 13px;border-left:2px dotted #91a999}
+main .vr-flow li:last-child::before{background:#a84425}
+main .vr-flow strong{display:block;font:700 17px/1.35 var(--sans)}
+main .vr-strips{margin:14px 0 22px;border-radius:12px;overflow:hidden;border:1px solid #c7d8cd;background:#f5f8f5;font:400 15px/1.38 var(--sans)}
+main .vr-strips>.vr-deadline{display:block;padding:12px;color:#fff;background:#174a3d}main .vr-strips>div{display:grid;grid-template-columns:31% 1fr;align-items:stretch}
+main .vr-strips>div+div{border-top:1px solid #c7d8cd}
+main .vr-strips strong{display:flex;align-items:center;background:#e1eee6;padding:12px;color:#134939;font:700 17px/1.2 var(--sans)}
+main .vr-strips span{padding:12px}
+main .vr-strips>div:last-child strong{background:#f7e8d7;color:#89391f}
+main .vr-strips>div:last-child{background:#fffbf3}
+</style>
+</head>
 <body class="ct-day-plan"><a class="skip" href="#main">Skip to content</a>
 <header class="ct-top ct-wrap">
 <a href="index.html" class="ct-logo"><img src="pages-mark.svg" width="39" height="36" alt="">China Trip Pages</a>
@@ -75,7 +103,7 @@
     <div class="ct-spread">
       <article class="ct-sheet">
         <div class="ct-kicker"><svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg> Mutianyu &nbsp;/&nbsp; Beijing</div>
-        <h1>How long do I need?</h1><p class="ct-answer">Allow a full day. One coach trip took <strong>8 h 15 min</strong> round trip, with <strong>5 h 10 min at the park</strong> including queues and transfers. Add time to and from your hotel.</p>
+        <h1>How long do I need?</h1><p class="ct-answer">Allow a full day plus hotel transfers. One recorded coach trip took <strong>8 h 15 min</strong> round trip. Time at the park included queues and transfers.</p><div data-reading-graphic="time" class="vr-split"><span>5 h 10 min<br>At the park</span><span>3 h 05 min<br>Other time</span></div>
         <nav class="bj-steps" aria-label="Plan your time"><a href="#wall-budget">My walking time ↓</a><a href="back-to-beijing.html#leave">When to turn back →</a></nav>
 <div class="visit-card" id="visit" role="region" aria-label="Check a visit date">
 <div id="visit-tools" hidden>
@@ -97,7 +125,9 @@
         <tbody><tr><th scope="row">Open</th><td>08:00</td><td>07:30</td><td>07:30</td></tr>
         <tr><th scope="row">Sales end</th><td>16:30</td><td>17:00</td><td>17:30</td></tr>
         <tr><th scope="row">Last check</th><td>17:00</td><td>17:30</td><td>18:00</td></tr>
-        <tr><th scope="row">Close</th><td>17:30</td><td>18:00</td><td>18:30</td></tr></tbody></table><div class="ct-actions"><a class="ct-btn" href="https://en.mutianyugreatwall.com/Info">Check park notices</a></div><p class="ct-footnote">Gate ticket sales end 30 minutes before the last entry check. <a class="" href="https://en.mutianyugreatwall.com/">Park hours</a> checked 16 Dec 2026. Winter hours rechecked 28 Dec. Your ticket slot can end earlier.</p><section class="walk-slot" id="wall-budget">
+        <tr><th scope="row">Close</th><td>17:30</td><td>18:00</td><td>18:30</td></tr></tbody></table><div class="ct-actions"><a class="ct-btn" href="https://en.mutianyugreatwall.com/Info">Check park notices</a></div><p class="ct-footnote">Gate ticket sales end 30 minutes before the last entry check. <a class="" href="https://en.mutianyugreatwall.com/">Park hours</a> checked 16 Dec 2026. Winter hours rechecked 28 Dec. Your ticket slot can end earlier.</p><figure class="vr-photo"><a href="mutianyu-ridge.jpg"><img alt="A stone watchtower rising above a green ridge at Mutianyu in July." height="958" loading="lazy" src="mutianyu-ridge.jpg" width="1280"/></a>
+<figcaption>A July view along the exposed ridge at Mutianyu. Archive photo by <a href="https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_July_2006.JPG">Velatrix</a>, July 2006. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</figcaption>
+</figure><section class="walk-slot" id="wall-budget">
 <h2>How much of my stop is for walking?</h2>
 <p>Start at the park drop-off. Stop the clock when you must be at your confirmed meeting point. Leave out the drive from Beijing.</p>
 <p class="slot-math">3-hour example · 180 − 30 − 60 = <b>90 min</b></p>
@@ -137,7 +167,8 @@
 <a href="winter-hours.png" aria-label="Open full-size image of winter cutoffs"><img src="winter-hours.png" loading="lazy" width="1000" height="1500" alt="Regular winter hours, 16 November to 15 March. Sales end at 16:30, last entry is 17:00 and the park closes at 17:30."></a>
 <figcaption><strong>Winter cutoffs</strong><span>Keep the card on your phone.</span>
 <div><a download href="winter-hours.png">Save image</a><button type="button" id="copy-guide" hidden>Copy guide link</button></div>
-<output aria-live="polite" id="guide-result"></output></figcaption></figure><section><h2>Can I go today?</h2><p>Check today’s notices and your ticket slot. Lifts and the slide can stop earlier. <a class="" href="mutianyu-walk.html#same-day-check">Check each service separately</a>.</p></section><section id="on-wall"><h2>How long on the wall?</h2><p>One <a class="" href="mutianyu-tour-or-driver.html#how-long">recorded walk</a> west and back to the Tower 14 junction took 81 minutes with stops. A fit walker might allow 70–105 minutes for Tower 14 to 20 and back. Check which towers are open. Add lift queues and travel to the gate. <a class="" href="compare.html#wall-time">Budget a three-hour stop</a>.</p></section><section id="which-site"><h2>Badaling or Mutianyu?</h2><p>For a short walk, take a direct coach to Mutianyu, ride to Tower 14 and turn back towards the same lift. Prefer rail? Check return seats from <b>Badaling Great Wall</b>. “Badaling” alone is a different station. <a class="" href="mutianyu-transport.html#which-wall">Compare both routes</a>.</p></section><section id="layover"><h2>On a layover?</h2><p>Start with your airport return deadline. Include immigration, traffic and the final drop-off. A fixed tour won’t leave early just because you arrive early. <a class="" href="mutianyu-tour-or-driver.html#fixed-tour">Test your flight window</a>.</p></section><section><h2>Only a few hours?</h2><p>Choose the <a class="" href="tower-walk.html">short walk from Tower 14</a>. Allow for queues, both shuttle rides and the trip back to your bay. <a class="" href="back-to-beijing.html#leave">Work back from pickup</a>.</p></section>
+<output aria-live="polite" id="guide-result"></output></figcaption></figure><section><h2>Can I go today?</h2><p>Check today’s notices and your ticket slot. Lifts and the slide can stop earlier. <a class="" href="mutianyu-walk.html#same-day-check">Check each service separately</a>.</p></section><section id="on-wall"><h2>How long on the wall?</h2><p>One <a class="" href="mutianyu-tour-or-driver.html#how-long">recorded walk</a> west and back to the Tower 14 junction took 81 minutes with stops. A fit walker might allow 70–105 minutes for Tower 14 to 20 and back.</p>
+<p>Check which towers are open. Add lift queues and travel to the gate. <a class="" href="compare.html#wall-time">Budget a three-hour stop</a>.</p></section><section id="which-site"><h2>Badaling or Mutianyu?</h2><p>Coach to Mutianyu, ride to Tower 14 and return to that lift. By rail? Check seats back from <b>Badaling Great Wall</b>. “Badaling” is a different station. <a href="mutianyu-transport.html#which-wall">Compare routes</a>.</p></section><section id="layover"><h2>On a layover?</h2><p>Start with your airport return deadline. Include immigration, traffic and the final drop-off. A fixed tour won’t leave early just because you arrive early. <a class="" href="mutianyu-tour-or-driver.html#fixed-tour">Test your flight window</a>.</p></section><section><h2>Only a few hours?</h2><p>Choose the <a class="" href="tower-walk.html">short walk from Tower 14</a>. Allow for queues, both shuttle rides and the trip back to your bay. <a class="" href="back-to-beijing.html#leave">Work back from pickup</a>.</p></section>
         <div class="ct-readon"><a class="" href="mutianyu-tour-or-driver.html#how-long">Compare three visit lengths</a><a class="" href="mutianyu-tour-or-driver.html">Full guide</a></div>
         <a class="ct-next" href="getting-there.html"><span>Next guide<strong>From Beijing</strong></span><svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a>
       </article>

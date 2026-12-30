@@ -30,7 +30,29 @@
 .ct-sheet :is(.bj-steps a,.bj-advice a):focus-visible{outline:3px solid #a24a2a;outline-offset:3px}
 .ct-sheet :is(#cost,#wall-budget,#wall-time,#coach-stop,#covered-rides,#shuttle-rules){scroll-margin-top:90px}
 
-</style></head>
+</style><style>
+main figure.vr-photo{display:block;width:100%;margin:18px 0;padding:0;border:0;max-width:100%}
+main figure.vr-photo img{display:block;width:100%;height:auto;object-fit:contain;border-radius:10px;max-height:none}
+main figure.vr-photo>a{display:block;padding:0;margin:0}
+main figure.vr-photo figcaption{display:block;font:400 14px/1.45 var(--sans);margin:8px 0 4px;color:#455850}
+main figure.vr-photo a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:900px){main figure.vr-photo{width:min(100%,580px);margin:28px auto}}
+</style>
+<style>
+
+#main .route-line{background:#e4f1eb;color:#103e37;border-radius:10px;padding:12px 10px;margin:12px 0;font:500 15px/1.4 var(--sans,sans-serif)}
+#main .route-line>strong{display:block;font-size:15px;margin-left:4px}
+#main .route-line>div{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;text-align:center;margin:10px 0 4px;isolation:isolate}
+#main .route-line span{display:block;position:relative;min-width:0;font:650 14px/1.24 var(--sans,sans-serif);padding:0 3px}
+#main .route-line span:before{content:"";display:block;margin:0 auto 7px;width:10px;height:10px;border:3px solid #1a5f50;background:white;border-radius:50%;box-sizing:content-box}
+#main .route-line span:nth-child(2):before{background:#ffc583;border-color:#963e1b}
+#main .route-line span:not(:last-child):after{content:"";position:absolute;left:50%;top:7px;width:100%;height:3px;background:#1a5f50;z-index:-1}
+#main .route-line small{display:block;margin:9px 5px 0;font:400 14px/1.4 var(--sans,sans-serif)}
+@media screen and (max-width:700px){
+#main .route-line{padding-block:8px;margin:8px 0}#main #costs>p:first-of-type{font-size:15px;line-height:1.35;margin:6px 0 10px}#main #costs>h2{margin-top:12px}
+}
+</style>
+</head>
 <body class="ct-getting-there"><a class="skip" href="#main">Skip to content</a>
 <header class="ct-top ct-wrap">
 <a href="index.html" class="ct-logo"><img src="pages-mark.svg" width="39" height="36" alt="">China Trip Pages</a>
@@ -68,11 +90,11 @@
       <article class="ct-sheet">
         <div class="ct-kicker"><svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="16" rx="4"/><path d="M4 12h16M7 19v2m10-2v2M8 15h.5m7 0h.5M4 7h16"/></svg> Mutianyu &nbsp;/&nbsp; Beijing</div>
         <h1>Mutianyu trip costs</h1>
-<p class="ct-answer">From Beijing, the <strong>Qianmen coach</strong> costs <strong>CNY 80 return</strong> per person. The CNY 15 park shuttle runs inside Mutianyu. It won’t get you back to Beijing.</p>
+<div class="route-line" data-reading-graphic="route"><strong>Two return fares · per person</strong><div><span>Qianmen</span><span>Visitor area</span><span>Lifts</span></div><small>Coach <b>CNY 80</b> · Shuttle <b>CNY 15</b>. The shuttle only runs inside the park.</small></div>
 <nav class="bj-steps" aria-label="Plan your trip"><a href="#coach-stop">Boarding points ↓</a><a href="mutianyu-transport.html#match-coach">Check my coach ticket</a></nav>
 <section id="costs" aria-labelledby="fare-heading">
 <h2 id="fare-heading">What will two adults spend?</h2>
-<p><strong>CNY 550 for two</strong> covers the return coach from Qianmen (CNY 160) plus entry, return shuttle and return cable car to Tower 14 (CNY 390).</p>
+<p><strong>CNY 550 for two</strong> = coach (160) + entry, return shuttle and return cable car to Tower 14 (390).</p>
 <div aria-live="polite" aria-atomic="true">
 <table><caption id="trip-label">Two adults · Round-trip examples</caption>
 <tbody>
@@ -100,9 +122,11 @@
 <p><strong>Hotel pickup.</strong> Both sample quotes include entry. The guided tour includes the park shuttle. The car quote leaves that cost uncertain. Neither covers the cable car. <a href="about.html#price-check">How we checked both offers</a>.</p>
 </details>
 <p class="fare-source">Sources · <a href="https://en.mutianyugreatwall.com/article/4DlBQNxqZum">Park coach guide</a> · <a href="admission.html#shuttle-rules">Shuttle and lift rules</a> · <a href="https://en.mutianyugreatwall.com/reservation-center/tickets">Official tickets</a></p>
-</section><section id="coach-stop"><h2>Where do I board?</h2><p><strong>Check the meeting point on your voucher first.</strong> Qianmen and Zhushikou are one stop apart on Line 8. If your ticket names one, do not wait at the other.</p></section>
-<section><h2>Zhushikou Exit D</h2><p>From Wangfujing, take Line 8 toward Yinghai. Stay on at Qianmen. Get off at the second stop, Zhushikou, and take Exit D if it matches your voucher. <a class="" href="mutianyu-transport.html#subway-to-d">Check the meeting point</a>.</p></section><section><h2>Qianmen</h2><p>From Wangfujing, take Line 8 toward Yinghai but get off at the first stop. Follow the exit and meeting pin on your voucher.</p><p>For the Hub for Tour Dispatch coach, the park lists departures from 07:00 to 11:00 and returns from P4 between 13:00 and 16:00. CNY 80 per person covers the return coach only. The park lists on-board sales from 30 minutes before departure until full. Ask about child fares and refunds before buying. <a href="back-to-beijing.html">Check your ride back</a>.</p></section><section><h2>Dongzhimen: which exit?</h2>
-    <p>For <a href="family.html#coach-cost">MuBus Day Departures</a>, use Line 2, <strong>Exit C</strong>. The park also lists a different 09:10 service at <strong>Exit H</strong>. Match the operator on your voucher. Do not use the Qianmen return instructions for MuBus.</p></section><section id="journey"><h2>How long from Beijing?</h2><p>A <a class="" href="mutianyu-transport.html#arrival-clock">20 Dec 2026 coach example</a> listed a 07:50 meeting, 08:00 departure and estimated arrival at P1 around 09:40. That’s 100 minutes riding or 110 from meeting. Add hotel transfers and traffic. <a class="" href="mutianyu-transport.html#drive-time">Driving from central Beijing</a>? Start with 60–90 minutes to the village, plus traffic.</p></section><section><h2>Still choosing?</h2><p>On <a class="" href="https://my.trip.com/travel-guide/attraction/beijing/mutianyu-great-wall-75609?curr=TWD&amp;locale=en-MY&amp;poiType=3">Trip.com’s Mutianyu listing</a>, look under “Shuttle bus” for a round trip from downtown Beijing. Confirm your date, both rides and the final stop. Check entry and lift costs separately. We earn no commission.</p></section><section><h2>Before leaving the coach</h2><p>Photograph the return bay and ask when to be there. Save the operator’s contact offline.</p></section>
+</section><section id="coach-stop"><h2>Where do I board?</h2><p><strong>Check the meeting point on your voucher first.</strong> Qianmen and Zhushikou are one stop apart on Line 8. If your ticket names one, do not wait at the other.</p></section><figure class="vr-photo"><img alt="Passengers board a coach in Beijing. The green sign reads Qianmen on the left and Mutianyu on the right." height="640" loading="lazy" src="qianmen-bus.jpg" width="960"/><figcaption>The green sign reads “Qianmen” on the left and “Mutianyu” on the right. This photo shows boarding in Beijing. Check your own voucher for the return stop. <a href="mutianyu-transport.html#coach-photo">Coach photo and guide</a></figcaption></figure>
+<section><h2>Zhushikou Exit D</h2><p>From Wangfujing, take Line 8 toward Yinghai. Stay on at Qianmen. Get off at the second stop, Zhushikou, and take Exit D if it matches your voucher. <a class="" href="mutianyu-transport.html#subway-to-d">Check the meeting point</a>.</p></section><section><h2>Qianmen</h2><p>From Wangfujing, take Line 8 toward Yinghai but get off at the first stop. Follow the exit and meeting pin on your voucher.</p><p>For the Hub for Tour Dispatch coach, the park lists departures from 07:00 to 11:00 and returns from P4 between 13:00 and 16:00. CNY 80 per person covers the return coach only.</p>
+<p>The park lists on-board sales from 30 minutes before departure until full. Ask about child fares and refunds before buying. <a href="back-to-beijing.html">Check your ride back</a>.</p></section><section><h2>Dongzhimen: which exit?</h2>
+    <p>For <a href="family.html#coach-cost">MuBus Day Departures</a>, use Line 2, <strong>Exit C</strong>. The park also lists a different 09:10 service at <strong>Exit H</strong>. Match the operator on your voucher. Do not use the Qianmen return instructions for MuBus.</p></section><section id="journey"><h2>How long from Beijing?</h2><p>A <a class="" href="mutianyu-transport.html#arrival-clock">20 Dec 2026 coach example</a> listed a 07:50 meeting, 08:00 departure and estimated arrival at P1 around 09:40.</p>
+<p>That’s 100 minutes riding or 110 from meeting. Add hotel transfers and traffic. <a class="" href="mutianyu-transport.html#drive-time">Driving from central Beijing</a>? Start with 60–90 minutes to the village, plus traffic.</p></section><section><h2>Still choosing?</h2><p>On <a class="" href="https://my.trip.com/travel-guide/attraction/beijing/mutianyu-great-wall-75609?curr=TWD&amp;locale=en-MY&amp;poiType=3">Trip.com’s Mutianyu listing</a>, look under “Shuttle bus” for a round trip from downtown Beijing. Confirm your date, both rides and the final stop. Check entry and lift costs separately. We earn no commission.</p></section><section><h2>Before leaving the coach</h2><p>Photograph the return bay and ask when to be there. Save the operator’s contact offline.</p></section>
         <div class="ct-readon"><a class="" href="mutianyu-transport.html#choose">Compare departure options</a><a class="" href="mutianyu-transport.html">Full guide</a></div>
         <a class="ct-next" href="admission.html"><span>Next guide<strong>Tickets &amp; passport</strong></span><svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a>
       </article>

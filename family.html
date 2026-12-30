@@ -35,7 +35,32 @@
 #main .gt-split p{font:400 15px/1.42 var(--sans);margin:4px 0}
 @media(max-width:680px){#main .gt-split{grid-template-columns:1fr}#main .gt-options a{font-size:14px}}
 
-</style></head>
+</style><style>
+main figure.vr-photo{display:block;width:100%;margin:18px 0;padding:0;border:0;max-width:100%}
+main figure.vr-photo img{display:block;width:100%;height:auto;object-fit:contain;border-radius:10px;max-height:none}
+main figure.vr-photo>a{display:block;padding:0;margin:0}
+main figure.vr-photo figcaption{display:block;font:400 14px/1.45 var(--sans);margin:8px 0 4px;color:#455850}
+main figure.vr-photo a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:900px){main figure.vr-photo{width:min(100%,580px);margin:28px auto}}
+
+main .vr-caption{display:block;font:700 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.11em;color:#91502c;margin:0 0 14px}
+main .vr-flow{margin:18px 0;padding:20px;background:#f1f4ea;border-radius:12px;color:#183f34}
+main .vr-flow ol{display:grid;gap:0;padding:0;margin:0;list-style:none;counter-reset:legs}
+main .vr-flow li{display:block;position:relative;margin:0;padding:0 0 17px 41px;font:400 15px/1.42 var(--sans);counter-increment:legs}
+main .vr-flow li:last-child{padding-bottom:0}
+main .vr-flow li::before{content:counter(legs);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#185749;color:white;text-align:center;font:700 14px/28px var(--sans);z-index:1}
+main .vr-flow li:not(:last-child)::after{content:"";position:absolute;inset:24px auto -1px 13px;border-left:2px dotted #91a999}
+main .vr-flow li:last-child::before{background:#a84425}
+main .vr-flow strong{display:block;font:700 17px/1.35 var(--sans)}
+main .vr-strips{margin:14px 0 22px;border-radius:12px;overflow:hidden;border:1px solid #c7d8cd;background:#f5f8f5;font:400 15px/1.38 var(--sans)}
+main .vr-strips>.vr-deadline{display:block;padding:12px;color:#fff;background:#174a3d}main .vr-strips>div{display:grid;grid-template-columns:31% 1fr;align-items:stretch}
+main .vr-strips>div+div{border-top:1px solid #c7d8cd}
+main .vr-strips strong{display:flex;align-items:center;background:#e1eee6;padding:12px;color:#134939;font:700 17px/1.2 var(--sans)}
+main .vr-strips span{padding:12px}
+main .vr-strips>div:last-child strong{background:#f7e8d7;color:#89391f}
+main .vr-strips>div:last-child{background:#fffbf3}
+</style>
+</head>
 <body class="ct-family"><a class="skip" href="#main">Skip to content</a>
 <header class="ct-top ct-wrap">
 <a href="index.html" class="ct-logo"><img src="pages-mark.svg" width="39" height="36" alt="">China Trip Pages</a>
@@ -72,7 +97,7 @@
     <p class="ct-preparing" role="status">Loading your four-person example… <a href="family.html">All family prices</a></p><div class="ct-spread">
       <article class="ct-sheet">
         <div class="ct-kicker"><svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v3m0 3v2m0 3v3"/></svg> Mutianyu &nbsp;/&nbsp; Beijing</div>
-        <h1>Mutianyu for four</h1><p class="ct-answer">Use the younger child’s age <strong>on the trip date</strong> for transport. Check height separately for the rides. Prices below are examples.</p>
+        <h1>Mutianyu for four</h1><p class="ct-answer">For transport, select the younger child’s age <strong>on the trip date</strong>. For the rides, <a href="#height">check height separately</a>. Prices are examples.</p>
         <div class="ct-party" id="ct-family-party" data-case-4="75,206,210,330" data-case-5="75,206,220,340" data-case-6="100,236,220,340">
     <div class="ct-party-head"><strong>2 adults + a 10-year-old +</strong>
       <div id="ct-ages" hidden role="group" aria-label="Younger child’s age on the trip">
@@ -87,19 +112,25 @@
     </dl>
     <p class="ct-verdict" id="ct-verdict" aria-live="polite">Ask for a written quote for age five. The car form showed zero, but the listing only promises free travel under five. Confirm the total for all four and a child seat before paying.</p>
     <div class="ct-decision"><a class="ct-btn" id="ct-hotel" href="mutianyu-tour-or-driver.html#private-ages">Car vs. tour</a><a class="" href="https://mubustours.com/book?tour=mutianyu-day">Check MuBus ↗</a></div>
-    <p class="ct-footnote">The MuBus link is unpaid. We may earn a commission if you book through the Viator links in our car and tour comparison. Count all four travellers. For hotel trips, confirm the address, any surcharge outside the Fourth Ring Road and a suitable seat for each child.</p>
+    <p class="ct-footnote">The MuBus link is unpaid. Viator bookings through our comparison may earn us commission. Count all four travellers. Confirm hotel, surcharges outside the Fourth Ring Road and seats for both children.</p>
     </div>
     <nav class="gt-options" aria-label="Before you buy"><a href="#height">Check ride height</a><a href="#child-entry">Child admission</a></nav>
-<p class="gt-note"><b>Booking for a five-year-old?</b> Ask the car operator, “What is the total for two adults and children aged 5 and 10, including a suitable seat for each child?” Get the answer in writing. Compare it with a coach quote for the same date.</p>
+<p class="gt-note"><b>Ask for a written quote.</b> “What’s the total for two adults and children aged 5 and 10 with suitable child seats?” Compare coach prices for the same date.</p>
 <section id="coach-cost"><h2>Coach or private car?</h2>
     <p>Just two adults? The 08:00 MuBus estimate on 28 Dec 2026 was <b>USD 50</b> without a date. The <a href="compare.html#booking">USD 176 hotel car</a> was for 11 Jan 2027. Add the cost of reaching the coach.</p>
-    <p><b>MuBus Day Departures</b> · Meet at Dongzhimen, Line 2, Exit C. Look for the MuBus badge. The 08:00 plan lists a 09:30 arrival at the visitor centre and a 15:00 departure back to Dongzhimen. Ask the guide for the exact return bay.</p>
-    <p>Children under six travel free. From six, pay the adult rate. Ask about a seat even for a free child. MuBus lists return travel, park entry and an English-speaking guide on the coach. Check the park shuttle separately. For direct bookings, MuBus says to call a day ahead if plans change, with no cancellation fee.</p>
-    <p><b>Hotel trips</b> · The 07:00 Viator examples showed free cancellation <strong>before 07:00 on 10 Jan 2027</strong> (Beijing time). Recheck the start time after changing ages. For the car, confirm the shuttle fee. The guided trip includes the park shuttle. Allow for lunch and lifts. <a href="mutianyu-tour-or-driver.html#family-prices">Compare a lunch package</a>.</p></section>
+    <p><b>MuBus Day Departures</b> · Meet at Dongzhimen, Line 2, Exit C. Look for the MuBus badge.</p>
+<p>The 08:00 plan lists a 09:30 arrival at the visitor centre and a 15:00 departure back to Dongzhimen. Ask the guide for the exact return bay.</p>
+    <p>Children under six travel free. From six, pay the adult rate. Ask about a seat even for a free child. MuBus lists return travel, park entry and an English-speaking guide on the coach.</p>
+<p>Check the park shuttle separately. For direct bookings, MuBus says to call a day ahead if plans change, with no cancellation fee.</p>
+    <p><b>Hotel trips</b> · The 07:00 Viator examples showed free cancellation <strong>before 07:00 on 10 Jan 2027</strong> (Beijing time). Recheck the start time after changing ages.</p>
+<p>For the car, confirm the shuttle fee. The guided trip includes the park shuttle. Allow for lunch and lifts. <a href="mutianyu-tour-or-driver.html#family-prices">Compare a lunch package</a>.</p></section>
     <section id="child-entry"><h2>Buying park tickets yourself?</h2>
-    <p>Bring every passport. Reserve even a free place. Foreign children over six through 18 and taller than 120 cm may qualify for <a class="" href="mutianyu-tickets.html#student-fares">reduced admission</a>. Check which proof is accepted before choosing a reduced ticket. Check park admission even if your child travels free on the coach.</p></section>
-    <section id="height"><h2>Can everyone slide down?</h2>
-    <p><strong>Under 120 cm?</strong> Do not count on the chairlift or slide. Both Tower 6 offers we checked required at least 120 cm. Even at that height, confirm eligibility with staff. Children need an adult on the slide. Ask about returning by cable car at Tower 14 before buying. <a class="" href="mutianyu-tour-or-driver.html#with-children">Plan a short walk</a>.</p></section>
+    <p>Bring every passport. Reserve even a free place. Foreign children over six through 18 and taller than 120 cm may qualify for <a class="" href="mutianyu-tickets.html#student-fares">reduced admission</a>.</p>
+<p>Check which proof is accepted before choosing a reduced ticket. Check park admission even if your child travels free on the coach.</p></section>
+    <section id="height"><h2>Can everyone slide down?</h2><figure class="vr-photo"><a href="toboggan-track.jpg"><img alt="The metal toboggan track bends into the trees below the Great Wall." decoding="async" height="720" loading="lazy" src="toboggan-track.jpg" width="960"/></a>
+<figcaption>The toboggan track in daylight, with the wall on the ridge above. Archive photograph by <a href="https://commons.wikimedia.org/wiki/File:Toboggan_ride_at_Mutianyu_section_of_Great_Wall_of_China.jpg">David Berkowitz</a>,
+4 September 2011. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</figcaption></figure>
+    <div class="vr-strips" data-reading-graphic="comparison"><div><strong>Below 120 cm</strong><span>Both Tower 6 offers we checked require at least 120 cm for the chairlift and slide.</span></div><div><strong>120 cm or taller</strong><span>Check with staff. Children need an adult on the slide.</span></div></div><p>Ask about returning by cable car at Tower 14 before buying. <a href="mutianyu-tour-or-driver.html#with-children">Plan a short walk</a>.</p></section>
     <p class="ct-cite"><a class="" href="mutianyu-tour-or-driver.html#private-ages">Other ages and fare bands</a> · <a class="" href="about.html#age-source">Price sources</a></p>
         <div class="ct-readon"><a class="" href="about.html#family-sources">Coach sources</a><a class="" href="mutianyu-tour-or-driver.html">Full guide</a></div>
         <a class="ct-next" href="back-to-beijing.html"><span>Next guide<strong>Back to Beijing</strong></span><svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a>

@@ -111,7 +111,80 @@
  .palace .pal-intro>.bj-tickets{margin:14px 0 0}
  .palace .pal-intro>#fees h2{margin-top:18px}
 }
-</style></head>
+</style><style>
+main .vr-caption{display:block;font:700 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.11em;color:#91502c;margin:0 0 14px}
+main .vr-flow{margin:18px 0;padding:20px;background:#f1f4ea;border-radius:12px;color:#183f34}
+main .vr-flow ol{display:grid;gap:0;padding:0;margin:0;list-style:none;counter-reset:legs}
+main .vr-flow li{display:block;position:relative;margin:0;padding:0 0 17px 41px;font:400 15px/1.42 var(--sans);counter-increment:legs}
+main .vr-flow li:last-child{padding-bottom:0}
+main .vr-flow li::before{content:counter(legs);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#185749;color:white;text-align:center;font:700 14px/28px var(--sans);z-index:1}
+main .vr-flow li:not(:last-child)::after{content:"";position:absolute;inset:24px auto -1px 13px;border-left:2px dotted #91a999}
+main .vr-flow li:last-child::before{background:#a84425}
+main .vr-flow strong{display:block;font:700 17px/1.35 var(--sans)}
+main .vr-strips{margin:14px 0 22px;border-radius:12px;overflow:hidden;border:1px solid #c7d8cd;background:#f5f8f5;font:400 15px/1.38 var(--sans)}
+main .vr-strips>.vr-deadline{display:block;padding:12px;color:#fff;background:#174a3d}main .vr-strips>div{display:grid;grid-template-columns:31% 1fr;align-items:stretch}
+main .vr-strips>div+div{border-top:1px solid #c7d8cd}
+main .vr-strips strong{display:flex;align-items:center;background:#e1eee6;padding:12px;color:#134939;font:700 17px/1.2 var(--sans)}
+main .vr-strips span{padding:12px}
+main .vr-strips>div:last-child strong{background:#f7e8d7;color:#89391f}
+main .vr-strips>div:last-child{background:#fffbf3}
+
+ .palace .vr-top{margin-left:auto;font:700 14px/1.3 var(--sans)}
+ .palace .pal-path{display:flex;flex-wrap:wrap;gap:6px}
+ .palace #vr-index{margin:16px 0 0;padding-top:14px;border-top:1px solid #c9d5cb}
+ .palace #vr-index h2{font-size:25px;margin:0 0 12px}
+ .palace .vr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .palace .vr-grid a{display:block;border:1px solid #cfdfd4;border-radius:8px;color:#164638;text-decoration:none;background:#eff5ef;padding:11px 9px;font:700 15px/1.22 var(--sans)}
+ .palace .vr-grid a:nth-child(3n+1){background:#f7ede1;border-color:#ebd8c1;color:#823b21}
+ .palace .vr-grid a small{display:block;font:400 13px/1.3 var(--sans);margin-top:4px}
+ .palace .vr-grid a:hover,.palace .vr-grid a[aria-current]{box-shadow:inset 0 0 0 2px #135044}
+ .palace .vr-short,.palace .vr-exit{display:flex;flex-wrap:wrap;gap:4px 15px;margin:6px 0}
+ .palace .vr-short a,.palace .vr-exit a{font:650 15px/1.4 var(--sans);display:flex;align-items:center;min-height:42px}
+ .palace .vr-exit{justify-content:space-between;border-block:1px solid #bfd1c5;margin:24px 0 4px}
+ .palace #vr-index,.palace .pal-article [id]{scroll-margin-top:14px}
+ .palace .vr-cross{background:#fcf4e6;padding:15px;border-radius:12px;font:500 15px/1.35 var(--sans);color:#473329;text-align:center;margin:14px 0}
+ .palace .vr-cross>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .palace .vr-cross ol{list-style:none;padding:0;margin:0}
+ .palace .vr-cross li{padding:0;margin:0}
+ .vr-cross li:after{content:"";display:block;height:17px;width:1px;border-left:2px dotted #a15029;margin:4px auto}
+ .vr-cross li:first-child,.vr-cross>strong{font-weight:700}
+ .vr-cross>strong{display:block;background:#913d23;color:white;border-radius:7px;padding:11px}
+ .palace .vr-clock{color:#fdfdf7;background:#113e36;border-radius:12px;margin:13px 0 20px;padding:17px;font:400 15px/1.42 var(--sans)}
+ .palace .vr-clock .vr-caption{color:#f3d09f}
+ .vr-scale{display:grid;grid-template-columns:repeat(8,1fr);gap:6px 0}
+ .vr-scale strong{color:#142f28;padding:10px;background:#bce2d0;border-radius:5px;font-size:14px}
+ .vr-scale strong:first-child{grid-column:1/5}
+ .vr-scale strong+strong{grid-column:3/9;background:#f3ce98}
+ .vr-clock span{display:block;margin-top:10px}
+ .palace #steps>ol{counter-reset:step;list-style:none;padding:0}
+ .palace #steps>ol>li{counter-increment:step;position:relative;padding:13px 0 13px 46px;border-top:1px solid #d8e2db;margin:0}
+ .palace #steps>ol>li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:13px;font:italic 24px/1.1 var(--face);color:#9b401e}
+ .palace .pal-article>section p{max-width:65ch}
+ @media screen{.palace .vr-away{display:none!important}}
+ @media print{.palace #vr-index,.palace .vr-exit,.palace .vr-top{display:none}.palace .vr-clock{color:#111;background:white;border:1px solid}}
+ @media(max-width:600px){.palace .pal-article>section{padding-top:10px}.palace .pal-article>section h2{font-size:28px}}
+</style>
+<style>
+main figure.vr-photo{display:block;width:100%;margin:18px 0;padding:0;border:0;max-width:100%}
+main figure.vr-photo img{display:block;width:100%;height:auto;object-fit:contain;border-radius:10px;max-height:none}
+main figure.vr-photo>a{display:block;padding:0;margin:0}
+main figure.vr-photo figcaption{display:block;font:400 14px/1.45 var(--sans);margin:8px 0 4px;color:#455850}
+main figure.vr-photo a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:900px){main figure.vr-photo{width:min(100%,580px);margin:28px auto}}
+</style>
+<style>
+@media screen and (max-width:700px){
+
+#main .pal-intro>img{width:106%;max-width:106%;margin-inline:-3%;border-radius:3px;height:auto;max-height:none;aspect-ratio:640/272;object-fit:contain}
+#main .pal-intro h1{font-size:clamp(29px,8vw,36px);margin-block:4px 6px}
+#main .pal-intro .pal-lead{margin-block:7px;line-height:1.33}
+#main .pal-intro>.pal-rubric{display:none}
+#main .pal-path{margin-block:8px}
+#main #fees{margin-top:9px}
+
+}
+</style>
+</head>
 <body class="ct-palace"><a class="skip" href="#main">Skip to content</a><header class="ct-top ct-wrap">
 <a href="index.html" class="ct-logo"><img src="pages-mark.svg" width="39" height="36" alt="">China Trip Pages</a>
 <nav class="ct-nav" aria-label="Main">
@@ -144,13 +217,13 @@
 <details class="ct-pop ct-mobile"><summary aria-label="Open menu"><svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></summary><nav aria-label="Mobile" class="ct-list"><a class="city-link" href="forbidden-city.html">Forbidden City tickets</a><a class="city-link" href="index.html#guides">Great Wall at Mutianyu</a><span class="city-label">Mutianyu day trip</span><a class="" href="day-plan.html">Hours &amp; time needed</a><a class="" href="admission.html">Tickets &amp; passport</a><a class="" href="getting-there.html">From Beijing</a><a class="" href="back-to-beijing.html">Back to Beijing</a><a class="" href="tower-walk.html">Which way up?</a><a class="" href="lunch.html">Where to eat</a><a class="" href="family.html">Family prices</a><a class="" href="compare.html">Tour or private car?</a><hr><a class="" href="index.html#tools">Trip tools</a><a class="" href="index.html#pocket">Pocket cards</a><a class="" href="phrases.html">Travel questions</a><a class="" href="about.html">About &amp; sources</a></nav></details>
 </header>
 <main class="ct-wrap palace" id="main">
-<nav class="pal-path" aria-label="Breadcrumb"><a href="index.html#beijing">Beijing</a> / The Palace Museum</nav>
+<nav class="pal-path" aria-label="Breadcrumb"><a href="index.html#beijing">Beijing</a> / The Palace Museum<a href="#vr-index" class="vr-top">Guide index ↓</a></nav>
 <div class="pal-grid">
 <div class="pal-intro">
 <img src="palace-gate.svg" width="640" height="272" alt="Illustration of the Meridian Gate, the south entrance to the Forbidden City">
 <div class="pal-rubric">Beijing &nbsp; / &nbsp; The Palace Museum</div>
 <h1>Forbidden City tickets in Beijing</h1>
-<p class="pal-lead">The Palace Museum usually releases tickets <strong>7 days ahead at 20:00 Beijing time</strong>. No same-day tickets. Bring the original passport you booked with to the <strong>Meridian Gate</strong>.</p>
+<p class="pal-lead">Tickets usually open <strong>7 days ahead at 20:00 Beijing time</strong>. No same-day sales. Bring the original passport you booked with to the <strong>Meridian Gate</strong>.</p>
 <nav class="bj-tickets" aria-label="Plan your visit">
 <a href="#planner">Local time &amp; total ↓</a><a href="https://bookingticket.dpm.org.cn/">Official tickets ↗</a>
 </nav>
@@ -169,12 +242,8 @@
 <p class="pal-note">The Treasure Gallery and the Gallery of Clocks each add CNY 10. <a href="#family-tickets">Kids’ tickets</a> · <a href="#senior-tickets">Age 60+</a></p>
 <p class="pal-note">Closed Mondays except statutory holidays. Check the <a href="https://intl.dpm.org.cn/visit.html">museum’s hours and prices</a> for exceptions.</p>
 </div>
-<div class="bj-family"><a href="#steps">How to book</a><a href="#gate">Find the gate</a><a href="#sold-out">Sold out?</a><a href="#two-days">Two days in Beijing</a></div>
-<details class="bj-more"><summary>Map, luggage &amp; more</summary>
-<nav class="pal-jump" aria-label="More visit options">
-<a href="#palace-map">Map &amp; gates</a><a href="#luggage">Luggage</a>
-<a href="#guide">Audio &amp; tours</a><a href="#two-hours">Two-hour route</a>
-<a href="#lunch">Lunch inside</a><a href="#evening">Dinner after your visit</a></nav></details>
+<div id="vr-index"><h2>What do you need?</h2><nav class="vr-grid" aria-label="Choose a chapter"><a href="#steps">How to book<small>Passport &amp; payment</small></a><a href="#entry-slot">Which ticket?<small>Times, kids &amp; seniors</small></a><a href="#gate">Find the gate<small>Subway &amp; security</small></a><a href="#two-hours">Two-hour walk<small>Hall by hall</small></a><a href="#two-days">Two days<small>Add the Great Wall</small></a><a href="#guide">Tour or audio?<small>English fees</small></a><a href="#lunch">Lunch inside<small>Food &amp; re-entry</small></a><a href="#evening">Dinner out<small>Meeting &amp; menu</small></a><a href="#after">North exit<small>Jingshan Park</small></a><a href="#luggage">Bags<small>Drop-off &amp; pickup</small></a><a href="#palace-map">Map &amp; exits<small>Official routes</small></a><a href="#sources">Sources<small>Dates &amp; exceptions</small></a></nav><nav class="vr-short" aria-label="Ticket shortcuts"><a href="#planner">Local time &amp; total</a><a href="#sold-out">Sold out?</a><a href="#vr-all">Full guide</a></nav></div>
+
 </div>
 <section id="planner" class="pal-panel" aria-labelledby="pal-heading">
 <h2 id="pal-heading">What time do Forbidden City tickets go on sale?</h2>
@@ -211,7 +280,7 @@
 <noscript><p>For a regular opening day, count back seven days. Check the museum calendar first, especially around Lunar New Year.</p></noscript>
 <a class="pal-primary" href="https://bookingticket.dpm.org.cn/">Open official ticket calendar ↗</a>
 <small>Free to use. We earn nothing from this link. Enter personal details only on the museum site.</small>
-<p class="pal-note" id="clock-week"><strong>Use the clocks on the day tickets go on sale.</strong> For a visit on 16 March 2027, try on 9 March at 7 am in New York. The clocks go forward on 14 March. Waiting until 8 am on 9 March would put you an hour late.</p>
+<p class="pal-note" id="clock-week">Use the sale date’s time zone. For 16 March 2027, book on 9 March at 7 am in New York. Clocks change on 14 March. Waiting until 8 am on 9 March costs an hour.</p>
 <p class="pal-note">For a 30 March 2027 visit, try on 23 March at 8 am in New York or noon in London. UK clocks change on 28 March. <a href="#sold-out">No tickets showing?</a></p>
 <details class="trip-note" id="note-plan" hidden>
 <summary>Ticket plan for your group</summary>
@@ -225,10 +294,12 @@
 </section>
 </div>
 <div class="pal-article">
-<nav class="pal-jump" aria-label="Ticket guide"><a href="#steps">How to book</a><a href="#fees">Prices &amp; hours</a><a href="#gate">Gate route</a><a href="#lunch">Lunch inside</a><a href="#after">After the north gate</a><a href="#evening">Dinner timing</a><a href="#guide">Guided tours</a><a href="#audio-guide">Audio guide</a><a href="#english-tour">English tour fees</a></nav>
+<nav class="vr-short" aria-label="Chapters" id="vr-all"><a href="#vr-index">↑ Guide index</a><a href="#fees">Prices &amp; hours</a></nav>
 <section id="two-days" aria-labelledby="pair-heading">
 <h2 id="pair-heading">Two days in Beijing</h2>
-<p>Give the Forbidden City and the Great Wall at Mutianyu a day each. Put the palace first if both days work. On a regular Monday, go to the Wall instead. Check holiday openings and closures at both sites.</p>
+<p>Use separate days. Visit the palace first if possible. On a regular Monday, choose the Wall. Check both sites for holiday closures.</p><figure class="vr-photo"><a href="mutianyu-ridge.jpg"><img alt="A stone watchtower rising above a green ridge at Mutianyu in July." height="958" loading="lazy" src="mutianyu-ridge.jpg" width="1280"/></a>
+<figcaption>A July view along the exposed ridge at Mutianyu. Archive photo by <a href="https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_July_2006.JPG">Velatrix</a>, July 2006. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</figcaption>
+</figure>
 <div class="pair-tool" id="pair-tool" hidden>
 <label for="pair-start">First full day in Beijing</label>
 <input id="pair-start" type="date" autocomplete="off">
@@ -271,7 +342,7 @@
 </ol>
 <p>Base cost for two with the car <strong>USD 176 + CNY 80</strong>, or with the guide <strong>USD 260 + CNY 80</strong>. Add travel to the palace, optional galleries, meals, tips and Wall lifts or slides. The tour included the park shuttle. Ask about the car’s shuttle fee.</p>
 </details>
-</section>
+<nav class="vr-exit" aria-label="After Two days"><a href="#vr-index">↑ Guide index</a><a href="#steps">How to book →</a></nav></section>
 <section id="steps">
 <h2>How to book with a foreign passport</h2>
 <ol><li>Start at the <a href="https://intl.dpm.org.cn/visit.html">Palace Museum</a>. Choose <strong>Book Tickets</strong>. Check the address is <strong>bookingticket.dpm.org.cn</strong>. The Palace Museum is the Forbidden City in Beijing.</li>
@@ -282,68 +353,68 @@
 <p><strong>Yes.</strong> Book in English at <a href="https://bookingticket.dpm.org.cn/">bookingticket.dpm.org.cn</a> with your passport. If the address looks different, stop before entering passport details. Go back to the <a href="#steps">Palace Museum booking steps</a> and start again from the museum’s website.</p>
 <p><strong>Seeing a QR code on ticket.dpm.org.cn?</strong> Use the English address above. On a computer, you can also open the language menu beside the search icon, choose <strong>English</strong>, then <strong>Book Tickets</strong>.</p>
 <p><a href="https://english.beijing.gov.cn/12345hotline/faqs/all/202611/t20261125_4957948.html">Beijing’s 12345 service</a> lists foreign credit cards and international bank cards. Check the options offered for your order. Your card may still be declined.</p>
-<p><strong>Can I pay on site?</strong> The city lists on-site payment. The museum sells <a href="#sold-out">no same-day tickets</a>. We could not verify who can pay at the museum. If payment stalls, check <strong>Reservation result</strong> before retrying. No confirmed booking? Ask the museum before travelling. In China, call 400-950-1925 for English help daily 08:00–20:00 Beijing time.</p>
+<p><strong>Can I pay on site?</strong> The city lists on-site payment. The museum sells <a href="#sold-out">no same-day tickets</a>. We could not verify who can pay at the museum.</p>
+<p>If payment stalls, check <strong>Reservation result</strong> before retrying. No confirmed booking? Ask the museum before travelling. In China, call 400-950-1925 for English help daily 08:00–20:00 Beijing time.</p>
 <aside id="sold-out" aria-labelledby="ticket-help">
 <h3 id="ticket-help">Forbidden City tickets sold out?</h3>
-<p><strong>Can foreigners buy tickets at the gate?</strong> The museum sells <a href="https://bookingticket.dpm.org.cn/detail?id=101">no same-day tickets</a>. A foreign passport is not a reservation. Do not rely on a walk-up exception or confuse <a href="#payment">on-site payment</a> with ticket sales. First <a href="#planner">check when your date opens</a> (20:00 Beijing time, seven days ahead). If it has opened, <a href="https://bookingticket.dpm.org.cn/">check another date on the official calendar</a>. We could not verify a waiting list or a fixed time for cancelled tickets to return.</p>
+<p><strong>Can foreigners buy tickets at the gate?</strong> The museum sells <a href="https://bookingticket.dpm.org.cn/detail?id=101">no same-day tickets</a>. A foreign passport is not a reservation. Do not rely on a walk-up exception or confuse <a href="#payment">on-site payment</a> with ticket sales.</p>
+<p>First <a href="#planner">check when your date opens</a> (20:00 Beijing time, seven days ahead). If it has opened, <a href="https://bookingticket.dpm.org.cn/">check another date on the official calendar</a>. We could not verify a waiting list or a fixed time for cancelled tickets to return.</p>
 <p><strong>Wrong day or session?</strong> You cannot change the date, session, visitor or ticket type. Check alternatives before giving up a ticket. Cancelling does not reserve a replacement.</p>
-<p><strong>Need a refund?</strong> For an unused ticket, request it where you booked, before the visit date begins at midnight in Beijing. A same-day refund counts as a no-show. Midnight is the no-show cutoff. We could not verify a final hour for refund requests that day.</p>
+<p><strong>Unused ticket?</strong> Request a refund where you booked before the visit day begins at midnight in Beijing. A same-day refund counts as a no-show. We could not verify the final refund hour.</p>
 <p>Under the <a href="https://www.dpm.org.cn/singles_detail/259831.html">museum’s rules (Chinese)</a>, used tickets cannot be refunded. Three no-shows in 180 days block ticket and exhibition reservations for 60 days starting on the third no-show. Special closures have separate rules.</p>
 </aside>
-</section>
+<nav class="vr-exit" aria-label="After How to book"><a href="#vr-index">↑ Guide index</a><a href="#entry-slot">Which ticket? →</a></nav></section>
 <section id="entry-slot">
 <h2>Can I use a morning ticket after noon?</h2>
-<p><strong>No.</strong> Your passport must be checked at the Meridian Gate by 12:00. Allow time for the walk and security. Reaching the queue by noon does not guarantee entry.</p>
-<p><strong>11:30 at the scanner?</strong> Both sessions allow entry then on a regular opening day. If you might be delayed, choose the afternoon when booking. <strong>12:30?</strong> Only an afternoon ticket works. At the <a href="#fees">last entry of the day</a> you have just one hour before closing.</p>
+<p><strong>No.</strong> Clear the Meridian Gate passport check by noon. Being in line at 12:00 does not guarantee entry. Allow time for the walk and security.</p>
+<div data-reading-graphic="hours" class="vr-clock"><b class="vr-caption">Ticket windows · Beijing time</b><div class="vr-scale"><strong>Morning<br>08:30–12:00</strong><strong>Afternoon<br>11:00–last entry</strong></div><span><b>11:30</b> · Either ticket</span><span><b>12:30</b> · Afternoon only</span></div>
+<p>Choose afternoon if you risk a delay. On regular days, arriving at <a href="#fees">last entry</a> leaves just one hour inside.</p>
 <p class="pal-note"><a href="https://bookingticket.dpm.org.cn/">Check the museum’s session times</a> · <a href="https://www.dpm.org.cn/singles_detail/259831.html">Entry rules (Chinese)</a></p>
 <h3>How much do two adults pay?</h3>
-<p>Two full-price tickets cost <strong>CNY 120 in April–October</strong> or <strong>CNY 80 in November–March</strong>. For both visitors, add CNY 20 for one gallery or CNY 40 for both. With both galleries, that’s <strong>CNY 160 in April–October</strong> or <strong>CNY 120 in November–March</strong>. A tour with a guide is a separate purchase.</p>
+<div class="vr-strips" data-reading-graphic="comparison"><div><strong>Apr–Oct</strong><span>CNY 120 entry · 160 with both galleries</span></div><div><strong>Nov–Mar</strong><span>CNY 80 entry · 120 with both galleries</span></div></div><p>One gallery adds CNY 20 for two adults. Both add CNY 40. Guiding costs extra.</p>
 <p class="pal-note"><a href="#planner">Calculate your group total</a> · <a href="#steps">Book with a passport</a></p>
 <div id="senior-tickets" class="family-answer">
 <h3>Do foreign visitors get the senior discount at the Forbidden City?</h3>
 <p><strong>Yes, from age 60.</strong> On the museum’s English form choose <strong>Senior citizen discounts</strong> for each eligible visitor. Reserve with your passport and bring the same original to the Meridian Gate. A discount still requires a reservation.</p>
 <p>Still 59 when you visit? Budget for a standard ticket. If you turn 60 between booking and entry, check with the museum before buying. Its English notice does not say which date it uses.</p>
-<p><strong>Two seniors with both galleries</strong> would pay CNY 60 in November–March or CNY 80 in April–October at regular rates. Per person, allow CNY 20 in November–March or CNY 30 in April–October for entry plus CNY 5 each for the Treasure Gallery and the Gallery of Clocks.</p>
+<p><strong>Two seniors, both galleries included</strong> · CNY 60 in November–March or 80 in April–October. Per person, entry costs CNY 20 or 30 respectively. Each gallery adds CNY 5.</p>
 <p class="pal-note"><a href="#planner">Calculate the group total ↑</a> · <a href="#steps">Check the official booking steps</a></p>
 <p class="pal-note">International form checked for a visit on 29 December 2026. Senior ticket notes updated <time datetime="2026-12-28T12:44+08:00">28 December 2026 at 12:44 Beijing time</time>.</p>
 </div>
 <div id="family-tickets" class="family-answer">
 <h3>Do foreign children need Forbidden City tickets?</h3>
-<p><strong>Yes. Reserve one ticket per child, even when it costs CNY 0.</strong> Use each visitor’s passport details and bring the original passports. Pick these categories on the museum’s English form.</p>
-<dl>
-<dt>6 and under · Children free admission</dt><dd>Count every child in this row. Entry and both extra galleries are free.</dd>
-<dt>7–17 · Student discounts</dt><dd>CNY 20 in either season, plus CNY 5 per gallery. Bring a student ID or a letter of introduction from the school. Missing proof? Check with the museum before paying.</dd>
-</dl>
-<p>Children under 14 must come with an adult. Each adult can accompany up to three children under 14. Allow a maximum of 10 tickets per order. The museum cannot change the ticket type after issue.</p>
+<p><strong>Yes, even if free.</strong> Enter each passport and bring the originals. Use these options on the English form.</p>
+<div class="vr-strips" data-reading-graphic="comparison"><div><strong>Age 0–6</strong><span><b>Children free admission</b><br>Reserve each child. Entry and both galleries are free.</span></div><div><strong>Age 7–17</strong><span><b>Student discounts</b><br>CNY 20 plus 5 per gallery. Bring a student ID or school introduction letter. Check with the museum if you lack proof.</span></div></div>
+<p><strong>Under 14</strong> · Up to three per accompanying adult. Limit of 10 tickets per order. Ticket types cannot be changed once issued.</p>
 <button id="family-use" class="family-go" type="button" hidden>Work out my family’s tickets ↑</button>
 <p><strong>Four visitors, four tickets.</strong> For 29 December 2026, two full-price adults, a 10-year-old with school ID and a 6-year-old would pay 40 + 40 + 20 + 0 = <strong>CNY 100</strong> for admission. With both galleries, budget CNY 150.</p>
 <p class="pal-note">We checked the international form for that morning. Standard tickets cover ages 18–59. At 18, age alone no longer qualifies you for the student rate. Check the enrolment rules. Check your categories for your date before booking.</p>
 <p><a href="#dinner-family">Taking children on a food walk?</a> A child who enters the palace free may still need a paid tour place.</p>
 </div>
-</section>
+<nav class="vr-exit" aria-label="After Which ticket?"><a href="#vr-index">↑ Guide index</a><a href="#two-hours">Two-hour walk →</a></nav></section>
 <section id="two-hours" aria-labelledby="two-hours-title">
 <h2 id="two-hours-title">Can I see the Forbidden City in two hours?</h2>
-<p>The Palace Museum suggests two routes for a two-hour visit. Budget <strong>two hours inside</strong>, plus time for security, queues and onward travel. Crowds and closures can slow you down.</p>
-<p><strong>Route 1 highlights.</strong> Enter at the Meridian Gate (Wumen). Walk north past the Hall of Supreme Harmony and the Palace of Heavenly Purity. Continue through the Imperial Garden to the north exit (Shenwumen). Follow signs on the day.</p>
+<p>Allow <strong>two hours inside</strong> for either museum route. Add time for queues, security, closures and onward travel.</p>
+<div data-reading-graphic="steps" class="vr-flow"><b class="vr-caption">Route 1 · Walk north</b><ol><li><strong>Meridian Gate</strong>Wumen · Enter from the south</li><li><strong>Hall of Supreme Harmony</strong>Continue along the central axis.</li><li><strong>Palace of Heavenly Purity</strong>Keep heading north.</li><li><strong>Imperial Garden</strong>Follow the day’s exit signs.</li><li><strong>Gate of Divine Might</strong>Shenwumen · North exit</li></ol></div>
 <aside><strong>Need to be back by 16:00 Beijing time?</strong>
 <p>If travel from the north exit plus your safety margin takes 45 minutes, leave by 15:15. Aim to scan your afternoon ticket before 13:15. Use your own travel estimate.</p></aside>
 <p>Working back two hours from <a href="#fees">regular closing time</a> gives 14:30 in November–March or 15:00 in April–October. Both leave zero margin. At last entry only one hour remains.</p>
 <nav class="pal-jump" aria-label="Plan a short visit"><a href="#planner">When to book</a><a href="#gate">Find the entrance</a><a href="https://www.dpm.org.cn/Visit.html#block1">Museum route map (Chinese)</a></nav>
-</section>
+<nav class="vr-exit" aria-label="After Two-hour walk"><a href="#vr-index">↑ Guide index</a><a href="#palace-map">Map &amp; exits →</a></nav></section>
 <section id="palace-map" aria-labelledby="palace-map-heading">
 <h2 id="palace-map-heading">Forbidden City map and gates</h2>
 <p><strong>Enter at the bottom of the map.</strong> The Meridian Gate (Wumen) is the only visitor entrance, on the south side. Leave at the top via Shenwumen (north, for Jingshan Park) or on the right via Donghuamen (east).</p>
 <p><a href="https://intl.dpm.org.cn/visit.html#visit5"><strong>Open the museum’s English route map ↗</strong></a><br>Under <strong>Visitor Trails</strong>, tap <strong>Two-hour Tour</strong> to see the numbered path. Allow extra time for security and queues.</p>
 <p><a href="https://intl.dpm.org.cn/visit.html#fft"><strong>Find gates and facilities ↗</strong></a><br>On the <strong>Service Map</strong>, tap <strong>Entrance</strong> or <strong>Exit</strong> to switch pins. Scroll down the key for Exit. Choose <strong>Lavatories</strong> for toilets.</p>
 <p class="pal-note">Follow signs for closures. <a href="#gate">How to reach Wumen without crossing the square</a></p>
-</section>
+<nav class="vr-exit" aria-label="After Map &amp; exits"><a href="#vr-index">↑ Guide index</a><a href="#gate">Find the gate →</a></nav></section>
 <section id="gate">
 <h2>Do I have to cross Tiananmen Square?</h2>
-<p><strong>No.</strong> You can walk around the square. Everyone enters the palace at the southern <strong>Meridian Gate (Wumen)</strong>.</p>
-<p id="passport-check"><strong>Booked with a passport?</strong> At the Meridian Gate (Wumen), use the <a href="https://english.beijing.gov.cn/12345hotline/faqs/all/202506/t20250620_4117980.html">manual ticket check</a>. Show the original valid passport used for your reservation. Ask staff, “Which line is for passport bookings?” You need a confirmed booking for this line.</p>
-<p><strong>By subway</strong> · Take Line 1 to Tiananmen East or Tiananmen West. Follow local signs and staff directions. <a href="https://www.dpm.org.cn/Visit.html#block5">Museum directions (Chinese-language page)</a></p>
+<p><strong>No.</strong> Walk around the square. Both routes lead to the only visitor entrance, Meridian Gate (Wumen) in the south. Follow local signs and staff.</p><div class="vr-cross" data-reading-graphic="gate"><b class="vr-caption">Around the square · Walking order</b><div><ol><li>From the west</li><li>Nanchang Street</li><li>West moat</li><li>Queyou Gate</li></ol><ol><li>From the east</li><li>Nanchizi Street</li><li>East moat</li><li>Quezuo Gate</li></ol></div><strong>Meridian Gate · Wumen</strong></div>
+<p id="passport-check">At Wumen, show the original passport matching your confirmed reservation at the <a href="https://english.beijing.gov.cn/12345hotline/faqs/all/202506/t20250620_4117980.html">manual ticket check</a>. Ask “Which line is for passport bookings?”</p>
+<p><strong>Line 1</strong> · Tiananmen East or Tiananmen West. <a href="https://www.dpm.org.cn/Visit.html#block5">Museum directions (Chinese)</a></p>
 <div class="pal-paths">
-<div><h3>Palace only</h3><p>Ask station staff, “Which exit takes me to Wumen without crossing the square?”</p><p>From the east, follow Nanchizi Street and the east moat to Quezuo Gate. From the west, follow Nanchang Street and the west moat to Queyou Gate. Continue to Wumen.</p></div>
+<div><h3>Palace only</h3><p>Ask station staff, “Which exit takes me to Wumen without crossing the square?”</p></div>
 <div><h3>Square and palace</h3><p>Check both reservations. Allow time at your assigned square checkpoint. Walk north from Tiananmen Gate through Duanmen to Wumen.</p><p>This one-way passage is normally open Tue–Sun, 08:00–16:00. It closes on Mondays when the museum is shut. Morning ticket? Clear the ticket check by noon.</p></div>
 </div>
 <p><a href="#luggage">Bringing a suitcase?</a> Check it at Duanmen before Wumen security.</p>
@@ -362,7 +433,7 @@ Agree on a pickup exit in advance. North is Shenwumen and east is Donghuamen.
 https://chinatrippages.com/forbidden-city.html#gate</textarea>
 <button type="button" id="select-gate" hidden>Select directions text</button>
 </details>
-</section>
+<nav class="vr-exit" aria-label="After Find the gate"><a href="#vr-index">↑ Guide index</a><a href="#luggage">Bags →</a></nav></section>
 <section id="luggage" aria-labelledby="bag-title">
 <h2 id="bag-title">Can I store a suitcase at the Forbidden City?</h2>
 <p><strong>Yes. Check it before Meridian Gate security.</strong> Suitcases cannot go inside. For free storage and transfer of eligible bags, go to the Visitor Service Center on the <strong>west side of Duanmen Square</strong>. Check your approach with staff before queuing.</p>
@@ -374,37 +445,40 @@ https://chinatrippages.com/forbidden-city.html#gate</textarea>
 <tr><th scope="row">Apr–Oct</th><td>08:30–16:00</td><td>09:30–17:10</td><td><strong>17:00</strong></td></tr>
 </tbody></table>
 <p><strong>Collect before the museum closes that day.</strong> The pickup window runs ten minutes later. Don’t rely on that extra time. Check for early closures.</p>
-<p><strong>Catching a train?</strong> Ask before you check in your bags. “Can you take both bags? Which exit do I use, and when will they be there?” The pickup desk opens at 09:30. There’s no confirmed transfer time for your bags. On a tight schedule, check with your hotel about storage in advance.</p>
+<p><strong>Catching a train?</strong> Ask which exit receives your bags and when. Pickup opens at 09:30. Transfer time is unconfirmed. On a tight schedule, arrange hotel storage in advance.</p>
 <p><strong>Suitcase and backpack?</strong> The rules list suitcases and luggage of 20 inches or more. Ask about smaller packs. Remove food, electronics, valuables and fragile items. Keep your passport with you. Expect a second inspection and a request for contact details.</p>
 <p><strong>Keep your claim slip.</strong> Confirm your pickup point before entering. Outside Shenwumen (north exit), use the east side of the plaza. Outside Donghuamen (east exit), use the north side.</p>
 <p class="pal-note"><a href="https://www.dpm.org.cn/singles_detail/259831.html">Storage rules, section 3</a> · <a href="https://www.dpm.org.cn/singles_detail/259832.html">Prohibited items</a> (Chinese-language pages) · <a href="https://intl.dpm.org.cn/visit.html">Museum hours</a></p>
-</section>
+<nav class="vr-exit" aria-label="After Bags"><a href="#vr-index">↑ Guide index</a><a href="#lunch">Lunch inside →</a></nav></section>
 <section id="lunch">
 <h2>Where can I eat inside the Forbidden City?</h2>
-<p><a href="forbidden-city-lunch.html"><strong>Check how much time you have for lunch</strong></a> before or after entry. At 11:30 with a morning ticket, a 30-minute walk and security check would use every minute before the noon scan deadline. Head straight to the gate.</p>
-<p><strong>Still have rooms to see? Look for lunch inside.</strong> We found no guarantee of re-entry. Treat the exit as final unless staff confirm that your ticket lets you back in, where and when.</p>
-<p>On the <a href="https://intl.dpm.org.cn/visit.html#fft">museum’s Service Map</a>, tap <strong>Food &amp; Drink</strong> beside Coffee, then scroll down. Look for crossed fork and spoon symbols on either side of the three large halls in the middle. A marker alone tells you nothing about today’s menu or hours.</p>
-<p>Show a staff member the map and ask, “Which place is serving a hot meal now? Can I get there without going through an exit? Could you point it out?”</p>
-<p><strong>Still outside?</strong> With a morning ticket, get your ticket scanned by noon. Allow time for security. With an afternoon ticket, you can eat first. Check <a href="#fees">last entry for your season</a> before sitting down.</p>
-<p><strong>Packed lunch or water?</strong> Ask security about your specific items. Food cannot go into luggage storage. No eating or drinking in exhibition halls. The museum lists alcohol as prohibited. See the museum’s Chinese-language pages on <a href="https://www.dpm.org.cn/singles_detail/259831.html">visitor rules</a> and <a href="https://www.dpm.org.cn/singles_detail/259832.html">prohibited items</a>.</p>
-</section>
+<div class="vr-strips" data-reading-graphic="comparison"><div><strong>11:30</strong><span>Morning ticket and 30 minutes to the scanner? Go now. You have no time to spare.</span></div><div><strong>Inside</strong><span>Eat before you exit. Re-entry is uncertain.</span></div></div><p><a href="forbidden-city-lunch.html">Check how much time you have for lunch</a></p>
+<p>Only leave mid-visit if staff confirm when and where you may return.</p>
+<p>On the <a href="https://intl.dpm.org.cn/visit.html#fft">museum’s Service Map</a>, tap <strong>Food &amp; Drink</strong> beside Coffee, then scroll down.</p>
+<p>Look for crossed fork and spoon symbols on either side of the three large halls in the middle. A marker alone tells you nothing about today’s menu or hours.</p>
+<p>Ask staff, “Where can I get hot food now without leaving? Please show me on this map.”</p>
+<p>Morning scan by noon. For afternoon tickets, check <a href="#fees">last entry</a> and leave time for security.</p>
+<p>Ask security about food and water. No food in luggage storage, no eating or drinking in exhibition halls, and no alcohol. Read the <a href="https://www.dpm.org.cn/singles_detail/259831.html">rules</a> and <a href="https://www.dpm.org.cn/singles_detail/259832.html">prohibited items</a> (Chinese).</p>
+<nav class="vr-exit" aria-label="After Lunch inside"><a href="#vr-index">↑ Guide index</a><a href="#after">North exit →</a></nav></section>
 <section id="after">
 <h2>Where next from the north gate?</h2>
 <p>Checked a bag? Go to your <a href="#luggage">agreed pickup point</a> before leaving for the park.</p>
-<p><strong>Jingshan Park is opposite Shenwumen.</strong> Follow the signs to the park’s South Gate. The view back over the Forbidden City from Wanchun Pavilion takes an uphill walk. If you’re ready for a rest, skip the climb and save the <a href="#evening">hutong food walk</a> for another evening.</p>
+<p><strong>Jingshan Park is opposite Shenwumen.</strong> Follow the signs to the park’s South Gate. The view back over the Forbidden City from Wanchun Pavilion takes an uphill walk.</p>
+<p>If you’re ready for a rest, skip the climb and save the <a href="#evening">hutong food walk</a> for another evening.</p>
 <div class="pal-paths">
 <div><h3>Have an e-ticket?</h3><p>Check the date and time in My Ticket on Visiting Beijing Parks. Bring your QR code and original passport. Beijing’s <a href="https://english.beijing.gov.cn/quickguideservices/purchaseparktickets/index.html">online booking guide</a> shows how to book Jingshan with a passport.</p></div>
-<div><h3>Buying at the gate?</h3><p>Don’t count on a walk-up ticket. The <a href="https://english.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261109_4938709.html">park notice for foreign visitors</a> says to reserve by phone at least a day ahead. Call 010 6605 5431 from 09:00 to 16:00 Beijing time. Take the same original ID to the South Gate information desk.</p></div>
+<div><h3>Buying at the gate?</h3><p>Don’t count on a walk-up ticket. The <a href="https://english.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261109_4938709.html">park notice for foreign visitors</a> says to reserve by phone at least a day ahead.</p>
+<p>Call 010 6605 5431 from 09:00 to 16:00 Beijing time. Take the same original ID to the South Gate information desk.</p></div>
 </div>
 <p><strong>Separate park ticket.</strong> Standard adult admission is CNY 2. Some exhibitions raise it to CNY 10. Check your date before you go.</p>
 <p><strong>April–October</strong> · Last entry 20:30, closes 21:00.<br><strong>November–March</strong> · Last entry 19:30, closes 20:00.</p>
-</section>
+<nav class="vr-exit" aria-label="After North exit"><a href="#vr-index">↑ Guide index</a><a href="#guide">Tour or audio? →</a></nav></section>
 <section id="guide">
-<h2>Do I need a guide at the Forbidden City?</h2>
-<p><strong>No. You can explore with your own admission ticket.</strong> If you want a live guide, the Palace Museum lists a one-hour English tour of the Central Axis at <strong>CNY 600 for a group of 1–5</strong>. Check availability with museum staff before counting on a tour. <a href="#ticket-in-hand">Already have a palace ticket?</a></p>
-<p>Prefer to explore independently? On the <a href="https://intl.dpm.org.cn/visit.html">museum’s visitor page</a>, look for the half-day or one-day tour. Keep your passport and entry reservation handy.</p>
+<h2>Do I need a guide at the Forbidden City?</h2><nav class="vr-short" aria-label="Guiding choices"><a href="#audio-guide">Audio guide</a><a href="#english-tour">English tour fees</a></nav>
+<div class="vr-strips" data-reading-graphic="comparison"><div><strong>Solo</strong><span>Your own admission ticket is enough.</span></div><div><strong>Audio</strong><span>Ask at Wumen before scanning.</span></div><div><strong>Guide</strong><span>CNY 600 for 1–5 · One hour in English on the Central Axis.</span></div></div><p>Confirm availability with staff. <a href="#ticket-in-hand">Already have tickets?</a></p>
+<p><a href="https://intl.dpm.org.cn/visit.html">Half-day and full-day museum routes</a> · Keep your passport and reservation handy.</p>
 <h3 id="audio-guide">Where can I rent an audio guide?</h3>
-<p>Ask at the Meridian Gate (Wumen) before scanning your ticket. Already inside? On the museum’s <a href="https://intl.dpm.org.cn/visit.html#fft">Service Map</a>, choose <strong>Audio Guide</strong>. Ask staff which point still rents players. A map pin alone does not tell you whether you can collect one there.</p>
+<p>Ask before entry. Inside, select <strong>Audio Guide</strong> on the <a href="https://intl.dpm.org.cn/visit.html#fft">Service Map</a>. Check with staff which point still rents players.</p>
 <aside><strong>Ask before taking a player</strong><p>“Is English available? What is the rental fee and is there a deposit? Can I return it at the north or east exit? By what time?”</p></aside>
 <p>Confirm the return point before choosing your exit. We could not verify the current player fee or deposit.</p>
 <h3 id="english-tour">What does an English guide cost?</h3>
@@ -417,13 +491,16 @@ https://chinatrippages.com/forbidden-city.html#gate</textarea>
 <tr><th scope="row">2 hours</th><td>1,200</td><td>+240</td></tr>
 <tr><th scope="row">2½ hours</th><td>1,500</td><td>+300</td></tr>
 </tbody></table>
-<p>The one-hour route covers the main halls and Imperial Garden. Six adults would pay CNY 720 for the guide. The <a href="https://www.dpm.org.cn/announce_detail/239321.html">museum’s fee sheet</a> lists longer routes in the second chart, “Guided Tours in English”. Ask where to meet and confirm the fee first.</p>
-<p><strong>For two full-price adults</strong>, budget CNY 680 in November–March or CNY 720 in April–October for standard admission and one hour of English guiding. That’s CNY 600 plus two <a href="#fees">admission tickets</a>. The planner above excludes guiding. The Treasure Gallery and Gallery of Clocks each cost another CNY 10 per adult.</p>
+<p>The one-hour route covers the main halls and Imperial Garden. Six adults would pay CNY 720 for the guide.</p>
+<p>The <a href="https://www.dpm.org.cn/announce_detail/239321.html">museum’s fee sheet</a> lists longer routes in the second chart, “Guided Tours in English”. Ask where to meet and confirm the fee first.</p>
+<p><strong>For two full-price adults</strong>, budget CNY 680 in November–March or CNY 720 in April–October for standard admission and one hour of English guiding.</p>
+<p>That’s CNY 600 plus two <a href="#fees">admission tickets</a>. The planner above excludes guiding. The Treasure Gallery and Gallery of Clocks each cost another CNY 10 per adult.</p>
 <p>Bluetooth headsets come with the guided tour. The museum lists CNY 100 for a lost or damaged headset. Independent audio players are a separate service.</p>
 <h3 id="ticket-in-hand">Can I hire a guide if I already have a Forbidden City ticket?</h3>
-<p><strong>Keep your reservation.</strong> Ask museum staff about a <a href="#english-tour">one-hour English tour</a>. If available, it adds <strong>CNY 600 for your group of 1–5</strong>. Two adults who already paid CNY 80 for January admission would spend CNY 680 in all. You can also explore on your own.</p>
+<p><strong>Keep your reservation.</strong> Ask museum staff about a <a href="#english-tour">one-hour English tour</a>. If available, it adds <strong>CNY 600 for your group of 1–5</strong>.</p>
+<p>Two adults who already paid CNY 80 for January admission would spend CNY 680 in all. You can also explore on your own.</p>
 <p>For an outside guide, get written confirmation before paying. The museum says it has not authorised third parties to resell its tickets.</p>
-<aside><strong>Message to send</strong><p>“I have a [morning/afternoon] ticket for [date]. Can I use it and pay for guiding alone? How will the guide enter? Where do we meet, before or after security? Please list what I’ll still owe on arrival, including any fees for places we skip.”</p></aside>
+<aside><strong>Message to send</strong><p>“I have a [morning/afternoon] ticket for [date]. Can I pay for guiding alone? How will you enter? Where do we meet relative to security? What will I owe, including fees for places we skip?”</p></aside>
 <p>If the operator cannot confirm entry and the remaining fees, skip that offer.</p>
 <details class="pair-example" id="guide-fee-check"><summary>Why a USD 150 guide quote showed USD 222</summary>
 <p>On 27 December 2026 we checked Viator 2042PV_01 for two people at 9 am on 12 January 2027. This was an eight-hour Beijing listing. Both options showed USD 72 in destination fees.</p>
@@ -433,12 +510,12 @@ https://chinatrippages.com/forbidden-city.html#gate</textarea>
 </details>
 <p>Checking a small group instead? Viator 11301P67 listed 2–3 hours and palace admission, with no hotel transport. Only the square option included Tiananmen Square. Ask who reserves access and what happens if the square closes at short notice.</p>
 <p>A long drive back from Mutianyu can leave little time for a fixed palace entry. <a href="#two-days">Plan separate days for the Wall and the palace</a>.</p>
-</section>
+<nav class="vr-exit" aria-label="After Tour or audio?"><a href="#vr-index">↑ Guide index</a><a href="#evening">Dinner out →</a></nav></section>
 <section id="evening" aria-labelledby="evening-title">
 <h2 id="evening-title">Dinner after the Forbidden City?</h2>
 <p>Prefer to sit down? Pick a nearby restaurant. Up for another 2.5 km on foot? Lost Plate runs an English-language hutong food walk. <a href="#dinner-family">Check family prices</a> and <a href="#dinner-diet">dietary limits</a> first.</p>
 <aside><strong>Where do we meet?</strong>
-<p>Lost Plate says <strong>Shichahai station</strong>. Viator’s meeting instructions specify <strong>Exit C</strong>, but its FAQ still names <strong>Lama Temple</strong>. Before booking, ask Lost Plate to confirm the station, exit and time in writing. Match the reply to your voucher and email. If they disagree, resolve it before travelling. The map pin is approximate.</p>
+<p>Lost Plate names <strong>Shichahai</strong>. Viator lists <strong>Exit C</strong> but its FAQ says <strong>Lama Temple</strong>. Get written confirmation of the station, exit and time. Resolve voucher or email differences before travelling. The pin is approximate.</p>
 <p><strong>Leaving the palace at 4:30 pm?</strong> Allow for the trip to the meeting point and early check-in. The Viator example below was checked on 28 December 2026. All times are in Beijing.</p>
 <ul id="dinner-times">
 <li><strong>12 January 2027 at 6:30 pm</strong> leaves 120 minutes before the walk. Viator showed <strong>US$160 for two adults</strong>, with free cancellation <strong>before 6:30 pm on 11 January 2027</strong>. <span data-expired="dinner" hidden>This sample cutoff has passed.</span></li>
@@ -448,7 +525,8 @@ https://chinatrippages.com/forbidden-city.html#gate</textarea>
 <p>Allow about 3½ hours, finishing near Nanluoguxiang. Four food stops cover dinner. Beer and soft drinks are included. Tips are extra. The route is not wheelchair accessible.</p>
 <div id="dinner-family" class="family-answer">
 <h3>Can children join Lost Plate’s Beijing evening food tour?</h3>
-<p><strong>Yes. A 6-year-old needs a paid place.</strong> Use the tour’s age bands even with a free <a href="#family-tickets">museum ticket</a>. This separate walk adds 2.5 km over four food stops. A 6:30 pm start means finishing around 10 pm. Too late? Choose a nearby restaurant.</p>
+<p><strong>Yes. A 6-year-old needs a paid place.</strong> Use the tour’s age bands even with a free <a href="#family-tickets">museum ticket</a>.</p>
+<p>This separate walk adds 2.5 km over four food stops. A 6:30 pm start means finishing around 10 pm. Too late? Choose a nearby restaurant.</p>
 <table>
 <caption>Two adults and children aged 6 and 10 · 12 January 2027, 6:30 pm Beijing time · USD</caption>
 <thead><tr><th scope="col">Source</th><th scope="col">Adults</th><th scope="col">Children</th><th scope="col">Total</th></tr></thead>
@@ -464,27 +542,53 @@ https://chinatrippages.com/forbidden-city.html#gate</textarea>
 </div>
 <h3 id="dinner-diet">Can vegetarians join this Beijing food tour?</h3>
 <p><strong>Yes, on Lost Plate’s Beijing hutong evening walk.</strong> Request vegetarian food for each person who needs it when you book. Some dishes have no direct substitute. All four kitchens also prepare meat.</p>
-<p><strong>Choose a different dinner</strong> if anyone needs vegan or gluten-free food or has a severe food allergy. Lost Plate says this walk cannot accommodate those needs. Viator’s March 2024 FAQ says otherwise about gluten, but its Additional Info agrees with the operator.</p>
+<p>Lost Plate cannot accommodate vegan or gluten-free diets or severe food allergies. Choose another dinner. Viator’s March 2024 FAQ differs on gluten, but its Additional Info agrees with the operator.</p>
 <p>For a mixed group, ask before paying. “One of us is vegetarian. What can they eat at each stop? Do we need to make separate arrangements for anyone?” <a href="#dinner-evidence">Where we checked</a>.</p>
 <p><strong>Separate evening activity.</strong> The walk includes no palace tickets, reservations or museum tour. Recheck your date, price and cancellation terms.</p>
 <p><strong>Before you book</strong> · Confirm the station and exit with Lost Plate. Use the cancellation rules of the seller you choose.</p>
 <p id="evening-disclosure"><strong>Affiliate link.</strong> We may earn a commission if you book through this link.</p>
 <a id="viator-evening" class="pal-primary" href="https://www.viator.com/tours/Beijing/Beijing-Hutong-Walking-Food-and-Beer-Tour/d321-7494P5?pid=P00340547&amp;mcid=42383&amp;medium=link&amp;campaign=bj-fc-evening" rel="sponsored noopener" aria-describedby="evening-disclosure">Check dinner times on Viator ↗</a>
-</section>
+<nav class="vr-exit" aria-label="After Dinner out"><a href="#vr-index">↑ Guide index</a><a href="#sources">Sources →</a></nav></section>
 <section id="sources" class="pal-sources">
 <h2>How we checked</h2>
-<p id="eve-rule"><strong>Friday, 5 February 2027 is Lunar New Year’s Eve.</strong> The <a href="https://intl.dpm.org.cn/visit.html">Palace Museum</a> lists the eve as an exception to regular opening. The <a href="https://www.gov.hk/en/about/abouthk/holiday/2027.htm">2027 calendar</a> places New Year’s Day on 6 February. Check the <a href="https://bookingticket.dpm.org.cn/">museum’s booking calendar</a> for the holiday schedule. We could not verify a separate 2027 notice when we checked on 29 December 2026. <a href="#planner">Back to the ticket planner</a></p>
+<p id="eve-rule"><strong>Lunar New Year’s Eve · 5 February 2027.</strong> The <a href="https://intl.dpm.org.cn/visit.html">museum</a> flags an exception. The <a href="https://www.gov.hk/en/about/abouthk/holiday/2027.htm">calendar</a> puts New Year’s Day on 6 February. No separate 2027 notice verified as of 29 December. Check the <a href="https://bookingticket.dpm.org.cn/">booking calendar</a>. <a href="#planner">Ticket planner</a>.</p>
 <div class="pal-rubric">By <a href="about.html">China Trip Pages</a> · Checked <time datetime="2026-12-26T21:03+08:00">26 December 2026</time> · Jingshan notes updated <time datetime="2026-12-27T01:04+08:00">27 December 2026 at 01:04 Beijing time</time> · Group notes added <time datetime="2026-12-27T01:27+08:00">27 December 2026 at 01:27 Beijing time</time> · English guide fees checked <time datetime="2026-12-27T01:51+08:00">27 December 2026 at 01:51 Beijing time</time> · Lunch notes edited <time datetime="2026-12-27T03:01+08:00">27 December 2026 at 03:01 Beijing time</time> (map and rules checked 27 December 2026) · Two-hour route edited <time datetime="2026-12-27T04:30+08:00">27 December 2026 at 04:30 Beijing time</time> · Two-day plan added <time datetime="2026-12-27T05:34+08:00">27 December 2026 at 05:34 Beijing time</time> · Wall pickup options added <time datetime="2026-12-27T08:53+08:00">27 December 2026 at 08:53 Beijing time</time> · Lunch timing updated <time datetime="2026-12-27T09:33+08:00">27 December 2026 at 09:33 Beijing time</time> · Ticket help updated <time datetime="2026-12-27T11:30+08:00">27 December 2026 at 11:30 Beijing time</time> · Time zones checked <time datetime="2026-12-27T12:24+08:00">27 December 2026 at 12:24 Beijing time</time> · Guide fees checked <time datetime="2026-12-27T13:22+08:00">27 December 2026 at 13:22 Beijing time</time> · Dinner details checked <time datetime="2026-12-27T14:05+08:00">27 December 2026 at 14:05 Beijing time</time> · Passport and payment guidance checked <time datetime="2026-12-27T14:57+08:00">27 December 2026 at 14:57 Beijing time</time> · Family ticket guidance updated <time datetime="2026-12-27T17:36+08:00">27 December 2026 at 17:36 Beijing time</time> · Dinner times compared <time datetime="2026-12-28T09:06+08:00">28 December 2026 at 09:06 Beijing time</time> · Luggage rules checked <time datetime="2026-12-28T11:14+08:00">28 December 2026 at 11:14 Beijing time</time> · Family dinner prices checked <time datetime="2026-12-28T11:46+08:00">28 December 2026 at 11:46 Beijing time</time> · Map links checked <time datetime="2026-12-28T14:13+08:00">28 December 2026 at 14:13 Beijing time</time> · Prices and meeting points updated <time datetime="2026-12-28T15:35+08:00">28 December 2026 at 15:35 Beijing time</time> · Gate directions updated <time datetime="2026-12-28T20:32+08:00">28 December 2026 at 20:32 Beijing time</time> · Visit guide updated <time datetime="2026-12-29T15:35+08:00">29 December 2026 at 15:35 Beijing time</time> · Admission prices and entry times checked <time datetime="2026-12-30T10:23+08:00">30 December 2026 at 10:23 Beijing time</time></div>
 <p>Our 2027 examples use the <a href="https://www.dpm.org.cn/singles_detail/259831.html">Palace Museum booking rules</a>, the <a href="https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst">US clock change rules</a>, <a href="https://www.nist.gov/pml/time-and-frequency-division/local-time-faqs">US time zones</a> and the <a href="https://www.gov.uk/when-do-the-clocks-change">UK clock change calendar</a>. Check the museum calendar for closures and any changes to the schedule.</p>
-<p>On 26 December 2026 we selected 29 December, Afternoon and one standard ticket on the museum’s English form. We stopped at sign-in. No ticket was purchased. The later steps follow the museum’s progress labels. Times are regular schedules. Check for holiday changes, including Lunar New Year’s Eve.</p>
+<p>On 26 December 2026 we selected a standard ticket for the afternoon of 29 December. We stopped at sign-in without buying. Later steps follow the museum’s progress labels. Regular hours can change for holidays.</p>
 <p>On 27 December 2026 we checked both two-hour routes on the Palace Museum map. The highlights above follow Route 1. The 45 minutes in our example is an assumption, not a measured journey.</p>
-<p id="dinner-evidence">On 27 December 2026 we checked <a href="https://lostplate.com/beijing-hutong-evening-food-tour/">Lost Plate’s Beijing evening walk</a> (see the dietary requests FAQ) against Viator 7494P5. Open Additional Info on Viator and show the remaining items to see the gluten restriction. For the station, compare Meeting and Pickup with your voucher. To check your evening, select the date and travelers on Viator. Open Price details and match the start to the cancellation deadline. We did not book or time the journey.</p>
-<p>For Jingshan, we checked Beijing’s <a href="https://english.beijing.gov.cn/specials/centralaxis/sightseeingalongthecentralaxis/202206/t20220602_2728719.html">Central Axis guide</a> and <a href="https://english.beijing.gov.cn/specials/parktours/guidevisitors/jingshanpark/">park routes</a>. The <a href="https://english.beijing.gov.cn/specials/ticketing/parks/202407/t20240719_3753324.html">general ticket page</a> mentions gate sales. The newer visitor notice specifically requires advance reservations for foreign visitors buying on site. We did not test a purchase or call the park.</p>
+<p id="dinner-evidence">We compared <a href="https://lostplate.com/beijing-hutong-evening-food-tour/">Lost Plate</a> with Viator 7494P5 on 27 December 2026. Expand Additional Info for dietary restrictions. Check Meeting and Pickup against your voucher. Match Price details to your date, party and deadline. No booking or timed journey.</p>
+<p>For Jingshan, we checked Beijing’s <a href="https://english.beijing.gov.cn/specials/centralaxis/sightseeingalongthecentralaxis/202206/t20220602_2728719.html">Central Axis guide</a> and <a href="https://english.beijing.gov.cn/specials/parktours/guidevisitors/jingshanpark/">park routes</a>. The <a href="https://english.beijing.gov.cn/specials/ticketing/parks/202407/t20240719_3753324.html">general ticket page</a> mentions gate sales.</p>
+<p>The newer visitor notice specifically requires advance reservations for foreign visitors buying on site. We did not test a purchase or call the park.</p>
 <ul><li><a href="https://bookingticket.dpm.org.cn/">International booking calendar and ticket types</a></li>
 <li><a href="https://www.dpm.org.cn/singles_detail/259831.html">Official booking, access and refund rules (Chinese)</a>, points 1–10</li>
 <li><a href="https://www.dpm.org.cn/Visit.html">Seasonal hours, entry gates and prices (Chinese)</a></li>
 <li><a href="https://intl.dpm.org.cn/visit.html">Museum visitor information in English</a></li></ul>
-</section></div></main>
+<nav class="vr-exit" aria-label="After Sources"><a href="#vr-index">↑ Guide index</a><a href="#two-days">Two days →</a></nav></section></div></main>
 
 <footer class="ct-wrap ct-foot"><span>China Trip Pages</span><span>Independent travel guides to China</span>
-    <nav aria-label="Footer"><a class="" href="index.html">Home</a><a class="" href="phrases.html">Travel questions</a><a class="" href="about.html#photography">Photo credits</a><a class="" href="about.html">About &amp; sources</a></nav></footer></body></html>
+    <nav aria-label="Footer"><a class="" href="index.html">Home</a><a class="" href="phrases.html">Travel questions</a><a class="" href="about.html#photography">Photo credits</a><a class="" href="about.html">About &amp; sources</a></nav></footer><script>
+(function(){
+ const article=document.querySelector('.pal-article');
+ const sections=Array.from(article.children).filter(node=>node.tagName==='SECTION');
+ const menu=document.querySelectorAll('#vr-index .vr-grid a');
+ function show(){
+  let dest=null;
+  try{dest=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){return}
+  const all=dest && dest.id==='vr-all';
+  const chosen=dest && sections.find(section=>section.contains(dest));
+  sections.forEach(section=>section.classList.toggle('vr-away',!all && section!==chosen));
+  menu.forEach(link=>{
+   if(chosen && link.hash==='#'+chosen.id)link.setAttribute('aria-current','location');
+   else link.removeAttribute('aria-current');
+  });
+  if(chosen){
+   for(let parent=dest;parent&&parent!==article;parent=parent.parentElement){
+    if(parent.tagName==='DETAILS')parent.open=true;
+   }
+  }
+ }
+ show();
+ window.addEventListener('hashchange',show);
+ window.addEventListener('pageshow',show);
+})();
+</script></body></html>

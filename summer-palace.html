@@ -28,7 +28,51 @@
 .lake table{width:100%;border-collapse:collapse;margin-bottom:12px;font:500 16px/1.5 var(--sans);text-align:left}.lake td,.lake th{border-bottom:1px solid #c3d3cd;padding:8px 3px}
 @media(max-width:520px){.lake{font-size:16px;line-height:1.48}.lake nav a{font-size:14px;padding:6px 9px}.lake form,.lake .path{padding:13px}.lake .twins{gap:9px}.lake fieldset label{font-size:15px}.lake .twins :is(input,select){padding:4px}.lake table{font-size:14px}.lake .twins input[type=date]{grid-column:span 2}.lake section{padding:22px 0}}
 @media(max-width:440px){.lake .twins label:first-child,.lake .twins label:nth-child(3){grid-column:1/-1}.lake nav a{font-size:13px;padding:6px}.lake nav{gap:5px}.lake .twins{display:flex;flex-wrap:wrap}.lake .twins label{flex:1 1 100%}.lake .twins label:first-child,.lake .twins label:nth-child(3){flex-basis:100%}}
-</style></head>
+</style><style>
+main .vr-caption{display:block;font:700 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.11em;color:#91502c;margin:0 0 14px}
+main .vr-flow{margin:18px 0;padding:20px;background:#f1f4ea;border-radius:12px;color:#183f34}
+main .vr-flow ol{display:grid;gap:0;padding:0;margin:0;list-style:none;counter-reset:legs}
+main .vr-flow li{display:block;position:relative;margin:0;padding:0 0 17px 41px;font:400 15px/1.42 var(--sans);counter-increment:legs}
+main .vr-flow li:last-child{padding-bottom:0}
+main .vr-flow li::before{content:counter(legs);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#185749;color:white;text-align:center;font:700 14px/28px var(--sans);z-index:1}
+main .vr-flow li:not(:last-child)::after{content:"";position:absolute;inset:24px auto -1px 13px;border-left:2px dotted #91a999}
+main .vr-flow li:last-child::before{background:#a84425}
+main .vr-flow strong{display:block;font:700 17px/1.35 var(--sans)}
+main .vr-strips{margin:14px 0 22px;border-radius:12px;overflow:hidden;border:1px solid #c7d8cd;background:#f5f8f5;font:400 15px/1.38 var(--sans)}
+main .vr-strips>.vr-deadline{display:block;padding:12px;color:#fff;background:#174a3d}main .vr-strips>div{display:grid;grid-template-columns:31% 1fr;align-items:stretch}
+main .vr-strips>div+div{border-top:1px solid #c7d8cd}
+main .vr-strips strong{display:flex;align-items:center;background:#e1eee6;padding:12px;color:#134939;font:700 17px/1.2 var(--sans)}
+main .vr-strips span{padding:12px}
+main .vr-strips>div:last-child strong{background:#f7e8d7;color:#89391f}
+main .vr-strips>div:last-child{background:#fffbf3}
+
+ .lake .vr-lake{background:#e1efef;color:#143d43;padding:16px;border-radius:12px;margin:17px 0 6px}
+ .lake .vr-lake a{display:block;text-decoration:none;color:inherit}
+ .lake .vr-lake a+a{padding-top:13px;margin-top:14px;border-top:1px solid #a8c6c7}
+ .lake .vr-lake strong{font:700 17px/1.2 var(--sans);display:flex;justify-content:space-between}
+ .lake .vr-stations{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center;position:relative;font:650 14px/1.15 var(--sans);margin:14px 0 9px}
+ .lake .vr-stations:before{content:"";display:block;position:absolute;top:6px;left:16%;right:16%;height:3px;background:#287165}
+ .lake .vr-stations span{display:block;position:relative}
+ .lake .vr-stations span:before{display:block;content:"";width:9px;height:9px;margin:0 auto 7px;background:white;border-radius:50%;border:3px solid #166151}
+ .lake .vr-stations span:nth-child(2):before{background:#f2c580;border-color:#90432d}
+ .lake .vr-lake small{font:400 14px/1.38 var(--sans);display:block}
+ .lake .vr-lake strong:after{content:"↗";color:#175148}
+ .lake .vr-lake a:hover strong{text-decoration:underline}
+ .lake .lead>p:last-of-type{margin:8px 0 12px;font:400 15px/1.35 var(--sans)}
+ .lake #walks .path li{margin:0 0 10px}
+</style>
+<style>
+@media screen and (max-width:700px){
+
+#main .vr-lake{width:106%;max-width:106%;margin-inline:-3%;border-radius:3px;padding:17px 16px}
+#main .vr-lake .vr-stations{margin-block:15px 12px}
+#main .vr-lake strong{font-size:18px}
+#main .vr-lake small{font-size:15px}
+#main .vr-lake a+a{padding-top:16px}
+
+}
+</style>
+</head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="ct-top ct-wrap">
 <a href="index.html" class="ct-logo"><img src="pages-mark.svg" width="39" height="36" alt="">China Trip Pages</a>
@@ -66,14 +110,16 @@
 <header class="lead">
 <p class="kicker">Beijing &nbsp; / &nbsp; Summer Palace · Yiheyuan</p>
 <h1>Half a day at the Summer Palace</h1>
-<p><strong>Three hours?</strong> Start and finish at East Palace Gate. Follow the lake and turn back after 75 minutes. A basic ticket covers this walk.</p>
-<p><strong>Five hours?</strong> Enter at North Palace Gate, walk past the Marble Boat and leave at East Palace Gate. Neither walk needs a boat.</p>
+<div class="vr-lake" data-reading-graphic="route"><b class="vr-caption">Choose a walk · Stop order</b>
+<a href="#east"><strong>3 hours · Lakeside return</strong><div class="vr-stations"><span>East Gate</span><span>Turn back<br>at 75 min</span><span>East Gate</span></div><small>From Xiyuan station, follow signs for the East Palace Gate. A basic ticket covers the walk.</small></a>
+<a href="#north"><strong>5 hours · Cross the park</strong><div class="vr-stations"><span>North Gate</span><span>Marble Boat</span><span>East Gate</span></div><small>From Beigongmen station, start at the North Palace Gate. Allow for hills. Keep the last hour for your exit.</small></a></div>
+<p>Neither walk needs a boat. Tap a route for directions.</p>
 <nav aria-label="Plan your visit"><a href="#walks">Gate by gate</a><a href="#tickets">Pick a ticket</a><a href="#passport">No WeChat?</a></nav>
 </header>
 <section id="tickets">
 <p class="kicker">Full-price tickets · CNY</p>
 <h2>Is the combined ticket worth it?</h2>
-<p>It costs <strong>30 yuan extra per adult</strong> in either season. Pick separate tickets below that mark. At 30, you break even. Above 30, the pass saves money only if you get to enough sights.</p>
+<p>The combined ticket adds CNY 30 per adult. Below 30 in extras, pay separately. At 30, break even. Above 30, buy combined if you have time.</p>
 <form id="lake-form" hidden autocomplete="off">
 <div class="twins">
 <label>Visit date<input id="lake-date" type="date" required></label>
@@ -91,13 +137,13 @@
 <div class="bar"><a id="lake-route" href="#east">See the route</a><button type="reset">Reset</button></div>
 <small>Starts with tomorrow in Beijing. The date and choices stay here. No live availability or reservations.</small>
 </form>
-<p>For example, the museum and the tower add up to 30. Buy separately if you might skip the climb. The four extras together cost 45, so a visitor who sees all four saves 15. Allow more than a short lakeside visit for that plan.</p>
+<p>Museum + tower = CNY 30. If you might skip the climb, pay separately. All four extras cost CNY 45 separately, so the combined ticket saves CNY 15 if you visit them all.</p>
 <p class="note">On Mondays the four paid sights normally close, with holiday exceptions. The main park has its own hours. Check the day’s notices before paying.</p>
 </section>
 <section id="walks">
 <p class="kicker">Two walks · Beijing subway Line 4</p>
 <h2>Which gate should I use?</h2>
-<p>Set your timer when you enter. These are our time budgets inside the gates. Add the subway ride, the walk from the station and any time in line separately.</p>
+<p>Start timing at entry. Add subway, approach and queue time separately.</p>
 <div class="path" id="east">
 <h3>3 hours · East to East</h3>
 <p><strong>Xiyuan station → East Palace Gate</strong></p>
@@ -106,30 +152,30 @@
 <li>Continue past the Hall of Jade Ripples and Yiyun Hall to the Hall of Happiness and Longevity. Join the Long Corridor by Kunming Lake.</li>
 <li><strong>At 75 minutes, turn back</strong> even if you have yet to reach the corridor. Retrace your route to East Palace Gate and Xiyuan. That leaves 75 minutes back plus 30 for delays.</li>
 </ol>
-<p>For a slower pace, stay on the east side. Skip the hillside tower and any ticket line that eats into your return time.</p>
+<p>For a gentler walk, skip the hillside tower and any long queues.</p>
 </div>
 <div class="path" id="north">
 <h3>5 hours · North to East</h3>
 <p><strong>Beigongmen station → North Palace Gate</strong></p>
 <ol>
-<li>Follow signs for Suzhou Street. Choose whether to pay to enter. Continue on the Main Road for Emperor past the Gate Tower of Cloud Retaining Eaves toward the Marble Boat, a lakeside landmark.</li>
-<li>Take the Long Corridor east to the Gate that Dispels the Clouds. <strong>Check your time at two hours.</strong> If you are still near the north entrance, turn back to Beigongmen. If already by the lake and behind schedule, skip extra stops and follow exit signs.</li>
-<li>Continue east past the Hall of Happiness and Longevity, Yiyun Hall and the Hall of Jade Ripples. Pass the Garden of Virtue and Harmony and the Hall of Benevolence and Longevity to reach East Palace Gate. Leave via Xiyuan station.</li>
+<li>Pass Suzhou Street (extra to enter). Follow the Main Road for Emperor past the Gate Tower of Cloud Retaining Eaves towards the Marble Boat on the lake.</li>
+<li>Follow the Long Corridor east to the Gate that Dispels the Clouds. <strong>At two hours</strong>, turn back to Beigongmen if still near the north entrance. At the lake but behind? Skip detours and follow exit signs.</li>
+<li>Pass the Hall of Happiness and Longevity, Yiyun Hall, Hall of Jade Ripples, Garden of Virtue and Harmony and Hall of Benevolence and Longevity. Exit at East Palace Gate for Xiyuan.</li>
 </ol>
-<p>Keep the final hour for your exit. For the tower or museum, check the detour on the park map first and drop another stop. The northern approach has hills. Ask staff for an easier route if steps are a problem.</p>
+<p>Save an hour to exit. Swap a stop for the tower or museum. The north approach is hilly. Ask staff about step-free alternatives.</p>
 </div>
-<p>We joined the city’s two suggested routes at the Gate that Dispels the Clouds, following the eastern stretch in reverse. Follow signs and staff if a path is closed or one-way. These are planning estimates, without a timed field walk.</p>
+<p>We linked two city routes at the Gate that Dispels the Clouds, reversing the eastern stretch. Times are estimates. Follow signs and staff directions.</p>
 <p class="note"><strong>Winter boat check.</strong> The park suspended boat services, including ferries, from 2 November 2026. Check for a new operating notice before planning a crossing.</p>
 </section>
 <section id="passport">
 <p class="kicker">Buying tickets</p>
 <h2>Can I buy at the north gate without WeChat?</h2>
-<p>The city describes staffed service windows at park entrances. It does not confirm a window at every gate every day. <strong>Check North Palace Gate before taking Line 4 to Beigongmen.</strong></p>
+<p>Staffed windows vary. <strong>Confirm North Palace Gate before taking Line 4 to Beigongmen.</strong></p>
 <p>Call <a href="tel:+861062881144">+86 10 6288 1144</a> for English help, 08:30–17:00 Beijing time. Try this question.</p>
 <blockquote>“Can I buy an entrance ticket at North Palace Gate on my date with a foreign passport and no Chinese phone number? What time does the window open?”</blockquote>
-<p>If that window is unavailable, ask about East Palace Gate and switch to the shorter walk if confirmed. Bring your original passport. Ask for the integrated service window. The city lists cash in yuan, Visa, Mastercard and BEIJING PASS. Same-day stock and card acceptance can vary.</p>
-<p>The city’s instructions for the official Changyou Gongyuan WeChat channel involve a mainland mobile number for real-name registration. If you cannot complete that step, confirm the counter option before travelling.</p>
-<p><strong>Age 60 or over?</strong> Foreign visitors can show a passport at the entry check for free basic admission without advance purchase. Children aged six or younger or up to 1.2 m tall also qualify for free park entry. Ask about the four extras separately. Leave visitors with concessions out of the full-price calculator.</p>
+<p>Otherwise confirm East Palace Gate and take the shorter walk. Bring your original passport to the integrated service window. The city lists yuan, Visa, Mastercard and BEIJING PASS. Stock and card acceptance vary.</p>
+<p>Changyou Gongyuan on WeChat uses a mainland mobile number for registration. Without one, confirm a ticket window first.</p>
+<p><strong>Free basic entry</strong> · Foreign visitors aged 60+ can show their passport without prebooking. Children six or younger or up to 1.2 m also qualify. Check extras separately. Exclude concessions from the calculator.</p>
 </section>
 <section id="hours">
 <p class="kicker">Beijing time · Regular schedule</p>
@@ -137,8 +183,8 @@
 <table><thead><tr><th>Season</th><th>Main park</th><th>Paid sights</th></tr></thead>
 <tbody><tr><th>Apr–Oct</th><td>06:00–20:00<br>Last in 19:00</td><td>08:00–18:00<br>Last in 17:30</td></tr>
 <tr><th>Nov–Mar</th><td>06:30–19:00<br>Last in 18:00</td><td>08:30–17:00<br>Last in 16:30</td></tr></tbody></table>
-<p>The four paid sights normally close on Mondays except on certain holidays. The park’s English page lists 06:00 for the paid sights in peak season. Its Chinese guide says 08:00. Plan around the later time and confirm before an early visit.</p>
-<p>Full-price entry / combined ticket per adult is <strong>CNY 30 / 60</strong> from April through October and <strong>CNY 20 / 50</strong> from November through March. Combined entry includes the park plus the Garden of Virtue and Harmony (5), Tower of Buddhist Incense (10), Suzhou Street (10) and Summer Palace Museum (20).</p>
+<p>The four paid sights usually close on Mondays except certain holidays. Peak-season opening times disagree. The English page says 06:00 and the Chinese guide says 08:00. Plan for 08:00 and check before going early.</p>
+<div class="vr-strips" data-reading-graphic="comparison"><div><strong>Apr–Oct</strong><span>CNY 30 entry · 60 combined</span></div><div><strong>Nov–Mar</strong><span>CNY 20 entry · 50 combined</span></div></div><p>Full-price adults · The combined ticket includes the park and four sights. Separately, the Garden of Virtue and Harmony costs CNY 5, the Tower of Buddhist Incense 10, Suzhou Street 10 and the Summer Palace Museum 20.</p>
 </section>
 <section id="sources">
 <h2>Check before you go</h2>

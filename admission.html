@@ -30,7 +30,41 @@
 .ct-sheet :is(.bj-steps a,.bj-advice a):focus-visible{outline:3px solid #a24a2a;outline-offset:3px}
 .ct-sheet :is(#cost,#wall-budget,#wall-time,#coach-stop,#covered-rides,#shuttle-rules){scroll-margin-top:90px}
 
-</style></head>
+</style><style>
+main figure.vr-photo{display:block;width:100%;margin:18px 0;padding:0;border:0;max-width:100%}
+main figure.vr-photo img{display:block;width:100%;height:auto;object-fit:contain;border-radius:10px;max-height:none}
+main figure.vr-photo>a{display:block;padding:0;margin:0}
+main figure.vr-photo figcaption{display:block;font:400 14px/1.45 var(--sans);margin:8px 0 4px;color:#455850}
+main figure.vr-photo a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:900px){main figure.vr-photo{width:min(100%,580px);margin:28px auto}}
+
+main .vr-caption{display:block;font:700 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.11em;color:#91502c;margin:0 0 14px}
+main .vr-flow{margin:18px 0;padding:20px;background:#f1f4ea;border-radius:12px;color:#183f34}
+main .vr-flow ol{display:grid;gap:0;padding:0;margin:0;list-style:none;counter-reset:legs}
+main .vr-flow li{display:block;position:relative;margin:0;padding:0 0 17px 41px;font:400 15px/1.42 var(--sans);counter-increment:legs}
+main .vr-flow li:last-child{padding-bottom:0}
+main .vr-flow li::before{content:counter(legs);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#185749;color:white;text-align:center;font:700 14px/28px var(--sans);z-index:1}
+main .vr-flow li:not(:last-child)::after{content:"";position:absolute;inset:24px auto -1px 13px;border-left:2px dotted #91a999}
+main .vr-flow li:last-child::before{background:#a84425}
+main .vr-flow strong{display:block;font:700 17px/1.35 var(--sans)}
+main .vr-strips{margin:14px 0 22px;border-radius:12px;overflow:hidden;border:1px solid #c7d8cd;background:#f5f8f5;font:400 15px/1.38 var(--sans)}
+main .vr-strips>.vr-deadline{display:block;padding:12px;color:#fff;background:#174a3d}main .vr-strips>div{display:grid;grid-template-columns:31% 1fr;align-items:stretch}
+main .vr-strips>div+div{border-top:1px solid #c7d8cd}
+main .vr-strips strong{display:flex;align-items:center;background:#e1eee6;padding:12px;color:#134939;font:700 17px/1.2 var(--sans)}
+main .vr-strips span{padding:12px}
+main .vr-strips>div:last-child strong{background:#f7e8d7;color:#89391f}
+main .vr-strips>div:last-child{background:#fffbf3}
+</style>
+<style>
+@media screen and (max-width:700px){
+
+#main .ct-sheet>.vr-photo:first-of-type img{width:106%;max-width:106%;margin-inline:-3%;border-radius:3px;height:auto}
+#main .vr-strips>div>*{padding-block:8px}
+#main .ct-sheet>.bj-advice{margin-block:8px}
+
+}
+</style>
+</head>
 <body class="ct-admission"><a class="skip" href="#main">Skip to content</a>
 <header class="ct-top ct-wrap">
 <a href="index.html" class="ct-logo"><img src="pages-mark.svg" width="39" height="36" alt="">China Trip Pages</a>
@@ -67,9 +101,11 @@
     <div class="ct-spread">
       <article class="ct-sheet">
         <div class="ct-kicker"><svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v3m0 3v2m0 3v3"/></svg> Mutianyu &nbsp;/&nbsp; Beijing</div>
-        <h1>Mutianyu tickets</h1><p class="ct-answer">Bring each original passport. For a regular adult, choose <b>Ordinary tickets</b> at <strong>CNY 40</strong>. Add CNY 15 for the return shuttle and CNY 140 for the return cable car to Tower 14. Total <b>CNY 195</b>.</p>
+        <h1>Mutianyu tickets</h1><p class="ct-answer">Tower 14 by cable car · One full-price adult. Bring each traveller’s original passport.</p><div class="vr-strips" data-reading-graphic="comparison"><div><strong>CNY 40</strong><span>Ordinary tickets · admission</span></div><div><strong>+ 15</strong><span>Return park shuttle</span></div><div><strong>+ 140</strong><span>Return cable car to Tower 14</span></div><div><strong>= 195</strong><span>CNY per adult with both rides</span></div></div>
         <nav class="bj-steps" aria-label="Check before buying"><a href="#cost">Calculate tickets ↓</a><a href="#ride-refunds">Refund rules ↓</a></nav>
-<p class="bj-advice"><b>Booked a tour?</b> If entry is included, skip the second ticket. <a href="#cost">Subtract what’s covered</a> before buying rides.</p>
+<p class="bj-advice"><b>Booked a tour?</b> If entry is included, skip the second ticket. <a href="#cost">Subtract what’s covered</a> before buying rides.</p><figure class="vr-photo"><a href="mutianyu-cable.jpg"><img alt="Red enclosed cable cars numbered 14 and 22 above the trees at Mutianyu." height="640" loading="lazy" src="mutianyu-cable.jpg" width="960"/></a>
+<figcaption>The numbers 14 and 22 identify the cabins. They are not watchtower numbers. Archive photo by <a href="https://commons.wikimedia.org/wiki/File:Mutianyu_Cable_Car_(20190915122641).jpg">N509FZ</a>, 15 September 2019. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption>
+</figure>
 <div class="visit-card" id="visit" role="region" aria-label="Check a visit date">
 <div id="visit-tools" hidden>
 <div class="visit-line"><label for="park-day">Visit date</label><span id="visit-clock"></span></div>
@@ -110,14 +146,16 @@
 <p>Allow extra time for the queue. The park lists up to 20 minutes between departures in low season. In peak season buses run according to demand. <a href="getting-there.html#costs">Compare the full trip from Beijing</a>.</p>
 <p class="ct-footnote"><a href="https://en.mutianyugreatwall.com/reservation-center/tickets">Park booking form</a> · Choose Ferry Ticket, then Booking information. We checked the Chinese ride details on 28 Dec 2026.</p>
 </section><section id="ride-refunds"><h2>Can I get a refund?</h2>
-    <p>On the park form, open <strong>Booking information</strong> for the <strong>Ferry Ticket</strong> or the <strong>round-trip cable car</strong>. For these two direct purchases the Chinese terms allow a full refund request if unused. After partial use, the park deducts the value used. Do not assume a half refund.</p>
+    <p>Open <strong>Booking information</strong> for the Ferry Ticket or return cable car. Both direct purchases allow full refund requests if unused. After partial use, the park deducts the value used. A half refund is uncertain.</p>
     <p>The shuttle is valid only on the booked day. Check any change or refund terms separately for admission, special events and reseller bookings. We checked both ride policies on 28 Dec 2026.</p></section><section id="postcard"><h2>Why is there a CNY 200 option?</h2>
-<p>The adult park package we checked includes a postcard. For a regular adult, CNY 40 admission + 15 shuttle + 140 return cable car comes to <strong>CNY 195</strong>. Choose the three separate items if you don’t want the postcard. For two adults the difference is CNY 10.</p>
-<p>The park listed CNY 100 one way or CNY 140 return for the enclosed cable car. Take it from the North Ticket Gate and come back from Tower 14. The ticket cannot be used for the chairlift or slide at Tower 6. <a href="tower-map.html">Check the two routes</a>.</p>
+<p>The CNY 200 package includes a postcard. Without it, choose separate admission (40), return shuttle (15) and return cable car (140). Total <strong>CNY 195</strong> each. Two adults save CNY 10.</p>
+<p>The park listed CNY 100 one way or CNY 140 return for the enclosed cable car. Take it from the North Ticket Gate and come back from Tower 14.</p>
+<p>The ticket cannot be used for the chairlift or slide at Tower 6. <a href="tower-map.html">Check the two routes</a>.</p>
 <p class="ct-footnote">Checked 26 Dec 2026 on the <a href="https://en.mutianyugreatwall.com/reservation-center/tickets">park booking form</a>. Choose Cable car ticket, then Booking information. Check your date before buying.</p></section><section><h2>On the booking form</h2><p>The park lists a 30-day booking window for ordinary adult admission. Use one passport per traveller, with one admission ticket per passport per day. Check the calendar for actual slots.</p><p>Scroll past the photos to <b>Book online</b>. Choose your date and a time slot. Check admission and cable car availability separately. A number on the calendar does not confirm that the gate is open.</p><ol><li>The first offer may include a postcard. For regular entry, pick <b>Ordinary tickets</b> and the adult general admission option (CNY 40).</li><li>Add <b>Ferry Ticket</b> for the park shuttle (CNY 15). This covers travel inside the park only.</li><li>For Tower 14, choose <b>Cable car ticket</b> and the two-way option (CNY 140). Look for CNY 195 per adult with all three items.</li></ol><p>Recheck each quantity, the total and your passport details. Save the confirmation. <a class="" href="mutianyu-tickets.html#booking-help">Paid but no ticket?</a></p></section><p class="visit-rule">Conflicting hours? The booking banner can differ from the <a href="https://en.mutianyugreatwall.com/">seasonal schedule</a>. If it says “Closed” or no time is available, confirm with the park before travelling. A blank calendar may still be loading.</p><section class="ct-alert" id="sunrise">
     <h2>Sunrise · 1 Jan 2027</h2>
     <p>For 1 January 2027, the park listed <b>CNY 200</b> for entry, the shuttle and the return cable car. The <b>CNY 138</b> gift set alone gives no entry. The <b>CNY 308</b> bundle adds the gift set to the sunrise ticket.</p>
-    <p>Trip.com lists special packages for entry before 07:30 and standard admission after 08:00. It does not clarify 07:30–08:00. Confirm the entry slot and refund terms for your exact package before arranging a ride. Notices checked 28 Dec 2026. <a class="" href="about.html#sunrise-source">Read both notices</a>.</p></section><section><h2>At the gate</h2><p>Bring each original passport. For an official passport booking, show it at the designated gate. Use the North Ticket Gate for the enclosed cable car. A reseller may require voucher exchange first.</p></section>
+    <p>Trip.com lists special packages for entry before 07:30 and standard admission after 08:00. It does not clarify 07:30–08:00.</p>
+<p>Confirm the entry slot and refund terms for your exact package before arranging a ride. Notices checked 28 Dec 2026. <a class="" href="about.html#sunrise-source">Read both notices</a>.</p></section><section><h2>At the gate</h2><p>Bring each original passport. For an official passport booking, show it at the designated gate. Use the North Ticket Gate for the enclosed cable car. A reseller may require voucher exchange first.</p></section>
         <div class="ct-readon"><a class="" href="mutianyu-tickets.html#book-with-passport">Booking steps &amp; gate checks</a><a class="" href="mutianyu-tickets.html">Full guide</a></div>
         <a class="ct-next" href="tower-walk.html"><span>Next guide<strong>Which way up?</strong></span><svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a>
       </article>

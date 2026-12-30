@@ -19,6 +19,18 @@
 <script defer="" src="issue.js?v=008353f26a8e"></script>
 <link href="pages.css?v=58988e0492d1" rel="stylesheet"/><script defer="" src="pages.js?v=ea08f18f4d45"></script><link rel="stylesheet" href="readings.css?v=22b5dfb41e92">
 <link rel="stylesheet" href="destinations.css?v=dbef7b8e6821">
+<style>
+
+#main .route-line{background:#e4f1eb;color:#103e37;border-radius:10px;padding:12px 10px;margin:12px 0;font:500 15px/1.4 var(--sans,sans-serif)}
+#main .route-line>strong{display:block;font-size:15px;margin-left:4px}
+#main .route-line>div{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;text-align:center;margin:10px 0 4px;isolation:isolate}
+#main .route-line span{display:block;position:relative;min-width:0;font:650 14px/1.24 var(--sans,sans-serif);padding:0 3px}
+#main .route-line span:before{content:"";display:block;margin:0 auto 7px;width:10px;height:10px;border:3px solid #1a5f50;background:white;border-radius:50%;box-sizing:content-box}
+#main .route-line span:nth-child(2):before{background:#ffc583;border-color:#963e1b}
+#main .route-line span:not(:last-child):after{content:"";position:absolute;left:50%;top:7px;width:100%;height:3px;background:#1a5f50;z-index:-1}
+#main .route-line small{display:block;margin:9px 5px 0;font:400 14px/1.4 var(--sans,sans-serif)}
+
+</style>
 </head>
 <body class="ct-lunch"><a class="skip" href="#main">Skip to content</a>
 <header class="ct-top ct-wrap">
@@ -56,8 +68,8 @@
     <div class="ct-spread">
       <article class="ct-sheet">
         <div class="ct-kicker"><svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 3v7a3 3 0 0 0 6 0V3M8 3v18m10 0V3c-2 1-3 4-3 10h3"/></svg> Mutianyu &nbsp;/&nbsp; Beijing</div>
-        <h1>Lunch at Mutianyu</h1><p class="ct-answer">Eat at the foot of the wall. Buy water and a snack before climbing. If your coach is due soon, find the return bay before ordering.</p>
-        <div class="ct-actions"><a class="ct-btn" href="lunch.html#meal-time">Do I have time to eat?</a></div><section><h2>Near the lifts at noon</h2><p>Ask for Yisonglou before taking the shuttle down. The <a class="" href="mutianyu-food.html#buffet-lunch">park listing</a> showed a first-floor buffet from 11:30 to 14:30 for CNY 68 per person. Check walk-in availability and the side of the checkpoint before exiting.</p></section><section><h2>After 14:30</h2><p>Back near the visitor centre, try Xian Lao Man for dumplings on the shopping street. Check the last order and kitchen wait. If time is tight, keep your snack for the ride.</p></section><section id="meal-time" class="ct-deadline"><h2>Do I have time to eat?</h2>
+        <h1>Lunch at Mutianyu</h1><p class="ct-answer">Eat at the foot of the wall. Take water and a snack up with you. If your coach is due soon, find the return bay before ordering.</p>
+        <div class="ct-actions"><a class="ct-btn" href="lunch.html#meal-time">Do I have time to eat?</a></div><div class="route-line" data-reading-graphic="route"><strong>Yisonglou · listed lunch hours</strong><div><span>11:30</span><span>Buffet</span><span>14:30</span></div><small>Check walk-in availability on the day.</small></div><section><h2>Before the shuttle down</h2><p>Ask for Yisonglou near the lifts. The <a class="" href="mutianyu-food.html#buffet-lunch">park listing</a> showed CNY 68 per person on the first floor. Ask which side of the checkpoint it is on before you exit.</p></section><section><h2>After 14:30</h2><p>Back near the visitor centre, try Xian Lao Man for dumplings on the shopping street. Check the last order and kitchen wait. If time is tight, keep your snack for the ride.</p></section><section id="meal-time" class="ct-deadline"><h2>Do I have time to eat?</h2>
     <p>Include the wait for food, eating, getting back to your bay and a buffer. Count the shuttle once.</p>
     <div id="ct-clock" hidden>
     <label>Meet at the bay <small>Beijing time, same day</small><input id="ct-meet" type="time"></label>

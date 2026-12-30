@@ -64,7 +64,40 @@ html.group-clash #three-adults:is(:target,.chosen-group) .group-quote,html.group
 .ct-sheet :is(.bj-steps a,.bj-advice a):focus-visible{outline:3px solid #a24a2a;outline-offset:3px}
 .ct-sheet :is(#cost,#wall-budget,#wall-time,#coach-stop,#covered-rides,#shuttle-rules){scroll-margin-top:90px}
 
-</style></head>
+</style><style>
+main figure.vr-photo{display:block;width:100%;margin:18px 0;padding:0;border:0;max-width:100%}
+main figure.vr-photo img{display:block;width:100%;height:auto;object-fit:contain;border-radius:10px;max-height:none}
+main figure.vr-photo>a{display:block;padding:0;margin:0}
+main figure.vr-photo figcaption{display:block;font:400 14px/1.45 var(--sans);margin:8px 0 4px;color:#455850}
+main figure.vr-photo a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:900px){main figure.vr-photo{width:min(100%,580px);margin:28px auto}}
+
+main .vr-caption{display:block;font:700 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.11em;color:#91502c;margin:0 0 14px}
+main .vr-flow{margin:18px 0;padding:20px;background:#f1f4ea;border-radius:12px;color:#183f34}
+main .vr-flow ol{display:grid;gap:0;padding:0;margin:0;list-style:none;counter-reset:legs}
+main .vr-flow li{display:block;position:relative;margin:0;padding:0 0 17px 41px;font:400 15px/1.42 var(--sans);counter-increment:legs}
+main .vr-flow li:last-child{padding-bottom:0}
+main .vr-flow li::before{content:counter(legs);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#185749;color:white;text-align:center;font:700 14px/28px var(--sans);z-index:1}
+main .vr-flow li:not(:last-child)::after{content:"";position:absolute;inset:24px auto -1px 13px;border-left:2px dotted #91a999}
+main .vr-flow li:last-child::before{background:#a84425}
+main .vr-flow strong{display:block;font:700 17px/1.35 var(--sans)}
+main .vr-strips{margin:14px 0 22px;border-radius:12px;overflow:hidden;border:1px solid #c7d8cd;background:#f5f8f5;font:400 15px/1.38 var(--sans)}
+main .vr-strips>.vr-deadline{display:block;padding:12px;color:#fff;background:#174a3d}main .vr-strips>div{display:grid;grid-template-columns:31% 1fr;align-items:stretch}
+main .vr-strips>div+div{border-top:1px solid #c7d8cd}
+main .vr-strips strong{display:flex;align-items:center;background:#e1eee6;padding:12px;color:#134939;font:700 17px/1.2 var(--sans)}
+main .vr-strips span{padding:12px}
+main .vr-strips>div:last-child strong{background:#f7e8d7;color:#89391f}
+main .vr-strips>div:last-child{background:#fffbf3}
+</style>
+<style>
+
+#booking i.quote-scale{display:block;width:100%;height:8px;margin:5px 0;border-radius:4px;background:#155445}
+#booking i.quote-scale.driver{background:linear-gradient(90deg,#a94820 67.6923%,#e2e6df 67.6923%)}
+@media screen and (max-width:700px){
+#booking .ct-side-price{padding-top:9px}#main .ct-sheet>.ct-answer{margin-bottom:7px}
+}
+</style>
+</head>
 <body class="ct-compare"><a class="skip" href="#main">Skip to content</a>
 <header class="ct-top ct-wrap">
 <a href="index.html" class="ct-logo"><img src="pages-mark.svg" width="39" height="36" alt="">China Trip Pages</a>
@@ -121,9 +154,9 @@ html.group-clash #three-adults:is(:target,.chosen-group) .group-quote,html.group
       <div class="ct-stamp"><strong>11 Jan 2027 · 2 adults · 07:00</strong>
       <small>Beijing time · USD · Viator · Checked 28 Dec 2026</small><span data-expired="wall" hidden>Past refund deadline · Check a new date</span></div>
       <div class="ct-prices">
-      <div class="ct-side-price"><h2>Private car</h2><b>$176</b>
+      <div class="ct-side-price"><h2>Private car</h2><b>$176</b><i class="quote-scale driver" aria-hidden="true" data-reading-graphic="price-bar"></i>
           <span>6–8 h total</span><span>English-speaking driver, no guide.</span><span>VIP pass. Check shuttle fee.</span></div>
-      <div class="ct-side-price"><h2>Guided tour</h2><b>$260</b>
+      <div class="ct-side-price"><h2>Guided tour</h2><b>$260</b><i class="quote-scale guided" aria-hidden="true" data-reading-graphic="price-bar"></i>
           <span>5–8 h total</span><span>Licensed English-speaking guide.</span><span>Park shuttle included.</span></div>
       </div>
       <div class="ct-low"><b>$160 without a guide</b> · Limited English.</div>
@@ -134,22 +167,25 @@ html.group-clash #three-adults:is(:target,.chosen-group) .group-quote,html.group
         <p class="ct-footnote">Affiliate links. We may earn a commission if you book on Viator.</p>
         <a id="viator-driver" href="https://www.viator.com/tours/Beijing/Mutianyu-Great-Wall-Private-Car-with-English-Speaking-driver/d321-74275P2?pid=P00340547&amp;mcid=42383&amp;medium=link&amp;campaign=bj-mty-driver" target="_blank" rel="sponsored noopener"><span>Check car</span><span class="ct-leave" aria-hidden="true">↗</span></a><a id="viator-guide" href="https://www.viator.com/tours/Beijing/Private-Day-Tour-to-Mutianyu-Great-Wall/d321-74850P2?pid=P00340547&amp;mcid=42383&amp;medium=link&amp;campaign=bj-mty-guide" target="_blank" rel="sponsored noopener"><span>Check tour</span><span class="ct-leave" aria-hidden="true">↗</span></a>
         <p class="ct-warning">Select <b>Beijing Hotel Departure</b> or <b>Private Day Tour</b> with a guide. Set your party first. The car reset to 06:00 when we changed numbers. Check the cutoff under Refunds.</p>
-      </div></div>
+      </div></div><figure class="vr-photo"><a href="mutianyu-wall.jpg"><img alt="A watchtower above a steep stretch of wall on the wooded slopes of Mutianyu." height="720" loading="lazy" src="mutianyu-wall.jpg" width="960"/></a>
+<figcaption>The climb to a watchtower at Mutianyu. The tower number is unknown. Archive photo by <a href="https://commons.wikimedia.org/wiki/File:Great_wall_of_china-mutianyu_4.JPG">Ahazan</a>, 4 September 2004. Public domain.</figcaption>
+</figure>
       <section id="extras"><h2>What would two adults spend?</h2>
-      <p>For an English-speaking driver and a self-guided walk, the car was $176. For a licensed guide and an included park shuttle, the tour was $260. Both prices covered Wall admission. The USD 84 difference covers the whole change of package.</p>
-      <p><b>Going to Tower 14?</b> A return cable car adds CNY 140 each. For two, budget <b>USD 176 + CNY 280</b> by car or <b>USD 260 + CNY 280</b> with a guide. Confirm the car’s shuttle fee separately. Meals and tips are extra.</p>
+      <p>Both trips include admission. The USD 84 gap covers the whole package difference, including the guide and confirmed shuttle on the tour.</p>
+      <p><b>Tower 14</b> · Return cable car costs CNY 140 each. Budget <b>USD 176 + CNY 280</b> by car or <b>USD 260 + CNY 280</b> with a guide. Check the car’s shuttle fee. Meals and tips extra.</p>
       <p class="ct-cite"><a href="admission.html#cost">Park fares checked 28 Dec 2026</a> · <a href="about.html#price-check">Earlier price checks</a></p>
-      <p>Want more time on the wall? Ask for the meeting point and departure time before you pay. Two park shuttle rides take about 12–14 minutes in motion. Add queues, lift rides and walking time. An hour off the wall leaves at most two hours on it. <a href="admission.html#shuttle-rules">Check the shuttle timings</a>.</p>
+      <p>Want more time on the wall? Ask for the meeting point and departure time before you pay. Two park shuttle rides take about 12–14 minutes in motion.</p>
+<p>Add queues, lift rides and walking time. An hour off the wall leaves at most two hours on it. <a href="admission.html#shuttle-rules">Check the shuttle timings</a>.</p>
       <p><a href="#wall-time">Estimate walking time</a> · <a href="getting-there.html#costs">Compare all four trips for two</a></p></section>
       <section id="family-extras" hidden><h2>What should a family add?</h2>
       <p>Confirm a seat and a child restraint for each child who needs one, even on a free fare. Ask for a total for all four, including the park shuttle. Check the lift operator’s height rules separately.</p>
       <p class="ct-cite"><a href="about.html#age-source">How we checked child fares</a> · <a href="family.html#coach-cost">Coach prices</a></p></section>
-      <section id="refund"><h2 id="three-refund">Can I cancel?</h2><p hidden data-expired="wall">The sample cancellation cutoff has passed. Read the deadline for your new date before paying.</p><p id="adult-refund">For two or three adults on 11 Jan 2027 at 07:00, the car, guided tour and no-guide option all showed free cancellation <strong>before 07:00 on 10 Jan 2027</strong> in Beijing. For a Forbidden City visit on 12 Jan, the usual ticket release is 5 Jan at 20:00 Beijing time. That leaves 4 days and 11 hours until the cutoff. Our 27 Dec 2026 example had a 26 Dec cutoff at 07:00. Some slots were non-refundable.</p>
+      <section id="refund"><h2 id="three-refund">Can I cancel?</h2><p hidden data-expired="wall">The sample cancellation cutoff has passed. Read the deadline for your new date before paying.</p><div id="adult-refund" data-reading-graphic="deadline" class="vr-strips"><b class="vr-deadline">Example only · Jan 2027 · Beijing time</b><div><strong>5 Jan</strong><span>20:00 · Usual palace release for 12 Jan. Allow 4 days and 11 hours until the cutoff below.</span></div><div><strong>10 Jan</strong><span>The selected rates allowed free cancellation <b>before 07:00</b>.</span></div><div><strong>11 Jan</strong><span>07:00 departure · Car or tour with or without a guide. Two or three adults. Beijing time, 2027.</span></div></div>
       <p id="palace-first"><a href="forbidden-city.html#two-days">Plan separate days for the Forbidden City and the Great Wall</a>. If your Wall trip becomes non-refundable before palace tickets go on sale, wait for your palace booking or choose a more flexible rate. Book each separately.</p>
       <p>Open your confirmation. Check the supplier’s local deadline and refund amount before cancelling. Check each ticket separately. <a class="" href="mutianyu-tickets.html#gate-papers">Trip.com entry example</a>.</p>
-      <h2>Match the option</h2><p>If a list opens, look for “You selected”. Recheck dates and terms in the new tab.</p><p>Reset the date and party. Select <b>Beijing Hotel Departure</b> for the car. For the cheaper tour, select <b>Private Day Tour Without Guide</b>. The driver uses a translation app.</p>
+      <h2>Match the option</h2><p>Find “You selected”. Recheck dates and terms. Some 27 Dec 2026 slots were non-refundable. Others showed a 26 Dec cutoff at 07:00.</p><p>Set your date and party. Choose <b>Beijing Hotel Departure</b> for the car. The cheaper <b>Private Day Tour Without Guide</b> uses a translation app.</p>
       <p class="ct-rules">The sample cutoff applies only to the selected time and rate. Check your own confirmation before cancelling.</p>
-      <h2>Where do we meet?</h2><p>The hotel car lists a driver with a sign in the lobby of your downtown Beijing hotel. The tour lists hotel pickup within the Fourth Ring Road. Outside the ring, either operator may charge more. Confirm your hotel, meeting time and any fee in writing.</p></section>
+      <h2>Where do we meet?</h2><p>The car driver brings a sign to your downtown hotel lobby. Tour pickup covers the Fourth Ring Road area. Outside it, confirm any surcharge with either operator. Get hotel and pickup time in writing.</p></section>
       <section id="wall-time"><h2>How much time on the wall?</h2>
       <p>Subtract queues, rides, lunch and the walk back from the 3-hour stop.</p>
       <div id="ct-stop" data-minutes="180" hidden>

@@ -19,6 +19,20 @@
 <script defer="" src="issue.js?v=008353f26a8e"></script>
 <link href="pages.css?v=58988e0492d1" rel="stylesheet"/><script defer="" src="pages.js?v=ea08f18f4d45"></script><link rel="stylesheet" href="visit.css?v=703b9dbc4621"><script defer src="visit.js?v=fb366d3d36a9"></script><link rel="stylesheet" href="readings.css?v=22b5dfb41e92">
 <link rel="stylesheet" href="destinations.css?v=dbef7b8e6821">
+<style>
+
+#main .route-line{background:#e4f1eb;color:#103e37;border-radius:10px;padding:12px 10px;margin:12px 0;font:500 15px/1.4 var(--sans,sans-serif)}
+#main .route-line>strong{display:block;font-size:15px;margin-left:4px}
+#main .route-line>div{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;text-align:center;margin:10px 0 4px;isolation:isolate}
+#main .route-line span{display:block;position:relative;min-width:0;font:650 14px/1.24 var(--sans,sans-serif);padding:0 3px}
+#main .route-line span:before{content:"";display:block;margin:0 auto 7px;width:10px;height:10px;border:3px solid #1a5f50;background:white;border-radius:50%;box-sizing:content-box}
+#main .route-line span:nth-child(2):before{background:#ffc583;border-color:#963e1b}
+#main .route-line span:not(:last-child):after{content:"";position:absolute;left:50%;top:7px;width:100%;height:3px;background:#1a5f50;z-index:-1}
+#main .route-line small{display:block;margin:9px 5px 0;font:400 14px/1.4 var(--sans,sans-serif)}
+#main .route-photo{margin:14px 0}#main .route-photo img{width:100%;height:auto;display:block}#main .route-photo figcaption{font:400 14px/1.42 var(--sans,sans-serif);padding-top:6px}@media screen and (max-width:700px){
+#main .route-photo img{width:106%;max-width:106%;margin-inline:-3%;border-radius:3px}
+}
+</style>
 </head>
 <body class="ct-tower-walk"><a class="skip" href="#main">Skip to content</a>
 <header class="ct-top ct-wrap">
@@ -56,8 +70,10 @@
     <div class="ct-spread">
       <article class="ct-sheet">
         <div class="ct-kicker"><svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 5 9 3l6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg> Mutianyu &nbsp;/&nbsp; Beijing</div>
-        <h1>A short walk on the wall</h1><p class="ct-answer">Take the enclosed cable car to Tower 14. Walk toward Tower 15, then retrace your steps to the same lift. Even this short route includes stairs.</p>
-        <div class="ct-actions"><a class="ct-btn" href="tower-map.html">Open tower map</a></div><section><h2>Before you climb</h2><p>Use the North Ticket Gate. Check that both cable car rides are included, confirm the last descent and <a class="" href="back-to-beijing.html#leave">set a time to leave</a>. Turn back sooner if staff limit access.</p></section><section><h2>Want the toboggan?</h2><p>It leaves from Tower 6. From Tower 14 allow 40–60 minutes on foot one way, plus stops, queues and the descent. A return cable car ticket takes you down from Tower 14. <a class="" href="mutianyu-tickets.html#ride-pair">Check the ride combination</a>.</p></section><figure class="save-card" id="save-card">
+        <h1>A short walk on the wall</h1><div class="route-line" data-reading-graphic="route"><strong>Enclosed cable car · out and back</strong><div><span>Tower 14</span><span>Towards 15</span><span>Back to 14</span></div><small>Turn back along the same path to your lift. Even this short walk has stairs.</small></div>
+        <div class="ct-actions"><a class="ct-btn" href="tower-map.html">Open tower map</a></div><figure class="route-photo"><a href="wall-steps.jpg"><img src="wall-steps.jpg" alt="Visitors sit and climb on a steep flight of brick steps at Mutianyu." width="960" height="606" fetchpriority="high" decoding="async"></a>
+<figcaption>Steps at Mutianyu. The photographer did not identify the tower. Archive photograph by <a href="https://commons.wikimedia.org/wiki/File:China-Grosse_Mauer-192-Treppen-2012-gje.jpg">Gerd Eichmann</a>,
+29 October 2012. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure><section><h2>Before you climb</h2><p>Use the North Ticket Gate. Check that both cable car rides are included, confirm the last descent and <a class="" href="back-to-beijing.html#leave">set a time to leave</a>. Turn back sooner if staff limit access.</p></section><section><h2>Want the toboggan?</h2><p>It leaves from Tower 6. From Tower 14 allow 40–60 minutes on foot one way, plus stops, queues and the descent. A return cable car ticket takes you down from Tower 14. <a class="" href="mutianyu-tickets.html#ride-pair">Check the ride combination</a>.</p></section><figure class="save-card" id="save-card">
 <a href="tower-rides.png" aria-label="Open full-size image of cable car or slide?"><img src="tower-rides.png" loading="lazy" width="1000" height="1500" alt="Cable car at Tower 14, chairlift and toboggan at Tower 6. Allow 40 to 60 minutes for the walk from 14 to 6, plus stops."></a>
 <figcaption><strong>Cable car or slide?</strong><span>Keep the card on your phone.</span>
 <div><a download href="tower-rides.png">Save image</a><button type="button" id="copy-guide" hidden>Copy guide link</button></div>

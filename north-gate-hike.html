@@ -16,6 +16,35 @@
 <script defer src="issue.js?v=008353f26a8e"></script><script defer src="pages.js?v=ea08f18f4d45"></script>
 <link rel="stylesheet" href="readings.css?v=22b5dfb41e92">
 <link rel="stylesheet" href="destinations.css?v=dbef7b8e6821">
+<style>
+@media(max-width:700px){.diary .diary-intro,.diary-intro{display:flex;flex-direction:column;gap:16px}.diary-intro>figure{order:-1;width:100%;margin:0}.diary-intro>figure img{width:100%;height:auto;max-height:none;object-fit:contain}.diary-intro .diary-lead{font-size:18px;line-height:1.45}.diary-intro h1{font-size:clamp(33px,9vw,44px);line-height:1.04}.diary-body p{line-height:1.5;margin:0 0 .8em}}
+</style>
+<style>
+
+#main .diary-intro .reader-pair{margin:12px 0;width:100%;min-width:0}
+#main .reader-pair>div{display:grid;gap:5px}
+#main .reader-pair>div>a{display:block;background:#f2eee5;line-height:0}
+#main .reader-pair>div img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+#main .reader-pair figcaption{font:400 14px/1.36 var(--sans,sans-serif);padding-top:10px;text-align:left}
+#main .reader-pair figcaption p{display:block;margin:0 0 6px;font:inherit;color:inherit}
+#main .reader-pair figcaption b{font-variant-numeric:tabular-nums;font-weight:700;color:#a4431a;margin-right:5px}
+#main .photo-film{font:650 14px/1.2 var(--sans,sans-serif);letter-spacing:0;text-transform:none;float:right;padding:4px 1px;margin-top:-4px}
+@media screen and (min-width:761px){#main .diary-intro>div .reader-pair>div{grid-template-columns:1fr 1fr;align-items:center}#main .diary-intro>div .reader-pair figcaption{font-size:13px}}
+@media screen and (max-width:700px){
+
+#main .diary-intro>div{display:contents}
+#main .diary-intro{display:flex;flex-direction:column;gap:0}
+#main .diary-intro .diary-label{order:-4;width:100%;margin:3px 0 8px;font-size:12px;letter-spacing:.06em}
+#main .diary-intro .diary-label:has(.photo-film){display:flex;align-items:center;justify-content:space-between;gap:10px}
+#main .diary-intro .photo-film{float:none;flex:none;margin:0;padding:6px 0}
+#main .diary-intro h1{order:-3;font-size:clamp(28px,8.5vw,42px);margin:2px 0 4px}
+#main .diary-intro .reader-pair{order:-2;margin:10px 0 6px}
+#main .diary-intro .reader-pair>div{width:106%;max-width:106%;margin-inline:-3%;border-radius:3px}
+#main .diary-intro .reader-pair figcaption{width:100%;color:#384740}
+#main .diary-intro .diary-film{margin-top:8px}
+
+}
+</style>
 </head>
 <body class="diary reading"><a class="skip" href="#main">Skip to content</a>
 <header class="ct-top ct-wrap">
@@ -56,19 +85,23 @@
 <p class="diary-label">On foot &nbsp; · &nbsp; Mutianyu</p>
 <h1>Ten minutes to spare at the coach</h1><p class="diary-lead">Ting Ting Ting Ting missed the turn for the south gate. With a 4 pm coach to catch, she had three hours to make a different walk work.</p>
 <p class="diary-by">From <a href="#source">Ting Ting Ting Ting’s diary</a> on Xiaohongshu<br>Retold in English by <a href="about.html">China Trip Pages</a></p>
-</div><figure class="note-picture"><a href="wall-steps.jpg"><img src="wall-steps.jpg" alt="Visitors sit and climb on a steep flight of brick steps at Mutianyu." width="960" height="606" fetchpriority="high" decoding="async"></a>
-<figcaption>Steps at Mutianyu. The photographer did not identify the tower. Archive photograph by <a href="https://commons.wikimedia.org/wiki/File:China-Grosse_Mauer-192-Treppen-2012-gje.jpg">Gerd Eichmann</a>,
-29 October 2012. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure></div>
+</div><figure class="reader-pair"><div><a href="wall-steps.jpg"><img src="wall-steps.jpg" alt="Visitors sit and climb on a steep flight of brick steps at Mutianyu." width="960" height="606" fetchpriority="high" decoding="async"></a><a href="mutianyu-ridge.jpg"><img src="mutianyu-ridge.jpg" width="1280" height="958" alt="A stone watchtower rising above a green ridge at Mutianyu in July." decoding="async"></a></div><figcaption><p><b>1</b> Steps at Mutianyu. The photographer did not identify the tower. Archive photograph by <a href="https://commons.wikimedia.org/wiki/File:China-Grosse_Mauer-192-Treppen-2012-gje.jpg">Gerd Eichmann</a>,
+29 October 2012. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p><p><b>2</b> A July view along the exposed ridge at Mutianyu. Archive photo by <a href="https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_July_2006.JPG">Velatrix</a>, July 2006. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</p></figcaption></figure></div>
 <div class="diary-body"><div class="diary-copy"><p>At 9.40 am she was on the coach at Qianmen. At noon she was at the Mutianyu visitor centre. By then she still had another bus to catch before she could start climbing.</p>
 <p>Picking up her ticket had separated her from her ride. A member of staff helped her arrange a seat on the next bus heading up to the gate. She put the wait at forty minutes.</p>
 <h2>A wrong turn on the way up</h2>
-<p>Her plan had been to enter in the south and leave in the north. She went straight past the turn she needed. By the time she reached the north gate, the approach steps had already left her breathless. She decided to use the north trail both ways.</p>
-<p>She set off at about one and reached Tower 8 half an hour later. From there she made a point of pausing in each tower. She remembers the air moving straight through the rooms, and the narrow, steep steps at their doors.</p>
+<p>Her plan had been to enter in the south and leave in the north. She went straight past the turn she needed.</p>
+<p>By the time she reached the north gate, the approach steps had already left her breathless. She decided to use the north trail both ways.</p>
+<p>She set off at about one and reached Tower 8 half an hour later. From there she made a point of pausing in each tower.</p>
+<p>She remembers the air moving straight through the rooms, and the narrow, steep steps at their doors.</p>
 <h2>One photograph worth doubling back for</h2>
-<p>At about 2.20 she reached Tower 19. She went on looking for a view of the steep stretch known as Hero Slope. A staff member pointed her back to a ladder at 19. Back she went, this time getting the picture.</p>
-<p>She started down around 2.40. It began to rain. She kept moving as far as Tower 10 with barely a stop, left through the north gate at 3.40 and boarded at 3.50. Her legs were shaking. The day still had a long way to run. In evening traffic, she reached Qianmen close to seven.</p>
+<p>At about 2.20 she reached Tower 19. She went on looking for a view of the steep stretch known as Hero Slope.</p>
+<p>A staff member pointed her back to a ladder at 19. Back she went, this time getting the picture.</p>
+<p>She started down around 2.40. It began to rain. She kept moving as far as Tower 10 with barely a stop, left through the north gate at 3.40 and boarded at 3.50.</p>
+<p>Her legs were shaking. The day still had a long way to run. In evening traffic, she reached Qianmen close to seven.</p>
 <section><p class="diary-label">Our planning notes</p><h2>When does your walking time start?</h2>
-<p>Count from the gate if that is where you start your stopwatch. For a coach trip, include the ticket stop, the transfer and the walk back to the right bay. The ten minutes she had left were the gap between boarding and her stated departure. Your ticket sets your deadline.</p><nav aria-label="Plan your visit"><a href="back-to-beijing.html#leave">Work back from pickup →</a><a href="mutianyu-walk.html#on-foot">Find the walking approaches →</a></nav></section></div>
+<p>Count from the gate if that is where you start your stopwatch. For a coach trip, include the ticket stop, the transfer and the walk back to the right bay.</p>
+<p>The ten minutes she had left were the gap between boarding and her stated departure. Your ticket sets your deadline.</p><nav aria-label="Plan your visit"><a href="back-to-beijing.html#leave">Work back from pickup →</a><a href="mutianyu-walk.html#on-foot">Find the walking approaches →</a></nav></section></div>
 <aside id="source" aria-label="Sources"><p class="diary-label">Behind the story</p>
 <p><strong>Ting Ting Ting Ting</strong> shared this trip on Xiaohongshu (RedNote). The post displays 20 September.</p>
 <a class="diary-source" href="https://www.xiaohongshu.com/explore/6ab07d720000000028029980" rel="noreferrer">Original Xiaohongshu post ↗</a>

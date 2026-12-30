@@ -35,7 +35,21 @@
 #main .gt-split p{font:400 15px/1.42 var(--sans);margin:4px 0}
 @media(max-width:680px){#main .gt-split{grid-template-columns:1fr}#main .gt-options a{font-size:14px}}
 
-</style></head>
+</style><style>
+
+#main .route-line{background:#e4f1eb;color:#103e37;border-radius:10px;padding:12px 10px;margin:12px 0;font:500 15px/1.4 var(--sans,sans-serif)}
+#main .route-line>strong{display:block;font-size:15px;margin-left:4px}
+#main .route-line>div{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;text-align:center;margin:10px 0 4px;isolation:isolate}
+#main .route-line span{display:block;position:relative;min-width:0;font:650 14px/1.24 var(--sans,sans-serif);padding:0 3px}
+#main .route-line span:before{content:"";display:block;margin:0 auto 7px;width:10px;height:10px;border:3px solid #1a5f50;background:white;border-radius:50%;box-sizing:content-box}
+#main .route-line span:nth-child(2):before{background:#ffc583;border-color:#963e1b}
+#main .route-line span:not(:last-child):after{content:"";position:absolute;left:50%;top:7px;width:100%;height:3px;background:#1a5f50;z-index:-1}
+#main .route-line small{display:block;margin:9px 5px 0;font:400 14px/1.4 var(--sans,sans-serif)}
+@media screen and (max-width:700px){
+#main .gt-split .route-line{margin:6px 0;padding:5px}#main .gt-split .route-line span{font-size:14px}
+}
+</style>
+</head>
 <body class="ct-transfers"><a class="skip" href="#main">Skip to content</a>
 <header class="ct-top ct-wrap">
 <a href="index.html" class="ct-logo"><img src="pages-mark.svg" width="39" height="36" alt="">China Trip Pages</a>
@@ -70,16 +84,14 @@
 </header><main class="ct-wrap ct-map-book" id="main">
       <nav aria-label="Trip navigation" class="ct-path"><a class="" href="back-to-beijing.html">Return guide</a><a class="" href="index.html">All guides</a></nav>
       <h1>Bus connections</h1>
-<div class="gt-split">
-<article id="towards-city"><h2>Back to Beijing</h2>
-<p><strong>Near the lifts</strong> · Check H24 towards Yujiayuan. At Mutianyu Roundabout you can also check H23 in that direction.</p>
-<p>Get off at <b>Huairou Beidajie</b> before Yujiayuan. Look for the <b>916 Express towards Dongzhimen Hub</b>.</p></article>
-<article><h2>From Beijing</h2>
+<nav aria-label="Map pages" class="ct-map-nav"><a class="" href="#page-1">Huairou transfer</a><a class="" href="#page-2">Shuttle stops</a><a download href="mutianyu-bus-map.pdf">Save PDF</a></nav><div class="gt-split">
+<article id="towards-city"><h2>Back to Beijing</h2><div class="route-line" data-reading-graphic="route"><div><span>H24</span><span>Huairou<br>Beidajie</span><span>916 Express</span></div></div><p>Near the lifts, check <b>H24 towards Yujiayuan</b>. At Mutianyu Roundabout you can also check H23 in that direction.</p><p>Change at <b>Huairou Beidajie</b>, before Yujiayuan. Take <b>916 Express towards Dongzhimen Hub</b>.</p></article>
+<article><h2>From Beijing</h2><div class="route-line" data-reading-graphic="route"><div><span>916 Express</span><span>Huairou<br>Beidajie</span><span>H24</span></div></div>
 <p>At Dongzhimen Hub take the <b>916 Express towards Huairou Bus Station</b>. Change at <b>Huairou Beidajie</b>.</p>
 <p>Check H24 towards Huanghuazhen Lukou for the <b>Mutianyu Great Wall</b> stop.</p></article>
 </div>
 <p class="gt-note"><strong>Check both legs before setting out.</strong> These maps show where to change. A departure from the first stop does not tell you when a bus will reach you. <a href="back-to-beijing.html#missed">No confirmed ride back?</a></p>
-      <nav aria-label="Map pages" class="ct-map-nav"><a class="" href="#page-1">Huairou transfer</a><a class="" href="#page-2">Shuttle stops</a><a download href="mutianyu-bus-map.pdf">Save PDF</a></nav>
+      
       <div class="ct-atlas"><section id="page-1" class="ct-print-map">
         <h2>Huairou transfer</h2><p>Match the direction sign first. If you need the opposite side of the road, use a marked crossing. Ask staff if unsure.</p>
         <a href="transfers-1.png" aria-label="Open full-size image of Huairou transfer"><img alt="At Huairou Beidajie, check the direction and the marked crossing. Ask before changing sides." src="transfers-1.png" width="1170" height="1800" fetchpriority="high"></a>

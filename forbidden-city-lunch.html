@@ -67,6 +67,46 @@
 <style>
 .mp .mp-wait{margin:1.5rem 0;padding:0 1rem;border-left:3px solid #a64925}.mp .mp-wait h2{font-size:1.36rem;margin:.5em 0}.mp .mp-wait p{margin:.6em 0}
 </style>
+<style>
+main .vr-caption{display:block;font:700 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.11em;color:#91502c;margin:0 0 14px}
+main .vr-flow{margin:18px 0;padding:20px;background:#f1f4ea;border-radius:12px;color:#183f34}
+main .vr-flow ol{display:grid;gap:0;padding:0;margin:0;list-style:none;counter-reset:legs}
+main .vr-flow li{display:block;position:relative;margin:0;padding:0 0 17px 41px;font:400 15px/1.42 var(--sans);counter-increment:legs}
+main .vr-flow li:last-child{padding-bottom:0}
+main .vr-flow li::before{content:counter(legs);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#185749;color:white;text-align:center;font:700 14px/28px var(--sans);z-index:1}
+main .vr-flow li:not(:last-child)::after{content:"";position:absolute;inset:24px auto -1px 13px;border-left:2px dotted #91a999}
+main .vr-flow li:last-child::before{background:#a84425}
+main .vr-flow strong{display:block;font:700 17px/1.35 var(--sans)}
+main .vr-strips{margin:14px 0 22px;border-radius:12px;overflow:hidden;border:1px solid #c7d8cd;background:#f5f8f5;font:400 15px/1.38 var(--sans)}
+main .vr-strips>.vr-deadline{display:block;padding:12px;color:#fff;background:#174a3d}main .vr-strips>div{display:grid;grid-template-columns:31% 1fr;align-items:stretch}
+main .vr-strips>div+div{border-top:1px solid #c7d8cd}
+main .vr-strips strong{display:flex;align-items:center;background:#e1eee6;padding:12px;color:#134939;font:700 17px/1.2 var(--sans)}
+main .vr-strips span{padding:12px}
+main .vr-strips>div:last-child strong{background:#f7e8d7;color:#89391f}
+main .vr-strips>div:last-child{background:#fffbf3}
+
+ main .vr-budget{padding:16px;border-radius:12px;background:#163e34;color:white;font:500 15px/1.4 var(--sans)}
+ main .vr-budget .vr-caption{color:#fff1c6}
+ .vr-min{display:grid;grid-template-columns:2fr 3fr 4fr;gap:2px;margin:12px 0}
+ .vr-min span{text-align:center;background:#ecf2e6;color:#113e36;padding:13px 0;border-radius:4px;font-size:13px}
+ .vr-min span:nth-child(2){background:#ffd197;color:#5b2a11}
+ .vr-min span:nth-child(3){background:#b9e0d0}
+ .vr-min b{display:block;font:500 31px/1.12 var(--face)}
+ main #lunch-line .vr-budget small{display:block;font-size:15px;color:#fff;line-height:1.5}
+ main #examples dt{padding-top:12px;border-top:1px solid #c6d7cb}
+</style>
+<style>
+
+#main .route-line{background:#e4f1eb;color:#103e37;border-radius:10px;padding:12px 10px;margin:12px 0;font:500 15px/1.4 var(--sans,sans-serif)}
+#main .route-line>strong{display:block;font-size:15px;margin-left:4px}
+#main .route-line>div{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;text-align:center;margin:10px 0 4px;isolation:isolate}
+#main .route-line span{display:block;position:relative;min-width:0;font:650 14px/1.24 var(--sans,sans-serif);padding:0 3px}
+#main .route-line span:before{content:"";display:block;margin:0 auto 7px;width:10px;height:10px;border:3px solid #1a5f50;background:white;border-radius:50%;box-sizing:content-box}
+#main .route-line span:nth-child(2):before{background:#ffc583;border-color:#963e1b}
+#main .route-line span:not(:last-child):after{content:"";position:absolute;left:50%;top:7px;width:100%;height:3px;background:#1a5f50;z-index:-1}
+#main .route-line small{display:block;margin:9px 5px 0;font:400 14px/1.4 var(--sans,sans-serif)}
+
+</style>
 </head>
 <body class="ct-palace"><a class="skip" href="#main">Skip to content</a><header class="ct-top ct-wrap">
 <a href="index.html" class="ct-logo"><img src="pages-mark.svg" width="39" height="36" alt="">China Trip Pages</a>
@@ -102,7 +142,7 @@
 <main class="ct-wrap mp" id="main">
 <nav class="mp-path" aria-label="Breadcrumb"><a href="index.html#beijing">Beijing</a> / <a href="forbidden-city.html">Forbidden City</a> / Food</nav>
 <h1>Lunch inside the Forbidden City</h1>
-<p class="mp-lead"><strong>Inside already?</strong> Stay inside for lunch if you want to keep exploring. Re-entry is uncertain. <strong>Still outside with a morning ticket?</strong> Get through the scan by noon.</p>
+<div class="route-line" data-reading-graphic="route"><strong>Morning ticket · enter before lunch</strong><div><span>Outside</span><span>Scan by noon</span><span>Eat inside</span></div><small>Already inside? Stay inside if you want to keep exploring. Re-entry is uncertain.</small></div>
 <nav class="mp-links" aria-label="Find lunch"><a href="#food">Find food inside ↓</a><a href="#limits">Check ticket times ↓</a></nav>
 <section id="meal-planner" class="mp-box" hidden aria-labelledby="meal-title">
 <h2 id="meal-title">Is there time to stop?</h2>
@@ -138,15 +178,15 @@
 <section id="food">
 <h2>Where can I find a meal?</h2>
 <p>Open the <a href="https://intl.dpm.org.cn/visit.html#fft">Palace Museum service map</a>. Choose <strong>Food &amp; Drink</strong> next to Coffee. Scroll down and look for the fork and spoon on either side of the three big halls along the central axis.</p>
-<p>A map symbol cannot tell you if a kitchen is still serving. Before taking a detour, show the map to a staff member. Ask in person or use your phone to translate this.</p>
+<p>Show the map to staff before walking over. Ask or translate this question.</p>
 <blockquote>Which place is serving hot food now? Can you point it out on this map? Can I reach it without leaving the museum?</blockquote>
-<p>If the line is too long, ask about a quick snack inside or wait until you finish. Check with security about food or water you bring. You cannot store food with your bags or eat or drink in exhibition halls.</p>
-<p><strong>Ready to leave?</strong> Use the north exit (Shenwumen) or east exit (Donghuamen). If anyone still wants to see an exhibition, ask staff about returning <em>before</em> crossing the exit. We found no general re-entry guarantee. <a href="forbidden-city.html#after">See what’s outside the north gate</a>.</p>
+<p>Long queue? Try a snack. Check what security allows. No food in luggage storage and no eating or drinking in exhibition halls.</p>
+<p>Exit north at Shenwumen or east at Donghuamen. Ask about re-entry before leaving. It is not guaranteed. <a href="forbidden-city.html#after">Beyond the north gate</a>.</p>
 </section>
 <aside class="mp-wait" id="lunch-line">
 <h2>Is the line worth joining?</h2>
 <p>Ask how long it takes to <strong>get the food</strong>, including the wait after ordering. A queue number alone gives you no serving time.</p>
-<p><strong>Example inside the gates</strong> · If the planner gives you 45 minutes for lunch, allow 10 for the detour and 20 to eat. That leaves <strong>15 minutes in total</strong> to queue, order and get served. A 25-minute wait? Pick a quicker stop or eat after your last hall.</p>
+<div class="vr-budget" data-reading-graphic="budget"><b class="vr-caption">Inside · 45-minute example</b><div class="vr-min"><span><b>10</b>Detour</span><span><b>15</b>Get food</span><span><b>20</b>Eat</span></div><small>That leaves 15 minutes to queue, order and get served. A 25-minute wait? Find a quicker stop or eat after your last hall.</small></div>
 </aside>
 <section id="limits">
 <h2>Eat first or scan first?</h2>
@@ -160,10 +200,10 @@
 </section>
 <section id="examples">
 <h2>Three winter examples</h2>
-<p>Use the earlier of your ticket deadline and the time you need to scan to finish your walk. Subtract the approach and security time, then compare with your start time. Already inside? Count back from the time you must be out. Include detours and waiting in your meal break.</p>
-<dl><dt>11:30 · Morning ticket</dt><dd>With 30 minutes to reach the scan, you are at the noon limit. Skip lunch outside and head for the gate now. There is no margin for a delay. If the approach takes <strong>35 minutes</strong>, you reach the scan at <strong>12:05</strong>, five minutes late. Head to the gate and ask staff now. Late entry is uncertain.</dd>
-<dt>12:00 · Afternoon ticket</dt><dd>For two hours inside before 16:30, scan by 14:30, even though last entry is 15:30. With 30 minutes for the approach, leave lunch by 14:00. That gives you at most two hours. Leave sooner for a cushion.</dd>
-<dt>13:00 · Already inside</dt><dd>Need to leave by 15:15? That is 135 minutes away. If you need 100 minutes for the rest of the walk and your buffer, the entire food stop has to fit into 35 minutes.</dd></dl>
+<p>Outside? Work back from the earlier of your ticket deadline and your last workable scan time. Include the approach and security. Inside? Allow for the rest of the walk, detours and waiting.</p>
+<dl><dt>11:30 · Morning ticket</dt><dd>A 30-minute approach uses every minute until noon. Skip lunch and head straight to the scan. At 35 minutes you arrive at <strong>12:05</strong>, five minutes late. Ask staff immediately. Entry is uncertain.</dd>
+<dt>12:00 · Afternoon ticket</dt><dd>To finish two hours by 16:30, scan by 14:30, despite the 15:30 last entry. With a 30-minute approach, leave lunch before 14:00 for a cushion.</dd>
+<dt>13:00 · Already inside</dt><dd>135 minutes until a 15:15 exit. Save 100 for walking and delays. Lunch gets 35 minutes including the queue.</dd></dl>
 <p><a href="forbidden-city.html#two-hours">Plan a two-hour walk</a> · <a href="forbidden-city.html#two-days">Split the palace and the Great Wall across two days</a></p>
 </section>
 <section class="mp-check"><h2>How we checked</h2><p>Lunch timing examples updated <time datetime="2026-12-28T17:04+08:00">28 December 2026, 17:04</time> Beijing time.</p>
