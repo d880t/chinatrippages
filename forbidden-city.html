@@ -101,6 +101,16 @@
 .palace .bj-tickets a:last-child{color:#124c40;background:#dfede6}
 .palace #fees .pal-note{margin:7px 0 0}
 @media(max-width:430px){.palace #fees table{font-size:14px}.palace #fees th,.palace #fees td{padding:6px 3px}.palace .pal-intro h1{font-size:34px}.palace .pal-intro .pal-lead{font-size:16px;line-height:1.4;margin:7px 0 10px}.palace .bj-tickets{margin:10px 0}}
+@media screen and (min-width:1024px){
+ .palace .pal-intro{display:grid;grid-template-columns:minmax(0,1fr) 38%;column-gap:clamp(14px,1.5vw,24px);align-content:start}
+ .palace .pal-intro>*{grid-column:1/-1;min-width:0}
+ .palace .pal-intro>img{grid-column:2;grid-row:1/3;align-self:center;width:100%;height:auto;aspect-ratio:640/272;object-fit:contain}
+ .palace .pal-intro>.pal-rubric{grid-column:1;grid-row:1;margin:0;padding:0 0 7px;align-self:end}
+ .palace .pal-intro>h1{grid-column:1;grid-row:2;font-size:clamp(35px,3.4vw,48px);text-wrap:balance;margin:0}
+ .palace .pal-intro>.pal-lead{font-size:clamp(18px,1.4vw,20px);line-height:1.4;margin:14px 0 0}
+ .palace .pal-intro>.bj-tickets{margin:14px 0 0}
+ .palace .pal-intro>#fees h2{margin-top:18px}
+}
 </style></head>
 <body class="ct-palace"><a class="skip" href="#main">Skip to content</a><header class="ct-top ct-wrap">
 <a href="index.html" class="ct-logo"><img src="pages-mark.svg" width="39" height="36" alt="">China Trip Pages</a>
