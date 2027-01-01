@@ -1,0 +1,30 @@
+/* Beijing in brief */
+.brief-list{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 24px;margin:12px 0 18px;padding:13px 0;border-block:1px solid #bcbfb4;font:600 16px/1.4 system-ui,sans-serif}
+.brief-list strong,.brief-label{color:#94401f;text-transform:uppercase;font:700 12px/1.5 system-ui,sans-serif;letter-spacing:.13em}
+.brief-list a,.brief a{color:#12564c;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.brief-list a:hover,.brief a:hover{color:#923918}
+.brief-list a:focus-visible,.brief a:focus-visible{outline:3px solid #ac471d;outline-offset:3px}
+@media(max-width:780px){.brief-list{display:grid;gap:0}.brief-list strong{margin-bottom:5px}.brief-list a{padding:8px 0}}
+.brief{margin:0 auto;max-width:1000px;padding:0 clamp(18px,5vw,54px);background:#faf9f3;color:#1b3631;font:17px/1.48 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+.brief header,.brief footer nav{display:flex;gap:10px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.brief header{border-top:4px solid #185346;border-bottom:1px solid #bcbfb4;padding:12px 0;font-size:14px}
+.brief header a:first-child{font:700 21px/1.2 Georgia,serif;text-decoration:none;letter-spacing:-.035em}
+.brief-label{margin:18px 0 7px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brief time{letter-spacing:.04em;color:#4b605c;font-weight:500}
+.brief h1,.brief h2{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.032em;text-wrap:balance}
+.brief h1{font-size:clamp(35px,6vw,60px);line-height:1.05;margin:0}
+.brief h2{font-size:24px;line-height:1.12;margin:17px 0 6px}
+.brief p,.brief figure{margin:0}
+.brief .intro{font:20px/1.37 Georgia,serif;margin:12px 0 16px;max-width:65ch}
+.brief figure img{display:block;width:100%;height:auto}
+.brief figcaption,.brief aside,.brief footer{font-size:14px;line-height:1.4;color:#425650}
+.brief figcaption{margin-top:7px}
+.brief small{display:block;margin-top:4px;font-size:13px}
+.brief .route{display:inline-block;padding:11px 16px;background:#124e43;color:white;margin:16px 0 11px;font-weight:650;font-size:16px;border-radius:4px;text-decoration:none}
+.brief .route:hover{background:#813416;color:white}
+.brief .note{margin-top:7px}
+.brief footer{margin:17px 0 18px;border-top:1px solid #bcbfb4;padding-top:10px}
+.brief footer nav{justify-content:flex-start;gap:0 22px;font-size:15px;font-weight:600}
+.brief footer a{padding:8px 0}
+@media(min-width:760px){.brief article{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,58px);align-items:start}.brief .intro{font-size:23px;margin:15px 0 24px}.brief-label{margin-top:28px}.brief h2:first-child{margin-top:0}.brief h2{font-size:28px}.brief footer{margin-top:28px}.brief header{padding:20px 0}.brief header a:first-child{font-size:27px}}
+@media(max-width:400px){.brief header{gap:6px;font-size:13px}.brief header a:first-child{font-size:19px}.brief .intro{font-size:19px}.brief footer nav{display:grid}}
