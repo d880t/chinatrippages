@@ -1,0 +1,154 @@
+/* Beijing photo guides. All plates keep their own proportions. */
+body main .ph-set {
+  width:100%; max-width:1100px; min-width:0; margin:22px auto;
+  display:block; grid-column:1/-1; container:plates / inline-size;
+}
+body main .ph-set figure.ph-step {
+  width:100%; max-width:none; min-width:0; padding:0; margin:0; display:grid;
+  gap:11px; align-items:center; color:#173932; text-align:left; background:none;
+  grid-template-columns:minmax(0,1fr); border:0; border-radius:0;
+}
+body main .ph-set figure.ph-step+.ph-step {margin-top:24px; padding-top:24px; border-top:1px solid #c7cec5}
+body main .ph-set .ph-step .ph-zoom {display:block; width:100%; max-width:none; margin:0; padding:0; cursor:zoom-in; border:0}
+body main .ph-set figure.ph-step img {
+  display:block; position:static; width:100%; height:auto; max-width:none; max-height:none;
+  margin:0; padding:0;  object-fit:contain; border-radius:2px;
+}
+body main .ph-set .ph-step[data-photo=passage] .ph-zoom {max-width:500px; margin-inline:auto}
+body main .ph-set .ph-step figcaption {display:block; max-width:none; color:inherit; padding:0; margin:0; text-align:left}
+body main .ph-step figcaption h2 {font:700 clamp(23px,2.35vw,34px)/1.1 Georgia,serif; letter-spacing:-.034em; margin:0 0 8px; padding:0; border:none; color:#193831; text-wrap:pretty}
+body main .ph-step figcaption h2 span {font:700 13px/1.3 system-ui,sans-serif; letter-spacing:.08em; color:#954721; margin-right:.7em; vertical-align:.16em}
+body main .ph-step figcaption p {font:400 17px/1.48 system-ui,sans-serif; margin:0; color:#213e37; padding:0; max-width:55ch; text-wrap:pretty}
+body main .ph-step figcaption small,body main .ph-guide {display:block; color:#475e57; font:400 13px/1.42 system-ui,sans-serif; margin:9px 0 0;padding:0}
+body main .ph-step figcaption a {color:#12574b; text-decoration:underline; text-underline-offset:.15em; text-decoration-thickness:1px}
+.ph-step a:focus-visible{outline:3px solid #a84826;outline-offset:3px}
+@container plates (min-width:815px){
+  body main .ph-set figure.ph-step {grid-template-columns:57% minmax(0,1fr);gap:4%}
+  body main .ph-set .ph-step figcaption {max-width:38ch}
+  body main .ph-set .ph-step figcaption h2 span {display:block; margin:0 0 12px; letter-spacing:.14em}
+}
+body.brief{max-width:1080px;padding-inline:clamp(16px,4vw,46px)}
+.brief header{padding:10px 0}.brief .brief-label{margin:12px 0 4px}
+.brief h1{font-size:clamp(33px,4.2vw,54px);line-height:1.04}
+.brief .intro{font-size:clamp(18px,1.8vw,22px);margin:9px 0 12px;line-height:1.26;max-width:78ch}
+body.brief main .ph-set{margin:0 auto}
+body.brief main .ph-set figure.ph-step+.ph-step{margin-top:14px;padding-top:14px}
+.brief .ph-more{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:14px}
+.brief .ph-more aside{flex:1 1 300px}
+.brief .route,.brief .note{margin:0}.brief footer{margin:12px 0 0;padding:4px 0}
+.brief footer nav{display:flex;justify-content:space-between;font-size:14px}
+@media(min-width:890px){
+  body.brief main .ph-set figure.ph-step{grid-template-columns:min(58%, max(500px,70vh)) minmax(0,1fr)}
+  body.brief main .ph-set figure[data-photo=view]{grid-template-columns:60% minmax(0,1fr)}
+}
+@media(max-width:889px){
+  .brief header{font-size:13px;padding:8px 0}.brief header a:first-child{font-size:19px}
+  .brief .brief-label{margin:9px 0 3px;font-size:11px}
+  body.brief main .ph-set figure.ph-step{gap:7px}
+  body.brief main .ph-set figure.ph-step+.ph-step{margin-top:10px;padding-top:11px}
+  body.brief main .ph-step figcaption h2{font-size:22px;margin:0 0 4px}
+  body.brief main .ph-step figcaption p{font-size:16px;line-height:1.33;text-wrap:wrap}
+  body.brief main .ph-step figcaption small{font-size:12px;line-height:1.33;margin-top:5px}
+  .brief .ph-more{margin-top:12px}.brief .route{font-size:15px;padding:10px 12px}
+  .brief .ph-more aside,.brief footer nav{font-size:13px;line-height:1.35}
+  .brief footer{margin-top:10px}.brief footer nav{gap:0 9px}
+}
+body main .ct-spread:has(.reading-side),body.diary main .diary-body {display:block;max-width:930px;width:100%;margin-inline:auto}
+body main .ct-spread .ct-side:has(.reading-side),body.diary main .diary-body aside{position:static;width:100%;max-width:750px;margin:24px auto;display:block}
+body main .ct-side .reading-side, body main .ct-side .reading-side>a:first-child {display:block; width:100%;max-width:none}
+body main .ct-side .reading-side img, body main .diary-body aside figure img,body main figure.vr-photo img,body main figure.save-card img,body main figure.stop-map img {display:block;width:100%;height:auto;object-fit:contain;max-height:none;margin:0 auto 14px}
+body main .diary-body aside figure, body main .diary-body aside figure a,body main figure.vr-photo,body main figure.save-card,body main figure.stop-map{max-width:750px; width:100%;margin-inline:auto}
+body main .diary-body aside figure a,body main figure.save-card a:has(img){display:block}
+body main .diary-intro,body main .ct-lead:has(.ph-set){display:block; padding-block:20px}
+body main .diary-intro>div:first-child, body main .ct-lead>div:first-child{width:100%;max-width:880px;margin-inline:auto}
+body main .ph-set:last-child{margin-bottom:0}
+body main .pal-intro:has(.ph-set){display:block}
+body main .pal-intro .ph-set{margin:0 auto 20px}
+body main .pal-intro .ph-set figure.ph-step, body main .lead .ph-set figure.ph-step{margin:0}
+body main header.lead:has(.ph-set){display:block}
+body main .bj-start .bj-plan,body.ct-index main #travel-diaries .diary-grid,body.ct-index main #traveller-stories .diary-grid,body.ct-index main .ct-packs {display:grid;grid-template-columns:minmax(0,1fr);max-width:none;gap:18px}
+body main .bj-start .bj-plan>a:has(img), body.ct-index main .diary-grid>a {display:grid;grid-template-columns:1fr;gap:6px;align-items:center;justify-items:start;padding:0;background:none;color:#183930;text-align:left;max-width:none}
+body.ct-index main .bj-start .bj-plan img,body.ct-index main .diary-grid img,body.ct-index main .ct-packs img,body.ct-index main .ct-scene img {display:block;position:static;grid-column:1;grid-row:auto;width:100%;max-width:none;height:auto;max-height:none;object-fit:contain;padding:0;margin:0;opacity:1}
+body main .bj-plan a span,body main .bj-plan a small{max-width:none}
+body main .bj-plan a:has(img) strong{font:700 clamp(24px,2.5vw,34px)/1.1 Georgia,serif;letter-spacing:-.03em}
+body main .bj-plan a:has(img) small{font-size:16px}
+body main .bj-plan a:has(img)>b {display:none}
+body.ct-index main .ct-packs>div{width:100%;max-width:730px;margin:auto}
+body.ct-index main .ct-front{display:block;max-width:920px;margin:auto}
+body.ct-index main .ct-scene{display:block;height:auto;min-height:0;padding:0;border-radius:0;margin-bottom:24px}
+body.ct-index main .ct-scene:after {display:none}
+body.ct-index main .ct-scene .ct-caption{position:static;padding:20px}
+body.ct-index main .brief-list{display:grid;grid-template-columns:1fr;gap:4px 18px}
+body.ct-index main .brief-list strong{grid-column:1/-1}
+@media(min-width:880px){
+ body.ct-index main .bj-start .bj-plan>a:has(img),body.ct-index main .diary-grid>a {grid-template-columns:57% 1fr;column-gap:4%}
+ body.ct-index main .diary-grid img{grid-row:1/4}
+ body.ct-index main .diary-grid .diary-label{align-self:end}
+ body.ct-index main .diary-grid h3{align-self:center;margin:0}
+ body.ct-index main .diary-grid .diary-author{align-self:start}
+ body.ct-index main .brief-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media print{body main .ph-set figure.ph-step{break-inside:avoid}body main .ph-step img{max-height:45vh;object-fit:contain}}
+
+
+/* Keep download images at reading width and reserve the space for each original. */
+body main .ct-sheet figure.save-card{display:block;max-width:680px;padding:0 0 12px;border:0;overflow:visible}
+body main .ct-sheet figure.save-card>a{display:block;max-width:none;width:100%;margin:0}
+body main .ct-sheet figure.save-card figcaption{padding:4px 14px}
+body main .ct-sheet figure.save-card img{max-width:none;width:100%;height:auto}
+body main.phrasebook{max-width:960px}
+body main .pal-article>.ph-set{margin:28px auto}
+body main #beijing .bj-plan{grid-template-columns:minmax(0,1fr);gap:16px;max-width:1080px;margin:auto}
+body main #beijing .bj-plan>a{grid-column:1;grid-row:auto;width:100%;max-width:none;margin:0}
+body main #beijing .bj-plan>a:has(img){display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:0 0 6px;align-items:center;justify-items:start;overflow:visible}
+body main #beijing .bj-plan>a:has(img)>img{display:block;grid-row:auto;grid-column:1;width:100%;max-width:none;height:auto;max-height:none;object-fit:contain;border-radius:0;margin:0}
+body main #beijing .bj-plan>a:has(img)>span:not(.vr-tracks){display:block;max-width:none;padding:10px 12px 6px}
+body main #beijing .bj-plan>a:has(img) strong{font:700 clamp(24px,2.5vw,34px)/1.12 Georgia,serif;letter-spacing:-.03em}
+body main #beijing .bj-plan>a:has(img) small{margin-top:4px;max-width:none}
+body main #beijing .bj-plan a.bj-lake .vr-tracks{margin:9px 12px}
+@media(min-width:930px){
+ body main #beijing .bj-plan>a:has(img){grid-template-columns:58% minmax(0,1fr);padding:0;gap:0 3%}
+ body main #beijing .bj-plan a.bj-lake{grid-template-rows:1fr auto 1fr}
+ body main #beijing .bj-plan a.bj-lake>img{grid-row:1/4}
+ body main #beijing .bj-plan a.bj-lake>strong{align-self:end}
+ body main #beijing .bj-plan a.bj-lake>small{align-self:start}
+}
+body.brief header{padding-block:7px}
+body.brief main .ph-set figure.ph-step+.ph-step{margin-top:10px;padding-top:10px}
+body.brief .ph-more{margin-top:11px}
+body.brief footer{margin-top:8px}
+body.brief .intro{margin:6px 0 10px}
+@media(min-width:890px) and (max-height:750px){
+ body.brief main .ph-set figure.ph-step{grid-template-columns:min(58%, max(500px,69vh)) minmax(0,1fr)}
+ body.brief .brief-label{margin:7px 0 2px}
+ body.brief h1{font-size:46px}
+ body.brief .intro{font-size:20px;max-width:86ch}
+}
+@media(max-width:500px){
+ body.brief .brief-label{margin:6px 0 2px}
+ body.brief main .ph-set figure.ph-step+.ph-step{margin-top:8px;padding-top:8px}
+ body.brief main .ph-set figure.ph-step{gap:6px}
+ body.brief .ph-more{gap:6px}
+ body.brief .intro{font-size:17px}
+}
+@media(max-width:500px) and (max-height:710px){
+ body.brief{max-width:315px}
+ body.brief h1{font-size:30px}
+ body.brief main .ph-step figcaption h2{font-size:20px}
+ body.brief main .ph-step figcaption p{font-size:15px;line-height:1.28}
+ body.brief .ph-more aside,body.brief footer nav{font-size:12px}
+ body.brief main .ph-step figcaption small{margin-top:3px}
+ body.brief .route{padding:8px 10px;font-size:14px}
+ body.brief .ph-more{margin-top:8px}
+ body.brief header{padding-block:5px}
+ body.brief footer a{padding:5px 0}
+}
+
+@media(max-width:500px) and (max-height:710px){
+ body.brief main .ph-set figure.ph-step+.ph-step{margin-top:5px;padding-top:5px}
+ body.brief main .ph-set figure.ph-step{gap:4px}
+ body.brief main .ph-step figcaption h2{margin-bottom:2px}
+ body.brief .ph-more{margin-top:6px;gap:4px}
+ body.brief .intro{margin:4px 0 7px}
+ body.brief footer{margin:4px 0 0;padding:1px 0}
+}
